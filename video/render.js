@@ -133,7 +133,7 @@ function makeSfx(dir) {
       filters.push(`[${idx}:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay=${ms}|${ms},volume=1.0[g${j}]`); labels.push(`[g${j}]`);
     });
   }
-  filters.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0,apad[a]`);
+  filters.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100,apad[a]`);
   ff([...inputs, '-filter_complex', filters.join(';'), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
     '-t', info.duration.toFixed(3), '-movflags', '+faststart', out]);
   fs.unlinkSync(tmpVideo);
