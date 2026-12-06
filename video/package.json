@@ -1,0 +1,11 @@
+{
+  "name": "perica-video",
+  "private": true,
+  "description": "Generator vertikalnih 3D videa (TikTok/Reels/Shorts) iz JSON skripte",
+  "scripts": {
+    "render": "node render.js"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}

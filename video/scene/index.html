@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>Perica scena</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { font-family: 'Inter Display', 'Inter', sans-serif; }
+  #c { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #ui { position: absolute; inset: 0; pointer-events: none; }
+  .hide { display: none !important; }
+
+  .stroke {
+    color: #fff;
+    -webkit-text-stroke: 16px #000;
+    paint-order: stroke fill;
+    text-shadow: 0 8px 0 rgba(0,0,0,.35);
+  }
+  .hl { color: #ffb020; }
+  .hl2 { color: #ff5a3c; }
+
+  /* Naslov na vrhu */
+  #title { position: absolute; top: 150px; left: 0; right: 0; text-align: center; }
+  #title .small { display: inline-block; font-weight: 800; font-size: 42px; color: #fff; background: rgba(0,0,0,.6);
+    padding: 10px 26px; border-radius: 40px; margin-bottom: 18px; letter-spacing: 2px; }
+  #title .line { font-weight: 900; font-size: 118px; line-height: 1.0; letter-spacing: -2px; word-spacing: 16px; }
+
+  /* Veliki naslov (DAN 1) */
+  #big { position: absolute; top: 140px; left: 0; right: 0; text-align: center; font-weight: 900; font-size: 230px;
+    letter-spacing: -6px; line-height: 1; }
+
+  /* Tag / pilula */
+  #tag { position: absolute; top: 560px; left: 50%; transform: translateX(-50%); background: rgba(10,10,14,.85);
+    color: #fff; font-weight: 800; font-size: 36px; letter-spacing: 3px; padding: 14px 30px; border-radius: 16px; white-space: nowrap; }
+  #tag b { color: #ffb020; }
+
+  /* Titlovi */
+  #cap { position: absolute; left: 60px; right: 60px; top: 1060px; text-align: center; font-weight: 900; font-size: 104px;
+    line-height: 1.05; letter-spacing: -1px; word-spacing: 18px; transform-origin: 50% 50%; }
+
+  /* Kartica KORAK */
+  #card { position: absolute; left: 70px; right: 70px; top: 1330px; }
+  #card .label { display: inline-block; background: #ffd23f; color: #111; font-weight: 900; font-size: 46px; padding: 8px 22px;
+    border-radius: 10px; border: 5px solid #111; transform: rotate(-2deg); margin-bottom: -6px; position: relative; z-index: 2; }
+  #card .box { background: #fbf4e6; border: 6px solid #111; border-radius: 22px; padding: 28px 34px; box-shadow: 0 14px 0 rgba(0,0,0,.35); }
+  #card .box .t { font-weight: 900; font-size: 60px; color: #111; letter-spacing: -1px; }
+  #card .box .s { font-weight: 700; font-size: 38px; color: #c2452d; margin-top: 6px; }
+  #card .dots { float: right; margin-top: 14px; }
+  #card .dots i { display: inline-block; width: 22px; height: 22px; border-radius: 50%; border: 4px solid #555; margin-left: 8px; }
+  #card .dots i.on { background: #555; }
+
+  /* Mobitel */
+  #phone { position: absolute; left: 50%; top: 300px; width: 520px; height: 760px; margin-left: -260px; background: #0d0f14;
+    border-radius: 56px; border: 12px solid #1c1f27; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 4px #3a3f4c inset; overflow: hidden;
+    transform-origin: 50% 100%; }
+  #phone .notch { position: absolute; top: 14px; left: 50%; width: 140px; height: 30px; margin-left: -70px; background: #000; border-radius: 20px; z-index: 5; }
+  #phone .scr { position: absolute; inset: 0; padding: 70px 28px 28px; color: #fff; font-family: 'Inter', sans-serif; }
+  .ph-head { font-weight: 800; font-size: 26px; opacity: .7; margin-bottom: 18px; letter-spacing: 1px; }
+  .chat-u { background: #2b2f3a; border-radius: 22px 22px 6px 22px; padding: 18px 20px; font-size: 28px; font-weight: 600; margin-left: 50px; }
+  .chat-a { margin-top: 22px; font-size: 26px; line-height: 1.35; color: #e9e3d9; }
+  .chat-a .who { display: flex; align-items: center; gap: 10px; font-weight: 800; color: #d97757; margin-bottom: 10px; font-size: 26px; }
+  .chat-a .who i { width: 30px; height: 30px; border-radius: 8px; background: #d97757; display: inline-block; }
+  .code { margin-top: 16px; background: #050608; border-radius: 16px; padding: 18px; font-family: 'DejaVu Sans Mono', monospace; font-size: 20px;
+    line-height: 1.45; color: #c9d1d9; white-space: pre; overflow: hidden; }
+  .code .k { color: #ff7b72; } .code .s { color: #a5d6ff; } .code .c { color: #8b949e; } .code .f { color: #d2a8ff; }
+  .vid { position: absolute; inset: 0; background: linear-gradient(160deg, #1d2b64, #7a2c8c 60%, #f8a84b); }
+  .vid .vt { position: absolute; top: 200px; left: 30px; right: 30px; text-align: center; font-weight: 900; font-size: 58px; line-height: 1.05; }
+  .vid .vs { position: absolute; bottom: 90px; left: 30px; font-weight: 800; font-size: 30px; }
+  .vid .vs::before { content: '▶ '; }
+  .vid .bot { position: absolute; top: 380px; left: 50%; margin-left: -80px; width: 160px; height: 140px; border-radius: 30px; background: #ffd23f; }
+  .vid .bot::before, .vid .bot::after { content: ''; position: absolute; top: 45px; width: 30px; height: 40px; border-radius: 10px; background: #111; }
+  .vid .bot::before { left: 35px; } .vid .bot::after { right: 35px; }
+  .inv { background: #fff; color: #111; border-radius: 22px; padding: 26px; margin-top: 10px; }
+  .inv .r { display: flex; justify-content: space-between; font-size: 26px; padding: 10px 0; border-bottom: 2px dashed #ddd; font-weight: 600; }
+  .inv .h { font-weight: 900; font-size: 34px; margin-bottom: 8px; }
+  .ok { margin-top: 26px; background: #19a463; border-radius: 22px; padding: 22px; text-align: center; font-weight: 900; font-size: 34px; }
+  .ntf { background: rgba(255,255,255,.1); border-radius: 22px; padding: 18px 20px; margin-bottom: 16px; display: flex; gap: 16px; align-items: center; }
+  .ntf .ic { width: 58px; height: 58px; border-radius: 14px; background: #19a463; flex: none; display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 34px; }
+  .ntf .ic.b { background: #2f7cf6; }
+  .ntf .tx b { display: block; font-size: 26px; }
+  .ntf .tx span { font-size: 23px; opacity: .75; }
+
+  /* CTA */
+  #cta { position: absolute; left: 0; right: 0; top: 1360px; text-align: center; }
+  #cta .btn { display: inline-block; background: #ffd23f; color: #111; font-weight: 900; font-size: 70px; padding: 26px 50px;
+    border-radius: 30px; border: 7px solid #111; box-shadow: 0 14px 0 #111; }
+  #cta .arr { display: block; margin: 30px auto 0; width: 0; height: 0; border-left: 50px solid transparent; border-right: 50px solid transparent;
+    border-top: 60px solid #ffd23f; filter: drop-shadow(0 6px 0 #111); }
+
+  #handle { position: absolute; right: 40px; bottom: 300px; text-align: right; color: rgba(255,255,255,.9); font-weight: 800; font-size: 32px;
+    text-shadow: 0 2px 6px rgba(0,0,0,.7); }
+  #ai { position: absolute; left: 40px; top: 60px; color: rgba(255,255,255,.75); font-weight: 700; font-size: 26px; background: rgba(0,0,0,.35);
+    padding: 6px 14px; border-radius: 10px; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="ui">
+  <div id="title" class="hide"></div>
+  <div id="big" class="stroke hide"></div>
+  <div id="tag" class="hide"></div>
+  <div id="phone" class="hide"><div class="notch"></div><div class="scr"></div></div>
+  <div id="cap" class="stroke"></div>
+  <div id="card" class="hide"><div class="label"></div><div class="box"><span class="dots"></span><div class="t"></div><div class="s"></div></div></div>
+  <div id="cta" class="hide"><div class="btn">LINK U OPISU</div><div class="arr"></div></div>
+  <div id="handle"></div>
+  <div id="ai">made with AI</div>
+  <div id="flash"></div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
