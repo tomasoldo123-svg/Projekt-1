@@ -1,225 +1,46 @@
 {
-  "naziv": "B1 – Perica mrzi svoj posao",
-  "handle": "@tvojprofil",
+  "naziv": "B1 – Perica mrzi svoj posao (jednostavna verzija)",
+  "glas": { "ime": "liam", "model": "eleven_multilingual_v2",
+    "voice": { "stability": 0.5, "similarity_boost": 0.8, "style": 0.35, "speed": 1.05 } },
+  "izgovor": { "Claude": "Klod", "Claudeom": "Klodom", "Claudea": "Kloda", "fast foodu": "fest fudu", "e-račune": "e-račune" },
   "segments": [
-    {
-      "scene": "kitchen",
-      "shot": "close",
-      "mood": "bored",
-      "title": {
-        "small": "POV:",
-        "lines": [
-          "MRZIŠ SVOJ",
-          "POSAO"
-        ],
-        "hl": [
-          "MRZIŠ"
-        ]
-      },
-      "text": "Jebote. Opet ova j*bena friteza.",
-      "hl": [
-        "friteza."
-      ]
-    },
-    {
-      "scene": "kitchen",
-      "shot": "wide",
-      "mood": "bored",
-      "tag": "SMJENA · 06:00",
-      "text": "Perica radi u fast foodu već dvije godine.",
-      "hl": [
-        "dvije",
-        "godine."
-      ]
-    },
-    {
-      "scene": "kitchen",
-      "shot": "medium",
-      "mood": "angry",
-      "text": "Četiri eura dvadeset na sat. Perica je sit.",
-      "hl": [
-        "dvadeset",
-        "sit."
-      ]
-    },
-    {
-      "scene": "locker",
-      "shot": "medium",
-      "mood": "neutral",
-      "gesture": "phone",
-      "tag": "PAUZA · 15 MIN",
-      "phone": {
-        "type": "video",
-        "title": "Firme plaćaju za OVE botove",
-        "views": "2.1M"
-      },
-      "text": "Na pauzi gleda TikTok. Lik prodaje botove firmama.",
-      "hl": [
-        "botove"
-      ]
-    },
-    {
-      "scene": "locker",
-      "shot": "close",
-      "mood": "smug",
-      "text": "Ma kakvi botovi, j*bote.",
-      "hl": [
-        "j*bote."
-      ]
-    },
-    {
-      "scene": "room",
-      "shot": "medium",
-      "mood": "neutral",
-      "gesture": "type",
-      "big": "DAN 1",
-      "text": "Doma otvori Claude. Ne zna programirati.",
-      "hl": [
-        "Claude."
-      ]
-    },
-    {
-      "scene": "room",
-      "shot": "over",
-      "mood": "neutral",
-      "gesture": "type",
-      "phone": {
-        "type": "chat",
-        "prompt": "Napravi mi bota koji šalje e-račune."
-      },
-      "text": "Napiše samo: napravi mi bota koji šalje e-račune.",
-      "hl": [
-        "e-račune."
-      ]
-    },
-    {
-      "scene": "room",
-      "shot": "close",
-      "mood": "shock",
-      "card": {
-        "label": "KORAK 1",
-        "title": "CLAUDE NAPIŠE KOD",
-        "sub": "bez faksa, bez programiranja",
-        "n": 1,
-        "of": 3
-      },
-      "phone": {
-        "type": "code"
-      },
-      "text": "Claude mu napiše cijeli kod. Kaj, j*bote?!",
-      "hl": [
-        "cijeli",
-        "kod.",
-        "j*bote?!"
-      ]
-    },
-    {
-      "scene": "salon",
-      "shot": "wide",
-      "mood": "neutral",
-      "otherMood": "angry",
-      "card": {
-        "label": "KORAK 2",
-        "title": "PRVI PROBLEM",
-        "sub": "frizerka i fiskalizacija",
-        "n": 2,
-        "of": 3
-      },
-      "text": "Frizerka iz kvarta ima problem s fiskalizacijom.",
-      "hl": [
-        "fiskalizacijom."
-      ]
-    },
-    {
-      "scene": "salon",
-      "shot": "medium",
-      "mood": "happy",
-      "otherMood": "happy",
-      "phone": {
-        "type": "invoice",
-        "title": "Salon Ana"
-      },
-      "text": "Perica joj to riješi za sat vremena.",
-      "hl": [
-        "sat",
-        "vremena."
-      ]
-    },
-    {
-      "scene": "room",
-      "shot": "medium",
-      "mood": "happy",
-      "gesture": "phone",
-      "card": {
-        "label": "KORAK 3",
-        "title": "PREPORUKE",
-        "sub": "jedan klijent dovede drugog",
-        "n": 3,
-        "of": 3
-      },
-      "phone": {
-        "type": "notify",
-        "items": [
-          {
-            "icon": "€",
-            "title": "Uplata primljena",
-            "text": "Salon Ana · postavljanje bota"
-          },
-          {
-            "icon": "✉",
-            "blue": true,
-            "title": "Nova poruka",
-            "text": "Ana mi je dala tvoj broj…"
-          },
-          {
-            "icon": "✉",
-            "blue": true,
-            "title": "Nova poruka",
-            "text": "Treba mi isto za kafić 🙏"
-          }
-        ]
-      },
-      "text": "Ona mu plati. Pa zove prijateljica. Pa još jedna.",
-      "hl": [
-        "još",
-        "jedna."
-      ]
-    },
-    {
-      "scene": "kitchen",
-      "shot": "medium",
-      "mood": "smug",
-      "text": "Perica i dalje radi u fast foodu. Ali ne zadugo.",
-      "hl": [
-        "ne",
-        "zadugo."
-      ]
-    },
-    {
-      "scene": "kitchen",
-      "shot": "close",
-      "mood": "happy",
-      "gesture": "point",
-      "cta": true,
-      "text": "Kako točno? Link u opisu.",
-      "hl": [
-        "Link",
-        "opisu."
-      ]
-    }
-  ],
-  "glas": {
-    "ime": "liam",
-    "voice": {
-      "stability": 0.35,
-      "similarity_boost": 0.75,
-      "style": 0.5,
-      "speed": 1.1
-    }
-  },
-  "izgovor": {
-    "Claude": "Klod",
-    "TikTok": "Tiktok",
-    "fast foodu": "fest fudu"
-  }
+    { "scene": "kitchen", "shot": "close", "mood": "bored",
+      "title": { "small": "POV:", "lines": ["MRZIŠ SVOJ", "POSAO"], "hl": ["MRZIŠ"] },
+      "text": "Jebote, opet ova friteza.", "hl": ["friteza."] },
+    { "scene": "kitchen", "shot": "wide", "mood": "bored", "tag": "4 € / SAT",
+      "text": "Ovo je Perica. Radi u fast foodu za četiri eura na sat.", "hl": ["četiri", "eura"] },
+    { "scene": "locker", "shot": "close", "mood": "shock", "tag": "PAUZA · 15 MIN",
+      "text": "I onda je skužio jednu stvar.", "hl": ["jednu", "stvar."] },
+    { "scene": "locker", "shot": "medium", "mood": "neutral", "gesture": "phone",
+      "phone": { "type": "video", "title": "FISKALIZACIJA 2.0 – firme prelaze na e-račune", "views": "2.1M" },
+      "text": "Firme u Hrvatskoj moraju prijeći na e-račune.", "hl": ["e-račune."] },
+    { "scene": "locker", "shot": "close", "mood": "smug",
+      "text": "A pola njih nema pojma kako, j*bote.", "hl": ["nema", "pojma"] },
+    { "scene": "room", "shot": "medium", "mood": "neutral", "gesture": "type", "big": "DAN 1",
+      "text": "Perica nije programer. Ali ima Claude.", "hl": ["Claude."] },
+    { "scene": "room", "shot": "over", "mood": "neutral", "gesture": "type",
+      "phone": { "type": "chat", "prompt": "Napravi mi bota koji šalje e-račune." },
+      "text": "Napiše mu: napravi mi bota za e-račune.", "hl": ["bota"] },
+    { "scene": "room", "shot": "close", "mood": "shock",
+      "card": { "label": "KORAK 1", "title": "NAPRAVI BOTA S CLAUDEOM", "sub": "ne trebaš znati programirati", "n": 1, "of": 3 },
+      "phone": { "type": "code" },
+      "text": "I Claude mu napravi cijelog bota.", "hl": ["cijelog", "bota."] },
+    { "scene": "salon", "shot": "wide", "mood": "happy", "otherMood": "neutral",
+      "card": { "label": "KORAK 2", "title": "NAĐI FIRMU KOJOJ TREBA", "sub": "frizerka, kafić, obrtnik…", "n": 2, "of": 3 },
+      "text": "Onda ode do frizerke u kvartu: ja ću ti to riješiti.", "hl": ["riješiti."] },
+    { "scene": "salon", "shot": "medium", "mood": "happy", "otherMood": "happy",
+      "phone": { "type": "invoice", "title": "Salon Ana" },
+      "text": "Gotovo za sat vremena.", "hl": ["sat", "vremena."] },
+    { "scene": "room", "shot": "medium", "mood": "happy", "gesture": "phone",
+      "card": { "label": "KORAK 3", "title": "NAPLATI I DOBIJ PREPORUKE", "sub": "jedan klijent dovede drugog", "n": 3, "of": 3 },
+      "phone": { "type": "notify", "items": [
+        { "icon": "€", "title": "Uplata primljena", "text": "Salon Ana · postavljanje bota" },
+        { "icon": "✉", "blue": true, "title": "Nova poruka", "text": "Ana mi je dala tvoj broj…" },
+        { "icon": "✉", "blue": true, "title": "Nova poruka", "text": "Treba mi isto za kafić 🙏" } ] },
+      "text": "Ona mu plati. I preporuči ga prijateljici.", "hl": ["preporuči"] },
+    { "scene": "room", "shot": "close", "mood": "smug",
+      "text": "A friteza? J*beš fritezu.", "hl": ["fritezu."] },
+    { "scene": "kitchen", "shot": "close", "mood": "happy", "gesture": "point", "cta": true,
+      "text": "Želiš znati kako? Link je u opisu.", "hl": ["Link", "opisu."] }
+  ]
 }

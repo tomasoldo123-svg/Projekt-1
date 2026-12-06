@@ -402,7 +402,7 @@ let TL = null;
 const ui = {
   title: document.getElementById('title'), big: document.getElementById('big'), tag: document.getElementById('tag'),
   cap: document.getElementById('cap'), card: document.getElementById('card'), phone: document.getElementById('phone'),
-  cta: document.getElementById('cta'), handle: document.getElementById('handle'), flash: document.getElementById('flash'),
+  cta: document.getElementById('cta'), flash: document.getElementById('flash'),
 };
 
 const PAUSE_WORDS = /[.,!?:;…]$/;
@@ -420,27 +420,24 @@ const wordWeight = w => 0.16 + w.replace(/[^\p{L}\d*]/gu, '').length * 0.035 + (
 
 function setup(tl) {
   TL = tl;
-  ui.handle.textContent = tl.handle || '';
+
   let t = 0;
   const cues = [];
   for (const seg of tl.segments) {
     const chunks = chunkWords(seg.text || '');
     const weights = chunks.map(c => c.reduce((a, w) => a + wordWeight(w), 0));
     const speech = weights.reduce((a, b) => a + b, 0);
-    const lead = seg._audioDur ? 0.12 : 0.15;
-    if (seg._audioDur) {
-      // stvarni glas: trajanje i titlovi prema izgovoru
-      seg.dur = Math.max(seg.dur ?? 0, lead + seg._audioDur + (seg.cta ? 1.6 : 0.22));
-      const wt = seg._wordTimes;
-      let wi = 0; const end = t + lead + seg._audioDur;
-      seg._chunks = chunks.map((c, i) => {
-        let t0;
-        if (wt) t0 = t + lead + wt[wi].t0;
-        else { const before = weights.slice(0, i).reduce((a, b) => a + b, 0); t0 = t + lead + seg._audioDur * before / speech; }
-        wi += c.length;
-        return { words: c, t0, t1: end };
-      });
-      seg._chunks.forEach((c, i) => { if (seg._chunks[i + 1]) c.t1 = seg._chunks[i + 1].t0; else c.t1 = end + 0.1; });
+    const lead = 0.15;
+    if (tl._voice && seg._words && seg._words.length) {
+      // jedna snimka glasa: segment počinje malo prije svoje prve riječi
+      const VO = 0.2;  // glas kreće 0.2 s nakon početka videa
+      const nextSeg = tl.segments[tl.segments.indexOf(seg) + 1];
+      const myStart = t;
+      const nextStart = nextSeg && nextSeg._words ? VO + nextSeg._words[0].t0 - 0.1 : VO + tl._voice.dur + (seg.cta ? 1.8 : 0.4);
+      seg.dur = Math.max(0.8, nextStart - myStart);
+      let wi = 0;
+      seg._chunks = chunks.map(c => { const o = { words: c, t0: VO + seg._words[wi].t0 }; wi += c.length; return o; });
+      seg._chunks.forEach((c, i) => { c.t1 = seg._chunks[i + 1] ? seg._chunks[i + 1].t0 : VO + seg._words.at(-1).t1 + 0.15; });
     } else {
       seg.dur = seg.dur ?? Math.max(1.5, lead + speech + 0.25);
       const scale = seg.dur < lead + speech + 0.2 ? (seg.dur - lead - 0.2) / speech : 1;
@@ -448,8 +445,7 @@ function setup(tl) {
       seg._chunks = chunks.map((c, i) => { const d = weights[i] * scale; const o = { words: c, t0: ct, t1: ct + d }; ct += d; return o; });
     }
     seg.t0 = t; seg.t1 = t + seg.dur;
-    cues.push({ t0: seg.t0, t1: seg.t1, text: seg.text, chunks: seg._chunks.map(c => ({ t0: c.t0, t1: c.t1, text: c.words.join(' ') })),
-      audio: seg._audio ? { file: seg._audio, t: seg.t0 + lead } : null });
+    cues.push({ t0: seg.t0, t1: seg.t1, text: seg.text, chunks: seg._chunks.map(c => ({ t0: c.t0, t1: c.t1, text: c.words.join(' ') })) });
     t += seg.dur;
   }
   TL.duration = t;
@@ -460,7 +456,7 @@ function setup(tl) {
     if (s.card || s.phone || s.big || s.title) events.push({ t: s.t0 + 0.05, type: 'pop' });
     if (s.cta) events.push({ t: s.t0 + 0.6, type: 'ding' });
   });
-  return { duration: t, cues, events };
+  return { duration: t, cues, events, voice: tl._voice ? { file: tl._voice.file, t: 0.2 } : null };
 }
 
 function hlWords(words, hl) {

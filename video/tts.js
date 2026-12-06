@@ -1,4 +1,5 @@
-// ElevenLabs glas po segmentu + vremena riječi (za točne titlove).
+// ElevenLabs glas za cijelu skriptu u jednom komadu (prirodna intonacija)
+// + vremena svake riječi, iz kojih se slažu segmenti i titlovi.
 // Ključ ubacuje mrežni proxy okruženja; lokalno postavi ELEVENLABS_API_KEY.
 const fs = require('fs');
 const path = require('path');
@@ -10,42 +11,52 @@ const GLASOVI = {
   charlie: 'IKne3meq5aSn9XLyUdCD',  // dubok, hype
   will: 'bIHbv24MWmeRgasZH58o',     // opušten
 };
+const KEY = () => process.env.ELEVENLABS_API_KEY || 'proxy-injected';
 
-// Tekst za izgovor: titl ostaje cenzuriran (j*bote), glas ne.
+// Tekst za izgovor: titl ostaje cenzuriran (j*bote), glas ne. Zamjene ne smiju mijenjati broj riječi.
 function spoken(seg, izgovor = {}) {
   let s = seg.say || seg.text;
   s = s.replace(/\*/g, 'e');
-  for (const [k, v] of Object.entries(izgovor)) s = s.split(k).join(v);
+  for (const [k, v] of Object.entries(izgovor).sort((a, b) => b[0].length - a[0].length))
+    s = s.replace(new RegExp(`(^|[\\s"'(])${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=$|[\\s.,!?:;"')])`, 'g'), `$1${v}`);
   return s;
 }
 
-async function ttsSegment(text, voice, settings, cacheDir) {
+function curl(args, input) {
+  const r = spawnSync('curl', ['-s', '--max-time', '180', '-w', '\n%{http_code}', ...args], { input, maxBuffer: 128 * 1024 * 1024 });
+  const out = r.stdout.toString(); const nl = out.lastIndexOf('\n');
+  return { status: Number(out.slice(nl + 1)), text: out.slice(0, nl) };
+}
+
+function tts(text, voice, settings, cacheDir) {
   const voiceId = GLASOVI[voice] || voice;
   const body = { text, model_id: settings.model || 'eleven_multilingual_v2', language_code: 'hr',
-    voice_settings: { stability: 0.35, similarity_boost: 0.75, style: 0.5, speed: 1.1, ...(settings.voice || {}) } };
+    voice_settings: { stability: 0.5, similarity_boost: 0.8, style: 0.35, speed: 1.05, ...(settings.voice || {}) } };
   const key = crypto.createHash('sha1').update(voiceId + JSON.stringify(body)).digest('hex').slice(0, 16);
   const mp3 = path.join(cacheDir, key + '.mp3'), js = path.join(cacheDir, key + '.json');
-  if (fs.existsSync(mp3) && fs.existsSync(js)) return { mp3, align: JSON.parse(fs.readFileSync(js, 'utf8')) };
+  if (fs.existsSync(mp3) && fs.existsSync(js)) return { mp3, align: JSON.parse(fs.readFileSync(js, 'utf8')), cached: true };
   for (let attempt = 1; ; attempt++) {
-    const r = spawnSync('curl', ['-s', '--max-time', '120', '-w', '\n%{http_code}', '-X', 'POST',
-      `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}/with-timestamps?output_format=mp3_44100_128`,
-      '-H', `xi-api-key: ${process.env.ELEVENLABS_API_KEY || 'proxy-injected'}`, '-H', 'Content-Type: application/json',
-      '--data-binary', '@-'], { input: JSON.stringify(body), maxBuffer: 64 * 1024 * 1024 });
-    const outStr = r.stdout.toString();
-    const nl = outStr.lastIndexOf('\n');
-    const status = Number(outStr.slice(nl + 1)), text = outStr.slice(0, nl);
-    if (status === 200) {
-      const d = JSON.parse(text);
+    const r = curl(['-X', 'POST', `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}/with-timestamps?output_format=mp3_44100_128`,
+      '-H', `xi-api-key: ${KEY()}`, '-H', 'Content-Type: application/json', '--data-binary', '@-'], JSON.stringify(body));
+    if (r.status === 200) {
+      const d = JSON.parse(r.text);
       fs.writeFileSync(mp3, Buffer.from(d.audio_base64, 'base64'));
       fs.writeFileSync(js, JSON.stringify(d.alignment));
       return { mp3, align: d.alignment };
     }
-    if (attempt >= 3 || (status && status < 500 && status !== 429)) throw new Error(`ElevenLabs ${status}: ${text.slice(0, 300)}`);
-    await new Promise(res => setTimeout(res, 2000 * attempt));
+    if (attempt >= 3 || (r.status && r.status < 500 && r.status !== 429)) throw new Error(`ElevenLabs ${r.status}: ${r.text.slice(0, 300)}`);
+    spawnSync('sleep', [String(2 * attempt)]);
   }
 }
 
-// Iz poravnanja znakova izvuci [početak, kraj] za svaku riječ izgovorenog teksta.
+// Provjera izgovora: ElevenLabs speech-to-text prepiše snimku natrag u tekst.
+function transcribe(file) {
+  const r = curl(['-X', 'POST', 'https://api.elevenlabs.io/v1/speech-to-text', '-H', `xi-api-key: ${KEY()}`,
+    '-F', 'model_id=scribe_v1', '-F', 'language_code=hr', '-F', `file=@${file}`]);
+  if (r.status !== 200) throw new Error(`STT ${r.status}: ${r.text.slice(0, 200)}`);
+  return JSON.parse(r.text).text;
+}
+
 function wordTimes(align) {
   const ch = align.characters, st = align.character_start_times_seconds, en = align.character_end_times_seconds;
   const words = []; let cur = null;
@@ -57,22 +68,23 @@ function wordTimes(align) {
   return words;
 }
 
-async function addVoice(tl, voice, cacheDir) {
+// Jedan poziv za cijelu skriptu; riječi se raspodijele po segmentima.
+function addVoice(tl, voice, cacheDir) {
   fs.mkdirSync(cacheDir, { recursive: true });
-  const settings = tl.glas || {};
-  for (const [i, seg] of tl.segments.entries()) {
-    if (!seg.text) continue;
-    const say = spoken(seg, tl.izgovor);
-    process.stdout.write(`\rGlas: segment ${i + 1}/${tl.segments.length}   `);
-    const { mp3, align } = await ttsSegment(say, voice, settings, cacheDir);
-    const wt = wordTimes(align);
-    const shown = seg.text.split(/\s+/).filter(Boolean);
-    seg._audio = mp3;
-    seg._audioDur = align.character_end_times_seconds.at(-1);
-    // riječi titla i izgovora se poklapaju 1:1 ako izgovor ne mijenja broj riječi
-    if (wt.length === shown.length) seg._wordTimes = wt;
-  }
-  process.stdout.write('\n');
+  const segs = tl.segments.filter(s => s.text);
+  const parts = segs.map(s => spoken(s, tl.izgovor));
+  segs.forEach((s, i) => {
+    const a = s.text.split(/\s+/).filter(Boolean).length, b = parts[i].split(/\s+/).filter(Boolean).length;
+    if (a !== b) throw new Error(`Izgovor mijenja broj riječi u: "${s.text}" → "${parts[i]}"`);
+  });
+  console.log('Generiram glas…');
+  const { mp3, align } = tts(parts.join(' '), voice, tl.glas || {}, cacheDir);
+  const wt = wordTimes(align);
+  let wi = 0;
+  for (const s of segs) { const n = s.text.split(/\s+/).filter(Boolean).length; s._words = wt.slice(wi, wi + n); wi += n; }
+  if (wi !== wt.length) console.warn(`Upozorenje: riječi u snimci ${wt.length}, u skripti ${wi}`);
+  tl._voice = { file: mp3, dur: align.character_end_times_seconds.at(-1) };
+  return mp3;
 }
 
-module.exports = { addVoice, GLASOVI };
+module.exports = { addVoice, transcribe, GLASOVI };

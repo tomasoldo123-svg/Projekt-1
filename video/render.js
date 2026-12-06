@@ -5,6 +5,7 @@
 //   node render.js skripte/b1.json --glas moj-glas.mp3      (tvoj voiceover umjesto AI glasa)
 //   node render.js skripte/b1.json --ai-glas charlie         (drugi AI glas: liam | charlie | will | <voice_id>)
 //   node render.js skripte/b1.json --bez-ai-glasa
+//   node render.js skripte/b1.json --provjeri --kadrovi 1    (AI prepiše glas u tekst – provjera izgovora)
 //   node render.js skripte/b1.json --kadrovi 2,8.5,30        (samo PNG slike u tim sekundama, za brzu provjeru)
 //   node render.js skripte/b1.json --fps 24 --izlaz out/test.mp4
 //
@@ -14,7 +15,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { spawn, spawnSync } = require('child_process');
-const { addVoice } = require('./tts');
+const { addVoice, transcribe } = require('./tts');
 
 const ROOT = __dirname;
 const args = process.argv.slice(2);
@@ -61,7 +62,14 @@ function makeSfx(dir) {
 }
 
 (async () => {
-  if (aiVoice && !voice) await addVoice(tl, aiVoice, path.join(path.dirname(out), '.tts'));
+  if (aiVoice && !voice) {
+    const mp3 = addVoice(tl, aiVoice, path.join(path.dirname(out), '.tts'));
+    if (args.includes('--provjeri')) {
+      const heard = transcribe(mp3);
+      console.log('\nAI je čuo:\n' + heard + '\n');
+      fs.writeFileSync(out.replace(/\.mp4$/, '.provjera.txt'), heard + '\n');
+    }
+  }
   const srv = await serve();
   const port = srv.address().port;
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -114,7 +122,7 @@ function makeSfx(dir) {
 
   // zvuk: efekti + (opcionalno) glas
   const sfxDir = path.join(path.dirname(out), '.sfx'); fs.mkdirSync(sfxDir, { recursive: true }); makeSfx(sfxDir);
-  const hasVoice = voice || info.cues.some(c => c.audio);
+  const hasVoice = voice || info.voice;
   const inputs = ['-i', tmpVideo];
   const filters = []; const labels = [];
   info.events.forEach((e, i) => {
@@ -125,13 +133,11 @@ function makeSfx(dir) {
   if (voice) {
     inputs.push('-i', path.resolve(voice));
     filters.push(`[${info.events.length + 1}:a]volume=1.0[v]`); labels.push('[v]');
-  } else {
-    info.cues.filter(c => c.audio).forEach((c, j) => {
-      const idx = inputs.filter(x => x === '-i').length;
-      inputs.push('-i', c.audio.file);
-      const ms = Math.round(c.audio.t * 1000);
-      filters.push(`[${idx}:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay=${ms}|${ms},volume=1.0[g${j}]`); labels.push(`[g${j}]`);
-    });
+  } else if (info.voice) {
+    const idx = inputs.filter(x => x === '-i').length;
+    inputs.push('-i', info.voice.file);
+    const ms = Math.round(info.voice.t * 1000);
+    filters.push(`[${idx}:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay=${ms}|${ms}[g]`); labels.push('[g]');
   }
   filters.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100,apad[a]`);
   ff([...inputs, '-filter_complex', filters.join(';'), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
