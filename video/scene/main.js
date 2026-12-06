@@ -427,13 +427,29 @@ function setup(tl) {
     const chunks = chunkWords(seg.text || '');
     const weights = chunks.map(c => c.reduce((a, w) => a + wordWeight(w), 0));
     const speech = weights.reduce((a, b) => a + b, 0);
-    const lead = 0.15;
-    seg.dur = seg.dur ?? Math.max(1.5, lead + speech + 0.25);
-    const scale = seg.dur < lead + speech + 0.2 ? (seg.dur - lead - 0.2) / speech : 1;
-    let ct = t + lead;
-    seg._chunks = chunks.map((c, i) => { const d = weights[i] * scale; const o = { words: c, t0: ct, t1: ct + d }; ct += d; return o; });
+    const lead = seg._audioDur ? 0.12 : 0.15;
+    if (seg._audioDur) {
+      // stvarni glas: trajanje i titlovi prema izgovoru
+      seg.dur = Math.max(seg.dur ?? 0, lead + seg._audioDur + (seg.cta ? 1.6 : 0.22));
+      const wt = seg._wordTimes;
+      let wi = 0; const end = t + lead + seg._audioDur;
+      seg._chunks = chunks.map((c, i) => {
+        let t0;
+        if (wt) t0 = t + lead + wt[wi].t0;
+        else { const before = weights.slice(0, i).reduce((a, b) => a + b, 0); t0 = t + lead + seg._audioDur * before / speech; }
+        wi += c.length;
+        return { words: c, t0, t1: end };
+      });
+      seg._chunks.forEach((c, i) => { if (seg._chunks[i + 1]) c.t1 = seg._chunks[i + 1].t0; else c.t1 = end + 0.1; });
+    } else {
+      seg.dur = seg.dur ?? Math.max(1.5, lead + speech + 0.25);
+      const scale = seg.dur < lead + speech + 0.2 ? (seg.dur - lead - 0.2) / speech : 1;
+      let ct = t + lead;
+      seg._chunks = chunks.map((c, i) => { const d = weights[i] * scale; const o = { words: c, t0: ct, t1: ct + d }; ct += d; return o; });
+    }
     seg.t0 = t; seg.t1 = t + seg.dur;
-    cues.push({ t0: seg.t0, t1: seg.t1, text: seg.text, chunks: seg._chunks.map(c => ({ t0: c.t0, t1: c.t1, text: c.words.join(' ') })), sfx: seg.sfx });
+    cues.push({ t0: seg.t0, t1: seg.t1, text: seg.text, chunks: seg._chunks.map(c => ({ t0: c.t0, t1: c.t1, text: c.words.join(' ') })),
+      audio: seg._audio ? { file: seg._audio, t: seg.t0 + lead } : null });
     t += seg.dur;
   }
   TL.duration = t;

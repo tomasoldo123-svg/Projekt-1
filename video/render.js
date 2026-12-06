@@ -2,7 +2,9 @@
 // Renderira JSON skriptu u vertikalni MP4 (1080x1920).
 //
 //   node render.js skripte/b1-perica-mrzi-posao.json
-//   node render.js skripte/b1.json --glas moj-glas.mp3      (doda tvoj voiceover)
+//   node render.js skripte/b1.json --glas moj-glas.mp3      (tvoj voiceover umjesto AI glasa)
+//   node render.js skripte/b1.json --ai-glas charlie         (drugi AI glas: liam | charlie | will | <voice_id>)
+//   node render.js skripte/b1.json --bez-ai-glasa
 //   node render.js skripte/b1.json --kadrovi 2,8.5,30        (samo PNG slike u tim sekundama, za brzu provjeru)
 //   node render.js skripte/b1.json --fps 24 --izlaz out/test.mp4
 //
@@ -12,6 +14,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { spawn, spawnSync } = require('child_process');
+const { addVoice } = require('./tts');
 
 const ROOT = __dirname;
 const args = process.argv.slice(2);
@@ -23,7 +26,8 @@ const tl = JSON.parse(fs.readFileSync(scriptPath, 'utf8'));
 const fps = Number(opt('fps', 30));
 const base = path.basename(scriptPath, '.json');
 const out = path.resolve(opt('izlaz', path.join(ROOT, 'out', base + '.mp4')));
-const voice = opt('glas');
+const voice = opt('glas');          // vlastita snimka (mp3/wav)
+const aiVoice = args.includes('--bez-ai-glasa') ? null : opt('ai-glas', tl.glas?.ime || 'liam');
 const stills = opt('kadrovi');
 fs.mkdirSync(path.dirname(out), { recursive: true });
 
@@ -57,6 +61,7 @@ function makeSfx(dir) {
 }
 
 (async () => {
+  if (aiVoice && !voice) await addVoice(tl, aiVoice, path.join(path.dirname(out), '.tts'));
   const srv = await serve();
   const port = srv.address().port;
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -109,16 +114,24 @@ function makeSfx(dir) {
 
   // zvuk: efekti + (opcionalno) glas
   const sfxDir = path.join(path.dirname(out), '.sfx'); fs.mkdirSync(sfxDir, { recursive: true }); makeSfx(sfxDir);
+  const hasVoice = voice || info.cues.some(c => c.audio);
   const inputs = ['-i', tmpVideo];
   const filters = []; const labels = [];
   info.events.forEach((e, i) => {
     inputs.push('-i', path.join(sfxDir, e.type + '.wav'));
     const ms = Math.round(e.t * 1000);
-    filters.push(`[${i + 1}:a]adelay=${ms}|${ms},volume=${voice ? 0.35 : 0.6}[e${i}]`); labels.push(`[e${i}]`);
+    filters.push(`[${i + 1}:a]adelay=${ms}|${ms},volume=${hasVoice ? 0.35 : 0.6}[e${i}]`); labels.push(`[e${i}]`);
   });
   if (voice) {
     inputs.push('-i', path.resolve(voice));
     filters.push(`[${info.events.length + 1}:a]volume=1.0[v]`); labels.push('[v]');
+  } else {
+    info.cues.filter(c => c.audio).forEach((c, j) => {
+      const idx = inputs.filter(x => x === '-i').length;
+      inputs.push('-i', c.audio.file);
+      const ms = Math.round(c.audio.t * 1000);
+      filters.push(`[${idx}:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay=${ms}|${ms},volume=1.0[g${j}]`); labels.push(`[g${j}]`);
+    });
   }
   filters.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0,apad[a]`);
   ff([...inputs, '-filter_complex', filters.join(';'), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
