@@ -1,0 +1,39 @@
+# Opisi za objavu (TikTok / Reels / Shorts)
+
+Uz svaku objavu: na TikToku uključi **"AI-generated content"**, na Instagramu **"AI info"**, na YouTubeu **"Altered or synthetic content"**.
+Na kraj svakog opisa dodaj: `Lik je AI animacija. Zarada nije zajamčena.`
+
+Raspored: 1 video dnevno, najbolje 18–21 h. Isti video istog dana na sve tri mreže.
+
+---
+
+**Pon – V2 "POV: još radiš za 4 € na sat"** (`v2-zaradi-online.mp4`)
+> Svi misle da je prevara dok ne vide kako to stvarno radi 🤷‍♂️ Link u opisu 👇
+> #claude #ai #zaradaonline #posao #hrvatska #botovi #pov
+
+**Uto – V3 "Šef ti kaže budi zahvalan"** (`v3-sef.mp4`)
+> Kad šef shvati da mu trebaš ti 😏 Link u opisu 👇
+> #sef #posao #claude #ai #automatizacija #hrvatska #pov
+
+**Sri – V4 "3 bota koje firme plaćaju odmah"** (`v4-tri-bota.mp4`)
+> Koji bi prvi napravio? 1, 2 ili 3? 👇
+> #ai #claude #biznis #botovi #zaradaonline #hrvatska
+
+**Čet – V5 "Koliko košta početi?"** (`v5-koliko-kosta.mp4`)
+> Koja je tvoja izlika? Napiši u komentar 👇
+> #ai #claude #zaradaonline #motivacija #hrvatska #biznis
+
+**Pet – V6 "Mama misli da si poludio"** (`v6-mama.mp4`)
+> Mama sad radi marketing za mene 😂 Link u opisu 👇
+> #mama #ai #claude #botovi #pov #hrvatska
+
+**Sub – B1 "Perica mrzi svoj posao"** (`b1-perica-mrzi-posao.mp4`)
+> Perica više ne peče pomfrit 🍟 Link u opisu 👇
+> #pov #posao #ai #claude #hrvatska
+
+---
+
+Savjeti:
+- Odgovaraj na komentare prvih sat vremena – to najviše diže doseg.
+- Pitanje iz komentara ("koliko košta?", "treba li znati programirati?") = ideja za idući video.
+- Prati koji video ima najviše gledanja do kraja i radi više takvih.
