@@ -367,6 +367,14 @@ const laptopScreen = { tex: null, mesh: null };
   scenes.salon = g;
 }
 
+// 5) STUDIO – jednobojna pozadina (profilna, thumbnail)
+{
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: '#ffd23f', roughness: 1 }), 0, 0, -3, false));
+  g.userData = { bg: '#ffd23f', fog: ['#ffd23f', 30, 60], fill: '#ffffff', hemi: 1.6 };
+  scenes.studio = g;
+}
+
 Object.values(scenes).forEach(s => { s.visible = false; scene.add(s); });
 
 // likovi
@@ -384,6 +392,7 @@ const LAYOUT = {
   locker: { perica: [0, 0, 0.9] },
   room: { pericaHome: [0, 0.05, 0.05] },
   salon: { ana: [-0.7, 0, 0], pericaHome: [1.0, 0, 0.3] },
+  studio: { perica: [0, 0, 0] },
 };
 const CHARS = { perica, pericaHome, ana };
 
@@ -395,6 +404,7 @@ const SHOTS = {
   low: [0.2, 1.2, 2.8, 0, 2.0, 0, 40],
   side: [2.4, 2.4, 3.4, 0, 1.8, 0, 38],
   over: [-0.9, 2.85, -1.2, 0, 1.5, 1.3, 42],
+  portrait: [0.9, 2.3, 5.4, 0, 1.95, 0, 44],
 };
 
 // ---------- TIMELINE ----------

@@ -1,0 +1,8 @@
+{
+  "naziv": "Profilna slika",
+  "segments": [
+    { "scene": "studio", "shot": "portrait", "mood": "happy", "text": "", "dur": 2 },
+    { "scene": "studio", "shot": "portrait", "mood": "smug", "text": "", "dur": 2 },
+    { "scene": "studio", "shot": "portrait", "mood": "shock", "text": "", "dur": 2 }
+  ]
+}
