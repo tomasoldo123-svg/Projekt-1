@@ -3,6 +3,7 @@
 //
 //   node larp.js skripte/larp1-zivjeti-ovako.json
 //   node larp.js skripte/larp1-zivjeti-ovako.json --provjeri     (AI prepiše glas u tekst)
+//   node larp.js skripte/larp1-zivjeti-ovako.json --bez-glazbe   (samo glas – pjesmu dodaš u aplikaciji)
 //
 // Klipovi idu u mapu iz skripte ("klipovi", npr. larp/klipovi). Svaki segment ima "klip" (ime datoteke)
 // i po želji "od" (od koje sekunde klipa krenuti). Bilo koji format/orijentacija – sve se izreže na 1080x1920.
@@ -17,8 +18,9 @@ const args = process.argv.slice(2);
 const scriptPath = args.find(a => a.endsWith('.json'));
 if (!scriptPath) { console.error('Upotreba: node larp.js skripte/<skripta>.json [--provjeri]'); process.exit(1); }
 const tl = JSON.parse(fs.readFileSync(scriptPath, 'utf8'));
+if (args.includes('--bez-glazbe')) delete tl.glazba;   // pjesmu dodaješ u TikToku/Instagramu
 const base = path.basename(scriptPath, '.json');
-const out = path.join(ROOT, 'out', base + '.mp4');
+const out = path.join(ROOT, 'out', base + (args.includes('--bez-glazbe') ? '-bez-glazbe' : '') + '.mp4');
 const tmp = path.join(ROOT, 'out', '.larp-' + base);
 fs.mkdirSync(tmp, { recursive: true });
 const FPS = 30, W = 1080, H = 1920, VO = 0.2;

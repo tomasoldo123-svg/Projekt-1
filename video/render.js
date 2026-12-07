@@ -24,9 +24,10 @@ const scriptPath = args.find(a => a.endsWith('.json'));
 if (!scriptPath) { console.error('Upotreba: node render.js skripte/<skripta>.json [--glas file.mp3] [--fps 30] [--izlaz out/x.mp4] [--kadrovi 1,5,9]'); process.exit(1); }
 
 const tl = JSON.parse(fs.readFileSync(scriptPath, 'utf8'));
+if (args.includes('--bez-glazbe')) delete tl.glazba;
 const fps = Number(opt('fps', 30));
 const base = path.basename(scriptPath, '.json');
-const out = path.resolve(opt('izlaz', path.join(ROOT, 'out', base + '.mp4')));
+const out = path.resolve(opt('izlaz', path.join(ROOT, 'out', base + (args.includes('--bez-glazbe') ? '-bez-glazbe' : '') + '.mp4')));
 const voice = opt('glas');          // vlastita snimka (mp3/wav)
 const aiVoice = args.includes('--bez-ai-glasa') ? null : opt('ai-glas', tl.glas?.ime || 'liam');
 const stills = opt('kadrovi');
