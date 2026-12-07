@@ -133,9 +133,14 @@
       "scene": "kitchen",
       "shot": "close",
       "mood": "happy",
-      "text": "Kako se to radi? Link je u opisu.",
+      "text": "Kako se to radi? Napiši mi BOT u DM.",
       "gesture": "point",
-      "cta": true
+      "cta": true,
+      "hl": [
+        "BOT"
+      ]
     }
-  ]
+  ],
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "ctaHandle": "@perica.i.claude"
 }

@@ -8,11 +8,11 @@ Raspored: 1 video dnevno, najbolje 18–21 h. Isti video istog dana na sve tri m
 ---
 
 **Pon – V2 "POV: još radiš za 4 € na sat"** (`v2-zaradi-online.mp4`)
-> Svi misle da je prevara dok ne vide kako to stvarno radi 🤷‍♂️ Link u opisu 👇
+> Svi misle da je prevara dok ne vide kako to stvarno radi 🤷‍♂️ Napiši mi BOT u DM 📩
 > #claude #ai #zaradaonline #posao #hrvatska #botovi #pov
 
 **Uto – V3 "Šef ti kaže budi zahvalan"** (`v3-sef.mp4`)
-> Kad šef shvati da mu trebaš ti 😏 Link u opisu 👇
+> Kad šef shvati da mu trebaš ti 😏 Napiši mi BOT u DM 📩
 > #sef #posao #claude #ai #automatizacija #hrvatska #pov
 
 **Sri – V4 "3 bota koje firme plaćaju odmah"** (`v4-tri-bota.mp4`)
@@ -24,11 +24,11 @@ Raspored: 1 video dnevno, najbolje 18–21 h. Isti video istog dana na sve tri m
 > #ai #claude #zaradaonline #motivacija #hrvatska #biznis
 
 **Pet – V6 "Mama misli da si poludio"** (`v6-mama.mp4`)
-> Mama sad radi marketing za mene 😂 Link u opisu 👇
+> Mama sad radi marketing za mene 😂 Napiši mi BOT u DM 📩
 > #mama #ai #claude #botovi #pov #hrvatska
 
 **Sub – B1 "Perica mrzi svoj posao"** (`b1-perica-mrzi-posao.mp4`)
-> Perica više ne peče pomfrit 🍟 Link u opisu 👇
+> Perica više ne peče pomfrit 🍟 Napiši mi BOT u DM 📩
 > #pov #posao #ai #claude #hrvatska
 
 ---

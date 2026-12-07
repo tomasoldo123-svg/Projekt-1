@@ -631,6 +631,8 @@ function renderAt(t) {
   // CTA
   if (seg.cta) {
     show(ui.cta, true);
+    ui.cta.querySelector('.btn').innerHTML = TL.ctaTekst || 'LINK U OPISU';
+    ui.cta.querySelector('.hnd').textContent = TL.ctaHandle || '';
     const a = easeOutBack(clamp((lt - 0.5) / 0.4, 0, 1));
     ui.cta.style.opacity = clamp((lt - 0.5) / 0.15, 0, 1);
     ui.cta.style.transform = `scale(${0.5 + 0.5 * a + Math.sin(t * 6) * 0.02})`;

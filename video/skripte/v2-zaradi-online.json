@@ -194,7 +194,12 @@
       "mood": "happy",
       "gesture": "point",
       "cta": true,
-      "text": "Kako točno? Sve je u linku u opisu."
+      "text": "Kako točno? Napiši mi BOT u DM.",
+      "hl": [
+        "BOT"
+      ]
     }
-  ]
+  ],
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "ctaHandle": "@perica.i.claude"
 }
