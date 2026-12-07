@@ -1,0 +1,112 @@
+{
+  "naziv": "p2-perica-na-jahti (en)",
+  "titlovi": "rijec",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "glazbaGlasnoca": 0.14,
+  "ctaHandle": "@perica.i.claude",
+  "glas": {
+    "ime": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.08,
+    "jezik": "en"
+  },
+  "izgovor": {
+    "Perica": "Pereetsa",
+    "Perica!": "Pereetsa!",
+    "BOT": "bot"
+  },
+  "ctaTekst": "DM ME <b>BOT</b>",
+  "segments": [
+    {
+      "scene": "yacht",
+      "shot": "medium",
+      "mood": "smug",
+      "ton": "excited",
+      "title": {
+        "lines": [
+          "FIRST DAY",
+          "ON MY YACHT"
+        ],
+        "hl": [
+          "JAHTI",
+          "YACHT"
+        ]
+      },
+      "text": "First day on my own yacht. This is the fucking life."
+    },
+    {
+      "scene": "yacht",
+      "shot": "wide",
+      "mood": "neutral",
+      "ton": "whispers",
+      "tag": "10 MINUTES · LATER",
+      "text": "Ten minutes later…"
+    },
+    {
+      "scene": "yacht",
+      "shot": "close",
+      "mood": "sick",
+      "ton": "groaning",
+      "text": "I'm puking over the rail like a drunk seagull."
+    },
+    {
+      "scene": "yacht",
+      "shot": "macka",
+      "macka": "osuda",
+      "ton": "frustrated",
+      "text": "And the cat is judging me, for fuck’s sake."
+    },
+    {
+      "scene": "yacht",
+      "shot": "macka",
+      "macka": "osuda",
+      "ton": "laughs",
+      "text": "A five grand cat has a stronger stomach than me."
+    },
+    {
+      "scene": "dubai",
+      "shot": "wide",
+      "mood": "happy",
+      "text": "Okay, yachts aren't for me. Dubai it is."
+    },
+    {
+      "scene": "dubai",
+      "shot": "close",
+      "mood": "shock",
+      "ton": "shouting",
+      "text": "A hundred and twenty degrees. My fucking flip flops melted."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "smug",
+      "gesture": "type",
+      "text": "You know what? I'm staying home. AC, coffee, laptop."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "neutral",
+      "gesture": "type",
+      "phone": {
+        "type": "code"
+      },
+      "text": "And I build bots for businesses from my couch."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "text": "Want to know how? DM me BOT."
+    }
+  ]
+}

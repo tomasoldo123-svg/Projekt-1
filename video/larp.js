@@ -36,7 +36,7 @@ const esc = p => p.replace(/\\/g, '/').replace(/:/g, '\\:').replace(/'/g, "\\'")
 
 // 1) glas i vremena riječi
 const mp3 = addVoice(tl, tl.glas?.ime || 'ZLYZToA7aDsMbHwM9AOr', path.join(ROOT, 'out', '.tts'));
-if (args.includes('--provjeri')) console.log('\nAI je čuo:\n' + transcribe(mp3) + '\n');
+if (args.includes('--provjeri')) console.log('\nAI je čuo:\n' + transcribe(mp3, tl.glas?.jezik || 'hr') + '\n');
 const segs = tl.segments;
 segs.forEach((s, i) => {
   s.t0 = i === 0 ? 0 : VO + s._words[0].t0 - 0.1;

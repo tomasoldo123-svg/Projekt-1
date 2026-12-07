@@ -31,7 +31,7 @@ function curl(args, input) {
 
 function tts(text, voice, settings, cacheDir) {
   const voiceId = GLASOVI[voice] || voice;
-  const body = { text, model_id: settings.model || 'eleven_multilingual_v2', language_code: 'hr',
+  const body = { text, model_id: settings.model || 'eleven_multilingual_v2', language_code: settings.jezik || 'hr',
     voice_settings: { stability: 0.5, similarity_boost: 0.8, style: 0.35, speed: 1.05, ...(settings.voice || {}) } };
   const key = crypto.createHash('sha1').update(voiceId + JSON.stringify(body)).digest('hex').slice(0, 16);
   const mp3 = path.join(cacheDir, key + '.mp3'), js = path.join(cacheDir, key + '.json');
@@ -51,9 +51,9 @@ function tts(text, voice, settings, cacheDir) {
 }
 
 // Provjera izgovora: ElevenLabs speech-to-text prepiše snimku natrag u tekst.
-function transcribe(file) {
+function transcribe(file, jezik = 'hr') {
   const r = curl(['-X', 'POST', 'https://api.elevenlabs.io/v1/speech-to-text', '-H', `xi-api-key: ${KEY()}`,
-    '-F', 'model_id=scribe_v1', '-F', 'language_code=hr', '-F', `file=@${file}`]);
+    '-F', 'model_id=scribe_v1', '-F', `language_code=${jezik}`, '-F', `file=@${file}`]);
   if (r.status !== 200) throw new Error(`STT ${r.status}: ${r.text.slice(0, 200)}`);
   return JSON.parse(r.text).text;
 }

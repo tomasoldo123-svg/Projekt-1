@@ -1,0 +1,132 @@
+{
+  "naziv": "p3-perica-drive-thru (hr)",
+  "titlovi": "rijec",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "glazbaGlasnoca": 0.14,
+  "ctaHandle": "@perica.i.claude",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.15
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "AI": "ej-aj",
+    "DM": "di-em",
+    "drive-thru": "drajv-tru",
+    "menu": "meni",
+    "Lambo": "Lambo",
+    "Lambu": "Lambu"
+  },
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "segments": [
+    {
+      "scene": "lambo",
+      "shot": "auto",
+      "mood": "smug",
+      "ton": "excited",
+      "title": {
+        "lines": [
+          "PLAN KAD SE",
+          "OBOGATIM"
+        ],
+        "hl": [
+          "OBOGATIM",
+          "RICH"
+        ]
+      },
+      "text": "Kad se obogatim, dođem u Lambu na drive-thru u svoj stari jebeni posao."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "dvoje",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0.2,
+          0,
+          0.2
+        ]
+      },
+      "speaker": "sef",
+      "mood": "shock",
+      "silent": true,
+      "text": "Šef me vidi i ispadne mu pljeskavica iz ruke."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "angry",
+      "ton": "angry",
+      "text": "Kaže: Perice, odakle ti to? Jesi prodao bubreg?"
+    },
+    {
+      "scene": "lambo",
+      "shot": "medium",
+      "mood": "smug",
+      "ton": "calm",
+      "text": "Ne, šefe. Radim AI botove za firme."
+    },
+    {
+      "scene": "lambo",
+      "shot": "medium",
+      "mood": "happy",
+      "text": "Jedan veliki menu. I nemoj mi pljunuti u pomfrit, jebote."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "smug",
+      "silent": true,
+      "ton": "whispers",
+      "text": "On se samo nasmije…"
+    },
+    {
+      "scene": "lambo",
+      "shot": "close",
+      "mood": "shock",
+      "ton": "shouting",
+      "text": "I pljune mi u pomfrit. U pičku materinu!"
+    },
+    {
+      "scene": "lambo",
+      "shot": "medium",
+      "mood": "bored",
+      "ton": "sighs",
+      "text": "Neke stvari se nikad ne mijenjaju."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "text": "Hoćeš i ti raditi botove? Napiši mi BOT u DM."
+    }
+  ]
+}

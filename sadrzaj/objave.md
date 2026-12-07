@@ -44,3 +44,23 @@ Savjeti:
 - **LARP 5 – Šef: nema povišice!** Opis: "Perica još nije u Dubaiju. Ali radi na tome. 🍟➡️🌴 Napiši mi BOT u DM 📩"
 Pjesmu (Mercy, A Milli…) dodaj u aplikaciji na verziju `-bez-glazbe`, glasnoća ~15–20 %. Uključi AI oznaku.
 Za komentare: prikvači komentar "Koji si ti razlog? 1, 2 ili 3? 👇" – komentari dižu doseg.
+
+## Perica "bogat" serija (3D, HR + EN)
+Videi: `p1-perica-se-obogatio`, `p2-perica-na-jahti`, `p3-perica-drive-thru`, svaki `-hr` i `-en` (+ `-bez-glazbe`).
+
+| Video | Opis HR | Caption EN |
+|---|---|---|
+| P1 | "Najbolji san ikad… dok šef nije upao 😤🍟 Napiši mi BOT u DM 📩" | "Best dream ever… until my boss showed up 😤🍟 DM me BOT 📩" |
+| P2 | "Jahta 1 : Perica 0 🤢🛥️ Napiši mi BOT u DM 📩" | "Yacht 1 : Perica 0 🤢🛥️ DM me BOT 📩" |
+| P3 | "Neke stvari se nikad ne mijenjaju 💀 Napiši mi BOT u DM 📩" | "Some things never change 💀 DM me BOT 📩" |
+
+Hashtagovi HR: #perica #humor #ai #claude #hrvatska #balkan #fyp
+Hashtagovi EN: #perica #funny #ai #claude #sidehustle #animation #fyp
+
+**Engleske verzije – preporuka:** objavljuj ih na ZASEBNOM računu (npr. @perica.and.claude), ne na istom.
+Kad se jezici miješaju na jednom profilu, algoritam ne zna kome te pokazati, a hrvatski pratitelji
+preskaču engleske videe (i obrnuto) → pada prosječno gledanje i doseg oba. Dva računa, isti dan, isto vrijeme.
+Za EN račun najbolje vrijeme je navečer po američkom vremenu (≈ 01:00–03:00 kod nas) ili 19:30 za UK/EU publiku.
+
+Prikvačeni komentar (dižu komentare i share): P1 "Šta bi ti prvo kupio? 👇" / "What would you buy first? 👇",
+P2 "Tagaj frenda koji bi povraćao na jahti 🤢" / "Tag a friend who'd puke on a yacht 🤢".

@@ -57,6 +57,7 @@ function makeSfx(dir) {
   const sfx = {
     whoosh: ['-f', 'lavfi', '-i', 'anoisesrc=d=0.4:c=pink:a=0.6', '-af', 'highpass=f=600,lowpass=f=5000,afade=t=in:d=0.15,afade=t=out:st=0.15:d=0.25,volume=0.5'],
     pop: ['-f', 'lavfi', '-i', "aevalsrc='0.7*sin(2*PI*(380+1800*t)*t)*exp(-28*t)':d=0.18:s=44100"],
+    boom: ['-f', 'lavfi', '-i', "aevalsrc='0.9*sin(2*PI*(60-30*t)*t)*exp(-6*t)':d=0.6:s=44100"],
     ding: ['-f', 'lavfi', '-i', "aevalsrc='0.35*sin(2*PI*1320*t)*exp(-5*t)+0.2*sin(2*PI*1980*t)*exp(-7*t)':d=1:s=44100"],
   };
   for (const [n, a] of Object.entries(sfx)) ff([...a, '-ac', '2', '-ar', '44100', path.join(dir, n + '.wav')]);
@@ -66,7 +67,7 @@ function makeSfx(dir) {
   if (aiVoice && !voice) {
     const mp3 = addVoice(tl, aiVoice, path.join(path.dirname(out), '.tts'));
     if (args.includes('--provjeri')) {
-      const heard = transcribe(mp3);
+      const heard = transcribe(mp3, tl.glas?.jezik || 'hr');
       console.log('\nAI je čuo:\n' + heard + '\n');
       fs.writeFileSync(out.replace(/\.mp4$/, '.provjera.txt'), heard + '\n');
     }
@@ -140,16 +141,22 @@ function makeSfx(dir) {
     const ms = Math.round(info.voice.t * 1000);
     filters.push(`[${idx}:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay=${ms}|${ms}[g]`); labels.push('[g]');
   }
-  if (info.music) {
-    const idx = inputs.filter(x => x === '-i').length;
-    inputs.push('-stream_loop', '-1', '-i', path.resolve(ROOT, info.music));
-    const vol = tl.glazbaGlasnoca ?? 0.16, fadeAt = Math.max(0, info.duration - 1.5).toFixed(2);
-    filters.push(`[${idx}:a]aformat=sample_rates=44100:channel_layouts=stereo,atrim=0:${info.duration.toFixed(2)},volume=${vol},afade=t=in:d=0.3,afade=t=out:st=${fadeAt}:d=1.5[m]`);
-    labels.push('[m]');
-  }
-  filters.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100,apad[a]`);
-  ff([...inputs, '-filter_complex', filters.join(';'), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
-    '-t', info.duration.toFixed(3), '-movflags', '+faststart', out]);
+  const mixBase = { inputs: [...inputs], filters: [...filters], labels: [...labels] };
+  const mix = (withMusic, file) => {
+    const inp = [...mixBase.inputs], fil = [...mixBase.filters], lab = [...mixBase.labels];
+    if (withMusic && info.music) {
+      const idx = inp.filter(x => x === '-i').length;
+      inp.push('-stream_loop', '-1', '-i', path.resolve(ROOT, info.music));
+      const vol = tl.glazbaGlasnoca ?? 0.16, fadeAt = Math.max(0, info.duration - 1.5).toFixed(2);
+      fil.push(`[${idx}:a]aformat=sample_rates=44100:channel_layouts=stereo,atrim=0:${info.duration.toFixed(2)},volume=${vol},afade=t=in:d=0.3,afade=t=out:st=${fadeAt}:d=1.5[m]`);
+      lab.push('[m]');
+    }
+    fil.push(`${lab.join('')}amix=inputs=${lab.length}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100,apad[a]`);
+    ff([...inp, '-filter_complex', fil.join(';'), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
+      '-t', info.duration.toFixed(3), '-movflags', '+faststart', file]);
+    console.log('Gotovo:', file);
+  };
+  mix(true, out);
+  if (args.includes('--obje') && info.music) mix(false, out.replace(/\.mp4$/, '-bez-glazbe.mp4'));
   fs.unlinkSync(tmpVideo);
-  console.log('Gotovo:', out);
 })().catch(e => { console.error(e); process.exit(1); });
