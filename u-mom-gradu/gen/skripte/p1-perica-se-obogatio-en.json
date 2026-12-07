@@ -1,0 +1,124 @@
+{
+  "naziv": "p1-perica-se-obogatio (en)",
+  "titlovi": "rijec",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "glazbaGlasnoca": 0.14,
+  "ctaHandle": "@perica.i.claude",
+  "glas": {
+    "ime": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.08,
+    "jezik": "en"
+  },
+  "izgovor": {
+    "Perica": "Pereetsa",
+    "Perica!": "Pereetsa!",
+    "BOT": "bot"
+  },
+  "ctaTekst": "DM ME <b>BOT</b>",
+  "segments": [
+    {
+      "scene": "yacht",
+      "shot": "medium",
+      "mood": "smug",
+      "ton": "excited",
+      "novac": true,
+      "title": {
+        "lines": [
+          "POV: PERICA",
+          "GOT RICH"
+        ],
+        "hl": [
+          "OBOGATIO",
+          "RICH"
+        ]
+      },
+      "text": "Look at me now, motherfuckers. Yacht. Champagne."
+    },
+    {
+      "scene": "yacht",
+      "shot": "macka",
+      "mood": "smug",
+      "text": "And a five thousand euro Bengal cat."
+    },
+    {
+      "scene": "yacht",
+      "shot": "macka",
+      "macka": "osuda",
+      "ton": "laughs",
+      "text": "Who looks at me like I stole her fucking tuna."
+    },
+    {
+      "scene": "lambo",
+      "shot": "auto",
+      "mood": "happy",
+      "text": "Lambo. Yellow. Like my old work uniform."
+    },
+    {
+      "scene": "lambo",
+      "shot": "medium",
+      "mood": "shock",
+      "ton": "frustrated",
+      "text": "I just don't know how to start this piece of shit."
+    },
+    {
+      "scene": "dubai",
+      "shot": "wide",
+      "mood": "shock",
+      "text": "Dubai. A hundred and twenty degrees."
+    },
+    {
+      "scene": "dubai",
+      "shot": "close",
+      "mood": "smug",
+      "novac": true,
+      "text": "Sweating like at the fryer. But in Prada."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "dvoje",
+      "likovi": {
+        "perica": [
+          -0.8,
+          0,
+          0.1,
+          0.35
+        ],
+        "sef": [
+          0.9,
+          0,
+          0.2,
+          -0.4
+        ]
+      },
+      "speaker": "sef",
+      "mood": "angry",
+      "otherMood": "bored",
+      "ton": "shouting",
+      "big": "WAKE UP!",
+      "text": "Perica! Wake up, your fries are burning, goddammit!"
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "shock",
+      "ton": "whispers",
+      "text": "Fuck… It was a dream."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "smug",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "text": "But the dream taught me one thing: bots work while you sleep. DM me BOT."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "naziv": "LARP 5 – Šef mi kaže: nema povišice",
+  "klipovi": "larp/px",
+  "naslov": "ŠEF: NEMA|POVIŠICE!",
+  "glazba": "glazba/luxury-trap.mp3",
+  "glazbaGlasnoca": 0.2,
+  "glas": { "ime": "ZLYZToA7aDsMbHwM9AOr", "model": "eleven_v3", "voice": { "stability": 0.0, "similarity_boost": 0.85 }, "tempo": 1.15 },
+  "izgovor": { "Claude": "Klod", "AI": "ej-aj", "AI-em": "ej-ajem", "AI-a": "ej-aja", "AI-u": "ej-aju", "DM": "di-em" },
+  "ctaTekst": "NAPIŠI BOT U DM",
+  "ctaHandle": "@perica.i.claude",
+  "segments": [
+    { "klip": "perica-sef.mp4", "ton": "angry", "text": "Šef mi kaže: Perice, nema povišice, jebote." },
+    { "klip": "perica-pauza.mp4", "ton": "calm", "text": "Ja mu kažem: nema problema, šefe." },
+    { "klip": "laptop.mp4", "ton": "whispers", "text": "Dođem doma, otvorim laptop i učim raditi AI botove.", "hl": ["botove."] },
+    { "klip": ["brojanje.mp4", "zlato.mp4"], "text": "Bot koji salonu odgovara na poruke dok frizerka šiša.", "hl": ["salonu"] },
+    { "klip": "guzva.mp4", "ton": "angry", "text": "Ujutro opet friteza. Navečer opet botovi. Svaki jebeni dan." },
+    { "klip": "budilica.mp4", "fokus": 0.75, "text": "Šef me sad zove: Perice, gdje si, u pičku materinu?" },
+    { "klip": ["dubai-more.mp4", "sampanjac.mp4"], "ton": "excited", "text": "A ja? Ja sam, jebote, u Dubaiju!", "hl": ["Dubaiju!"] },
+    { "klip": "perica-friteza.mp4", "ton": "laughs", "text": "Ma šalim se, još sam kod friteze. Ali ne zadugo.", "hl": ["zadugo."] },
+    { "klip": "lambo2.mp4", "ton": "shouting", "text": "Hoćeš i ti? Napiši mi BOT u DM.", "hl": ["BOT"] }
+  ]
+}

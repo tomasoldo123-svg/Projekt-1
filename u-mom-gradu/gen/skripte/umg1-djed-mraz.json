@@ -1,0 +1,567 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.12
+  },
+  "izgovor": {
+    "huss": "hus",
+    "Huss": "Hus",
+    "hussu": "husu",
+    "stream": "strim",
+    "streamu": "strimu",
+    "Bloodmaster": "Bladmaster",
+    "chat": "čet",
+    "autotune": "autotjun",
+    "online": "onlajn",
+    "LED": "led",
+    "subwoofer": "sabvufer",
+    "Mekiju": "Mekiju"
+  },
+  "naziv": "U mom gradu – Djed Mraz i huss huss huss",
+  "glazba": "glazba/bozic.mp3",
+  "segments": [
+    {
+      "scene": "xmas",
+      "shot": "medium",
+      "mood": "neutral",
+      "ton": "deadpan",
+      "text": "U mom gradu, Djed Mraz ne pita jesi li bio dobar.",
+      "title": {
+        "lines": [
+          "U MOM GRADU",
+          "DJED MRAZ JE..."
+        ],
+        "hl": [
+          "MRAZ"
+        ]
+      }
+    },
+    {
+      "scene": "fireplace",
+      "shot": "close",
+      "speaker": "djed",
+      "mood": "smug",
+      "silent": true,
+      "text": "Pita samo jedno: znaš li reći huss huss huss?",
+      "bubble": "HUSS HUSS HUSS?",
+      "bubbleTop": 300
+    },
+    {
+      "scene": "fireplace",
+      "shot": "medium",
+      "speaker": "djed",
+      "mood": "neutral",
+      "silent": true,
+      "drzi": "krumpir",
+      "text": "Ako znaš, dobiješ poklon. Ako ne znaš, dobiješ krumpir.",
+      "hl": [
+        "krumpir."
+      ]
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "ton": "sighs",
+      "text": "Ja radim na fritezi u Mekiju za četiri eura na sat. Krumpira mi, jebote, ne fali.",
+      "tag": "PERICA · 4 €/SAT"
+    },
+    {
+      "scene": "stream",
+      "shot": "medium",
+      "speaker": "prase",
+      "mood": "shock",
+      "ton": "excited",
+      "text": "Prošlog Božića, Baka Prase je rekao huss huss huss tako glasno da su susjedi zvali policiju.",
+      "tag": "BAKA PRASE",
+      "bubble": "HUSS HUSS HUSS!!!",
+      "chat": true
+    },
+    {
+      "scene": "stream",
+      "shot": "close",
+      "speaker": "prase",
+      "mood": "happy",
+      "silent": true,
+      "text": "Dobio je novi kompjuter. Stari je prodao za tri kile ćevapa.",
+      "hl": [
+        "ćevapa."
+      ]
+    },
+    {
+      "scene": "stage",
+      "shot": "medium",
+      "speaker": "grse",
+      "mood": "smug",
+      "drzi": "mikrofon",
+      "fx": "note",
+      "text": "Grše je izrepao huss huss huss na autotune i dobio zlatni mikrofon.",
+      "tag": "GRŠE",
+      "hl": [
+        "zlatni"
+      ]
+    },
+    {
+      "scene": "stream",
+      "shot": "medium",
+      "samo": true,
+      "likovi": {
+        "blood": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "blood",
+      "mood": "smug",
+      "silent": true,
+      "text": "Bloodmaster je rekao huss huss huss na streamu, i chat je pao.",
+      "tag": "BLOODMASTER",
+      "chat": "huss"
+    },
+    {
+      "scene": "stream",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "blood": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "blood",
+      "mood": "bored",
+      "silent": true,
+      "ton": "deadpan",
+      "text": "Ne server. Chat. Ljudi su popadali sa stolica."
+    },
+    {
+      "scene": "xmas",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "kofs": [
+          0,
+          0,
+          0.3
+        ]
+      },
+      "speaker": "kofs",
+      "mood": "shock",
+      "silent": true,
+      "text": "Marko Kofs je pokušao, ali je kihnuo na drugom hussu.",
+      "tag": "MARKO KOFS",
+      "bubble": "HUSS... HAPČIH!"
+    },
+    {
+      "scene": "fireplace",
+      "shot": "dvoje",
+      "likovi": {
+        "djed": [
+          -0.9,
+          0,
+          0.1,
+          0.35
+        ],
+        "kofs": [
+          0.9,
+          0,
+          0.2,
+          -0.4
+        ]
+      },
+      "speaker": "djed",
+      "mood": "angry",
+      "otherMood": "sad",
+      "silent": true,
+      "drzi": "krumpir",
+      "ton": "sighs",
+      "text": "Djed Mraz ga je pogledao, uzdahnuo, i dao mu krumpir."
+    },
+    {
+      "scene": "xmas",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "kofs": [
+          0,
+          0,
+          0.3
+        ]
+      },
+      "speaker": "kofs",
+      "mood": "cry",
+      "silent": true,
+      "text": "Kofs je plakao dva dana."
+    },
+    {
+      "scene": "basement",
+      "shot": "medium",
+      "mood": "bored",
+      "krumpiri": 14,
+      "text": "Ja nikad nisam znao reći huss huss huss. Imam četrnaest krumpira u podrumu.",
+      "hl": [
+        "četrnaest"
+      ]
+    },
+    {
+      "scene": "basement",
+      "shot": "close",
+      "mood": "smug",
+      "drzi": "zdravko",
+      "krumpiri": 13,
+      "ton": "deadpan",
+      "text": "Jedan je proklijao. Zove se Zdravko.",
+      "hl": [
+        "Zdravko."
+      ]
+    },
+    {
+      "scene": "xmas",
+      "shot": "dvoje",
+      "likovi": {
+        "perica": [
+          -0.9,
+          0,
+          0.3,
+          0.3
+        ],
+        "kofs": [
+          0.9,
+          0,
+          0.3,
+          -0.3
+        ]
+      },
+      "mood": "smug",
+      "otherMood": "smug",
+      "text": "Ove godine, Kofs i ja smo napravili plan. Cijeli prosinac smo vježbali.",
+      "bubble": "huss... huss..."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "dvoje",
+      "likovi": {
+        "perica": [
+          -0.8,
+          0,
+          0.1,
+          0.35
+        ],
+        "sef": [
+          0.9,
+          0,
+          0.2,
+          -0.4
+        ]
+      },
+      "mood": "happy",
+      "otherMood": "angry",
+      "text": "Čak i na fritezi.",
+      "bubble": "HUSS HUSS!"
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "angry",
+      "ton": "shouting",
+      "text": "Šef je rekao: Perice, još jedan huss i ideš van, jebote!",
+      "big": "VAN!"
+    },
+    {
+      "scene": "roof",
+      "shot": "nebo",
+      "speaker": "djed",
+      "samo": true,
+      "likovi": {},
+      "saonice": "leti",
+      "ton": "excited",
+      "text": "Na Badnjak, u ponoć, Djed Mraz je sletio na krov."
+    },
+    {
+      "scene": "roof",
+      "shot": "wide",
+      "speaker": "djed",
+      "mood": "smug",
+      "silent": true,
+      "saonice": "krov",
+      "text": "Saonice su mu imale LED svjetla i subwoofer.",
+      "hl": [
+        "subwoofer."
+      ]
+    },
+    {
+      "scene": "fireplace",
+      "shot": "dvoje",
+      "likovi": {
+        "djed": [
+          -0.9,
+          0,
+          0.1,
+          0.35
+        ],
+        "perica": [
+          0.9,
+          0,
+          0.2,
+          -0.4
+        ]
+      },
+      "speaker": "djed",
+      "mood": "neutral",
+      "otherMood": "shock",
+      "silent": true,
+      "drzi": "popis",
+      "text": "Sišao je kroz dimnjak, otvorio popis i pogledao me."
+    },
+    {
+      "scene": "fireplace",
+      "shot": "close",
+      "speaker": "djed",
+      "mood": "neutral",
+      "text": "Ime?"
+    },
+    {
+      "scene": "fireplace",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.2
+        ]
+      },
+      "mood": "shock",
+      "ton": "whispers",
+      "text": "Huss."
+    },
+    {
+      "scene": "fireplace",
+      "shot": "close",
+      "speaker": "djed",
+      "mood": "angry",
+      "ton": "frustrated",
+      "text": "Ne, ime, jebote."
+    },
+    {
+      "scene": "fireplace",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.2
+        ]
+      },
+      "mood": "shock",
+      "ton": "whispers",
+      "text": "Huss huss."
+    },
+    {
+      "scene": "fireplace",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "kofs": [
+          0,
+          0,
+          0.2
+        ]
+      },
+      "speaker": "kofs",
+      "mood": "shock",
+      "ton": "whispers",
+      "text": "Kofs je šapnuo: brate, rekao si samo dva."
+    },
+    {
+      "scene": "fireplace",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.2
+        ]
+      },
+      "mood": "bored",
+      "ton": "sighs",
+      "text": "Dva. U kurac."
+    },
+    {
+      "scene": "fireplace",
+      "shot": "dvoje",
+      "likovi": {
+        "djed": [
+          -0.9,
+          0,
+          0.1,
+          0.35
+        ],
+        "oliver": [
+          0.9,
+          0,
+          0.3,
+          -0.35
+        ]
+      },
+      "speaker": "oliver",
+      "mood": "happy",
+      "otherMood": "shock",
+      "silent": true,
+      "text": "Onda je iz kuhinje ušao Oliver, s gitarom,",
+      "tag": "OLIVER"
+    },
+    {
+      "scene": "roof",
+      "shot": "wide",
+      "samo": true,
+      "likovi": {
+        "oliver": [
+          0.4,
+          0,
+          0.6
+        ]
+      },
+      "speaker": "oliver",
+      "mood": "happy",
+      "silent": true,
+      "saonice": "krov",
+      "fx": "note",
+      "text": "i zapjevao huss huss huss tako lijepo da su se sobovi rasplakali."
+    },
+    {
+      "scene": "fireplace",
+      "shot": "close",
+      "speaker": "djed",
+      "mood": "cry",
+      "ton": "crying",
+      "text": "Djed Mraz je sjeo na kauč i rekao: tristo godina čekam da netko to kaže kako treba.",
+      "fx": "srce"
+    },
+    {
+      "scene": "beach",
+      "shot": "medium",
+      "speaker": "djed",
+      "mood": "happy",
+      "silent": true,
+      "text": "I od tada Oliver vozi saonice, a Djed Mraz je na Hvaru.",
+      "hl": [
+        "Hvaru."
+      ]
+    },
+    {
+      "scene": "xmas",
+      "shot": "grupa",
+      "likovi": {
+        "perica": null,
+        "prase": [
+          -1.95,
+          0,
+          0.1
+        ],
+        "grse": [
+          -0.65,
+          0,
+          0.3
+        ],
+        "blood": [
+          0.65,
+          0,
+          0.3
+        ],
+        "kofs": [
+          1.95,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "grse",
+      "mood": "happy",
+      "otherMood": "happy",
+      "silent": true,
+      "pokloni": true,
+      "konfeti": true,
+      "macka2": true,
+      "text": "Ove godine svi su dobili poklon. Čak i mačka."
+    },
+    {
+      "scene": "basement",
+      "shot": "close",
+      "mood": "bored",
+      "drzi": "krumpir",
+      "ton": "deadpan",
+      "text": "A ja? Ja sam dobio krumpir. Petnaesti.",
+      "hl": [
+        "Petnaesti."
+      ]
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "angry",
+      "drzi": "krumpir",
+      "ton": "frustrated",
+      "text": "Barem znam što ću s njim. Pomfrit, u pičku materinu."
+    },
+    {
+      "scene": "xmas",
+      "shot": "grupa",
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.6
+        ],
+        "prase": [
+          -1.95,
+          0,
+          0.1
+        ],
+        "grse": [
+          -0.98,
+          0,
+          0.3
+        ],
+        "blood": [
+          0.98,
+          0,
+          0.3
+        ],
+        "kofs": [
+          1.95,
+          0,
+          0.1
+        ]
+      },
+      "mood": "happy",
+      "otherMood": "happy",
+      "gesture": "wave",
+      "konfeti": true,
+      "ton": "excited",
+      "text": "Što ti želiš za Božić? Napiši u komentar. Huss huss huss!",
+      "hl": [
+        "komentar."
+      ]
+    }
+  ]
+}

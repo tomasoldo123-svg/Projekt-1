@@ -1,0 +1,115 @@
+{
+  "naziv": "p2-perica-na-jahti (hr)",
+  "titlovi": "rijec",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "glazbaGlasnoca": 0.14,
+  "ctaHandle": "@perica.i.claude",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.15
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "AI": "ej-aj",
+    "DM": "di-em",
+    "drive-thru": "drajv-tru",
+    "menu": "meni",
+    "Lambo": "Lambo",
+    "Lambu": "Lambu"
+  },
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "segments": [
+    {
+      "scene": "yacht",
+      "shot": "medium",
+      "mood": "smug",
+      "ton": "excited",
+      "title": {
+        "lines": [
+          "PRVI DAN",
+          "NA JAHTI"
+        ],
+        "hl": [
+          "JAHTI",
+          "YACHT"
+        ]
+      },
+      "text": "Prvi dan na svojoj jahti, jebote. Ovo je život."
+    },
+    {
+      "scene": "yacht",
+      "shot": "wide",
+      "mood": "neutral",
+      "ton": "whispers",
+      "tag": "10 MINUTA · KASNIJE",
+      "text": "Deset minuta kasnije…"
+    },
+    {
+      "scene": "yacht",
+      "shot": "close",
+      "mood": "sick",
+      "ton": "groaning",
+      "text": "Povraćam preko ograde kao pijani galeb."
+    },
+    {
+      "scene": "yacht",
+      "shot": "macka",
+      "macka": "osuda",
+      "ton": "frustrated",
+      "text": "A mačka me gleda s gađenjem, u pičku materinu."
+    },
+    {
+      "scene": "yacht",
+      "shot": "macka",
+      "macka": "osuda",
+      "ton": "laughs",
+      "text": "Mačka od pet tisuća eura ima jači želudac od mene."
+    },
+    {
+      "scene": "dubai",
+      "shot": "wide",
+      "mood": "happy",
+      "text": "Dobro, jahta nije za mene. Idem u Dubai."
+    },
+    {
+      "scene": "dubai",
+      "shot": "close",
+      "mood": "shock",
+      "ton": "shouting",
+      "text": "Pedeset stupnjeva. Rastopile mi se jebene japanke."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "smug",
+      "gesture": "type",
+      "text": "Znaš šta? Ostajem doma. Klima, kava, laptop."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "neutral",
+      "gesture": "type",
+      "phone": {
+        "type": "code"
+      },
+      "text": "I radim botove za firme s kauča."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "text": "Hoćeš znati kako? Napiši mi BOT u DM."
+    }
+  ]
+}

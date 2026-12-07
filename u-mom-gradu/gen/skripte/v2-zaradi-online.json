@@ -1,0 +1,205 @@
+{
+  "naziv": "V2 – POV: još radiš za 4 € na sat",
+  "titlovi": "rijec",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_multilingual_v2",
+    "voice": {
+      "stability": 0.5,
+      "similarity_boost": 0.8,
+      "style": 0.3,
+      "speed": 1.1
+    }
+  },
+  "izgovor": {
+    "Claude": "Klod",
+    "Claudea": "Kloda",
+    "TikTok": "Tiktok",
+    "online": "onlajn"
+  },
+  "segments": [
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "JOŠ RADIŠ ZA",
+          "4 € NA SAT"
+        ],
+        "hl": [
+          "4",
+          "€"
+        ]
+      },
+      "text": "Ustaješ u pet ujutro."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "text": "Za jebenih četiri eura na sat."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "medium",
+      "mood": "angry",
+      "text": "Šef ti viče."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "angry",
+      "text": "Friteza ti prska po jebenim rukama."
+    },
+    {
+      "scene": "locker",
+      "shot": "medium",
+      "mood": "neutral",
+      "gesture": "phone",
+      "tag": "PAUZA · 15 MIN",
+      "text": "Na pauzi skrolaš TikTok."
+    },
+    {
+      "scene": "locker",
+      "shot": "close",
+      "mood": "neutral",
+      "gesture": "phone",
+      "phone": {
+        "type": "video",
+        "title": "Kako zarađujem online s AI‑jem",
+        "views": "2.1M"
+      },
+      "text": "Neki lik zarađuje online."
+    },
+    {
+      "scene": "locker",
+      "shot": "close",
+      "mood": "smug",
+      "text": "Ti misliš: ma da, jebote. Još jedan prevarant."
+    },
+    {
+      "scene": "locker",
+      "shot": "low",
+      "mood": "shock",
+      "text": "Ali onda vidiš kako on to zapravo radi."
+    },
+    {
+      "scene": "room",
+      "shot": "medium",
+      "mood": "neutral",
+      "gesture": "type",
+      "card": {
+        "label": "KORAK 1",
+        "title": "UZMEŠ CLAUDE",
+        "sub": "AI za 20 € mjesečno",
+        "n": 1,
+        "of": 3
+      },
+      "text": "Uzme Claude. AI za dvadeset eura mjesečno."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "neutral",
+      "gesture": "type",
+      "phone": {
+        "type": "chat",
+        "prompt": "Napravi mi bota koji odgovara kupcima na poruke."
+      },
+      "card": {
+        "label": "KORAK 2",
+        "title": "RADIŠ BOTOVE",
+        "sub": "poruke, mailovi, tablice, računi",
+        "n": 2,
+        "of": 3
+      },
+      "text": "I s njim radi jebene botove za firme."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "shock",
+      "text": "Ti ne znaš programirati."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "smug",
+      "phone": {
+        "type": "code"
+      },
+      "text": "Ne zna ni on, jebote. Claude napiše sve."
+    },
+    {
+      "scene": "salon",
+      "shot": "wide",
+      "mood": "happy",
+      "otherMood": "neutral",
+      "card": {
+        "label": "KORAK 3",
+        "title": "FIRME TI PLATE",
+        "sub": "one nemaju pojma kako se to radi",
+        "n": 3,
+        "of": 3
+      },
+      "text": "Firme nemaju pojma kako se to radi."
+    },
+    {
+      "scene": "salon",
+      "shot": "medium",
+      "mood": "happy",
+      "otherMood": "happy",
+      "text": "Pa plate tebi da im složiš."
+    },
+    {
+      "scene": "room",
+      "shot": "medium",
+      "mood": "happy",
+      "gesture": "phone",
+      "phone": {
+        "type": "notify",
+        "items": [
+          {
+            "icon": "€",
+            "title": "Uplata primljena",
+            "text": "Salon Ana · bot za poruke"
+          },
+          {
+            "icon": "€",
+            "title": "Uplata primljena",
+            "text": "Kafić Mlin · bot za rezervacije"
+          },
+          {
+            "icon": "✉",
+            "blue": true,
+            "title": "Nova poruka",
+            "text": "Treba mi isto za trgovinu 🙏"
+          }
+        ]
+      },
+      "text": "Prvi klijent. Pa drugi. Pa jebeni treći."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "smug",
+      "text": "A friteza? Jebeš fritezu."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "text": "Kako točno? Napiši mi BOT u DM.",
+      "hl": [
+        "BOT"
+      ]
+    }
+  ],
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "ctaHandle": "@perica.i.claude"
+}

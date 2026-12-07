@@ -1,0 +1,127 @@
+{
+  "naziv": "p1-perica-se-obogatio (hr)",
+  "titlovi": "rijec",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "glazbaGlasnoca": 0.14,
+  "ctaHandle": "@perica.i.claude",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.15
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "AI": "ej-aj",
+    "DM": "di-em",
+    "drive-thru": "drajv-tru",
+    "menu": "meni",
+    "Lambo": "Lambo",
+    "Lambu": "Lambu"
+  },
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "segments": [
+    {
+      "scene": "yacht",
+      "shot": "medium",
+      "mood": "smug",
+      "ton": "excited",
+      "novac": true,
+      "title": {
+        "lines": [
+          "POV: PERICA",
+          "SE OBOGATIO"
+        ],
+        "hl": [
+          "OBOGATIO",
+          "RICH"
+        ]
+      },
+      "text": "Pogledaj me sad, jebote. Jahta. Šampanjac."
+    },
+    {
+      "scene": "yacht",
+      "shot": "macka",
+      "mood": "smug",
+      "text": "I bengalska mačka od pet tisuća eura."
+    },
+    {
+      "scene": "yacht",
+      "shot": "macka",
+      "macka": "osuda",
+      "ton": "laughs",
+      "text": "Koja me gleda kao da sam joj ukrao jebenu konzervu."
+    },
+    {
+      "scene": "lambo",
+      "shot": "auto",
+      "mood": "happy",
+      "text": "Lambo. Žut. Kao moja stara uniforma."
+    },
+    {
+      "scene": "lambo",
+      "shot": "medium",
+      "mood": "shock",
+      "ton": "frustrated",
+      "text": "Samo ne znam kako se pali ovo sranje, u pičku materinu."
+    },
+    {
+      "scene": "dubai",
+      "shot": "wide",
+      "mood": "shock",
+      "text": "Dubai. Pedeset stupnjeva."
+    },
+    {
+      "scene": "dubai",
+      "shot": "close",
+      "mood": "smug",
+      "novac": true,
+      "text": "Znojim se kao kod friteze. Ali u Pradi."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "dvoje",
+      "likovi": {
+        "perica": [
+          -0.8,
+          0,
+          0.1,
+          0.35
+        ],
+        "sef": [
+          0.9,
+          0,
+          0.2,
+          -0.4
+        ]
+      },
+      "speaker": "sef",
+      "mood": "angry",
+      "otherMood": "bored",
+      "ton": "shouting",
+      "big": "BUDI SE!",
+      "text": "Perice! Budi se, pomfrit ti gori, jebote!"
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "shock",
+      "ton": "whispers",
+      "text": "Jebote… Sanjao sam."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "smug",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "text": "Ali iz sna sam naučio jedno: botovi rade dok ti spavaš. Napiši mi BOT u DM."
+    }
+  ]
+}

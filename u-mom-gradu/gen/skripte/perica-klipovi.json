@@ -1,0 +1,27 @@
+{
+  "naziv": "Perica klipovi za LARP",
+  "segments": [
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "text": "",
+      "dur": 5
+    },
+    {
+      "scene": "locker",
+      "shot": "medium",
+      "mood": "bored",
+      "gesture": "phone",
+      "text": "",
+      "dur": 5
+    },
+    {
+      "scene": "kitchen",
+      "shot": "medium",
+      "mood": "angry",
+      "text": "",
+      "dur": 5
+    }
+  ]
+}

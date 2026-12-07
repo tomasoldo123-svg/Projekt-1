@@ -1,0 +1,129 @@
+{
+  "naziv": "p3-perica-drive-thru (en)",
+  "titlovi": "rijec",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "glazbaGlasnoca": 0.14,
+  "ctaHandle": "@perica.i.claude",
+  "glas": {
+    "ime": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.08,
+    "jezik": "en"
+  },
+  "izgovor": {
+    "Perica": "Pereetsa",
+    "Perica!": "Pereetsa!",
+    "BOT": "bot"
+  },
+  "ctaTekst": "DM ME <b>BOT</b>",
+  "segments": [
+    {
+      "scene": "lambo",
+      "shot": "auto",
+      "mood": "smug",
+      "ton": "excited",
+      "title": {
+        "lines": [
+          "MY PLAN WHEN",
+          "I GET RICH"
+        ],
+        "hl": [
+          "OBOGATIM",
+          "RICH"
+        ]
+      },
+      "text": "When I get rich, I roll up in a Lambo to the drive-thru at my old fucking job."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "dvoje",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0.2,
+          0,
+          0.2
+        ]
+      },
+      "speaker": "sef",
+      "mood": "shock",
+      "silent": true,
+      "text": "My old boss sees me and drops the burger patty."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "angry",
+      "ton": "angry",
+      "text": "He goes: Perica, where'd you get that? Sell a kidney?"
+    },
+    {
+      "scene": "lambo",
+      "shot": "medium",
+      "mood": "smug",
+      "ton": "calm",
+      "text": "No, boss. I build AI bots for businesses."
+    },
+    {
+      "scene": "lambo",
+      "shot": "medium",
+      "mood": "happy",
+      "text": "One large meal. And don't spit in my fries, asshole."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "smug",
+      "silent": true,
+      "ton": "whispers",
+      "text": "He just smiles…"
+    },
+    {
+      "scene": "lambo",
+      "shot": "close",
+      "mood": "shock",
+      "ton": "shouting",
+      "text": "And spits in my fries. Motherfucker!"
+    },
+    {
+      "scene": "lambo",
+      "shot": "medium",
+      "mood": "bored",
+      "ton": "sighs",
+      "text": "Some things never change."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "text": "Want to build bots too? DM me BOT."
+    }
+  ]
+}

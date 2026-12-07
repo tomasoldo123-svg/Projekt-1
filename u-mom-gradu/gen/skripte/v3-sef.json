@@ -1,0 +1,146 @@
+{
+  "naziv": "V3 – Šef ti kaže budi zahvalan",
+  "titlovi": "rijec",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_multilingual_v2",
+    "voice": {
+      "stability": 0.5,
+      "similarity_boost": 0.8,
+      "style": 0.3,
+      "speed": 1.1
+    }
+  },
+  "izgovor": {
+    "Claude": "Klod",
+    "Claudea": "Kloda",
+    "TikTok": "Tiktok",
+    "online": "onlajn"
+  },
+  "segments": [
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "text": "Šef ti kaže da budeš zahvalan.",
+      "title": {
+        "lines": [
+          "ŠEF TI KAŽE",
+          "BUDI ZAHVALAN"
+        ],
+        "hl": [
+          "ZAHVALAN"
+        ],
+        "small": "POV:"
+      }
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "angry",
+      "text": "Zahvalan na čemu, jebote?"
+    },
+    {
+      "scene": "kitchen",
+      "shot": "medium",
+      "mood": "angry",
+      "text": "Na četiri eura na sat i jebenoj fritezi?"
+    },
+    {
+      "scene": "room",
+      "shot": "medium",
+      "mood": "neutral",
+      "text": "Doma otvoriš Claude.",
+      "gesture": "type",
+      "big": "DOMA"
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "neutral",
+      "text": "Napišeš mu: napravi mi bota za rezervacije.",
+      "gesture": "type",
+      "phone": {
+        "type": "chat",
+        "prompt": "Napravi mi bota koji prima rezervacije za restoran.",
+        "answer": "Može! Bot će primati rezervacije preko poruka, provjeriti slobodne stolove i potvrditi gostu…"
+      },
+      "card": {
+        "label": "KORAK 1",
+        "title": "NAPRAVIŠ BOTA",
+        "sub": "Claude piše kod umjesto tebe",
+        "n": 1,
+        "of": 3
+      }
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "shock",
+      "text": "Pola sata kasnije imaš jebenog bota.",
+      "phone": {
+        "type": "code"
+      }
+    },
+    {
+      "scene": "salon",
+      "shot": "wide",
+      "mood": "happy",
+      "text": "Prvi salon ti plati da im ga postaviš.",
+      "otherMood": "happy",
+      "card": {
+        "label": "KORAK 2",
+        "title": "PRVI KLIJENT",
+        "sub": "salon, kafić, restoran",
+        "n": 2,
+        "of": 3
+      }
+    },
+    {
+      "scene": "kitchen",
+      "shot": "medium",
+      "mood": "neutral",
+      "text": "Sutradan šef viče jer ne stigne odgovarati na rezervacije.",
+      "tag": "SUTRADAN"
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "smug",
+      "text": "Ti mu kažeš: imam rješenje, šefe."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "happy",
+      "text": "Ali nije besplatno, jebote.",
+      "card": {
+        "label": "KORAK 3",
+        "title": "NAPLATIŠ",
+        "sub": "i šefu, jebote",
+        "n": 3,
+        "of": 3
+      }
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "smug",
+      "text": "Sad je on zahvalan tebi."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "happy",
+      "text": "Kako se to radi? Napiši mi BOT u DM.",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ]
+    }
+  ],
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "ctaHandle": "@perica.i.claude"
+}

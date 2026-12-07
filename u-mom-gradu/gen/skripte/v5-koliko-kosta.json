@@ -1,0 +1,139 @@
+{
+  "naziv": "V5 – Koliko košta početi?",
+  "titlovi": "rijec",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_multilingual_v2",
+    "voice": {
+      "stability": 0.5,
+      "similarity_boost": 0.8,
+      "style": 0.3,
+      "speed": 1.1
+    }
+  },
+  "izgovor": {
+    "Claude": "Klod",
+    "Claudea": "Kloda",
+    "TikTok": "Tiktok",
+    "online": "onlajn"
+  },
+  "segments": [
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "neutral",
+      "text": "Ljudi me pitaju koliko košta početi.",
+      "title": {
+        "lines": [
+          "KOLIKO KOŠTA",
+          "POČETI?"
+        ],
+        "hl": [
+          "KOŠTA"
+        ]
+      }
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "smug",
+      "text": "Sjedni, jebote."
+    },
+    {
+      "scene": "room",
+      "shot": "medium",
+      "mood": "neutral",
+      "text": "Laptop. Već ga imaš.",
+      "gesture": "type",
+      "card": {
+        "label": "1",
+        "title": "LAPTOP",
+        "sub": "već ga imaš",
+        "n": 1,
+        "of": 3
+      }
+    },
+    {
+      "scene": "room",
+      "shot": "medium",
+      "mood": "neutral",
+      "text": "Internet. Isto ga imaš.",
+      "gesture": "type",
+      "card": {
+        "label": "2",
+        "title": "INTERNET",
+        "sub": "isto ga imaš",
+        "n": 2,
+        "of": 3
+      }
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "text": "Claude. Dvadesetak eura mjesečno.",
+      "card": {
+        "label": "3",
+        "title": "CLAUDE",
+        "sub": "oko 20 € mjesečno",
+        "n": 3,
+        "of": 3
+      }
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "angry",
+      "text": "Manje nego što mjesečno potrošiš na jebene energetske."
+    },
+    {
+      "scene": "locker",
+      "shot": "close",
+      "mood": "smug",
+      "text": "Pa koja ti je izlika sada?"
+    },
+    {
+      "scene": "locker",
+      "shot": "medium",
+      "mood": "neutral",
+      "text": "Nemam vremena? Skrolaš tri sata dnevno, jebote.",
+      "gesture": "phone",
+      "tag": "SCREEN TIME · 3H 12MIN"
+    },
+    {
+      "scene": "locker",
+      "shot": "close",
+      "mood": "shock",
+      "text": "Ne znam programirati? Ne treba ti."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "text": "Claude piše kod. Ti tražiš firme.",
+      "phone": {
+        "type": "code"
+      }
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "smug",
+      "text": "Ili ostani kod jebene friteze."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "happy",
+      "text": "Kako naći prve klijente? Napiši mi BOT u DM.",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ]
+    }
+  ],
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "ctaHandle": "@perica.i.claude"
+}

@@ -1,0 +1,406 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.12
+  },
+  "izgovor": {
+    "huss": "hus",
+    "Huss": "Hus",
+    "hussu": "husu",
+    "stream": "strim",
+    "streamu": "strimu",
+    "Bloodmaster": "Bladmaster",
+    "chat": "čet",
+    "autotune": "autotjun",
+    "online": "onlajn",
+    "LED": "led",
+    "subwoofer": "sabvufer",
+    "Mekiju": "Mekiju"
+  },
+  "naziv": "POV: Baka te zove na ručak",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "segments": [
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "gesture": "phone",
+      "ton": "deadpan",
+      "text": "Upravo si završio smjenu na fritezi. Baka te zove na ručak.",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "BAKA TE ZOVE",
+          "NA RUČAK"
+        ],
+        "hl": [
+          "RUČAK"
+        ]
+      }
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "smug",
+      "text": "Ti si već pojeo tri burgera. Ona to ne zna.",
+      "hl": [
+        "tri"
+      ]
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "shock",
+      "ton": "whispers",
+      "text": "Ne smije znati."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "medium",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "neutral",
+      "hrana": "juha",
+      "text": "Sjedneš. Dobiješ juhu. Pojedeš juhu."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "neutral",
+      "hrana": "sarma",
+      "text": "Dobiješ sarmu. Kažeš da si sit.",
+      "hl": [
+        "sarmu."
+      ]
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "angry",
+      "ton": "annoyed",
+      "text": "Ona kaže: ma nisi."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "bored",
+      "ton": "sarcastic",
+      "text": "Kako ona zna bolje od tebe, jebote?"
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "neutral",
+      "hrana": "pohano",
+      "text": "Pojedeš sarmu. Dobiješ pohano.",
+      "hl": [
+        "pohano."
+      ]
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "sad",
+      "silent": true,
+      "text": "Kažeš da si na dijeti. Ona kaže da si kost i koža."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "bored",
+      "ton": "deadpan",
+      "text": "Imaš devedeset kila. Od pomfrita.",
+      "hl": [
+        "devedeset"
+      ]
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "shock",
+      "hrana": "kolac",
+      "text": "Pojedeš pohano. Dobiješ kolač.",
+      "hl": [
+        "kolač."
+      ]
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "sick",
+      "hrana": "kolac",
+      "ton": "sighs",
+      "text": "Kolač, u pičku materinu."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "shock",
+      "silent": true,
+      "text": "Otkopčaš hlače. Ona pita jesi li bolestan."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "sick",
+      "ton": "deadpan",
+      "text": "Nisi. Ali uskoro ćeš biti."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "dvoje",
+      "likovi": {
+        "baka": [
+          -0.9,
+          0,
+          0,
+          0.35
+        ],
+        "perica": [
+          0.9,
+          0,
+          0.1,
+          -0.4
+        ]
+      },
+      "speaker": "baka",
+      "mood": "happy",
+      "otherMood": "sick",
+      "silent": true,
+      "text": "Kažeš da moraš ići. Ona kaže: čekaj, samo da ti spakiram."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "happy",
+      "drzi": "lonac",
+      "silent": true,
+      "text": "Spakira ti četiri kile hrane. U lonac.",
+      "hl": [
+        "lonac."
+      ]
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "shock",
+      "drzi": "lonac",
+      "text": "Lonac koji moraš vratiti."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "shock",
+      "ton": "whispers",
+      "text": "Znači, moraš opet doći."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "smug",
+      "silent": true,
+      "ton": "deadpan",
+      "text": "Ona je to znala. Ona je uvijek znala."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "bezLaptopa": true,
+      "mood": "sick",
+      "text": "Doma se baciš na krevet i kažeš: nikad više."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "bezLaptopa": true,
+      "mood": "shock",
+      "gesture": "phone",
+      "text": "Zazvoni mobitel. Baka.",
+      "big": "BAKA"
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "happy",
+      "gesture": "phone",
+      "silent": true,
+      "text": "Kaže da u nedjelju radi janjetinu.",
+      "hl": [
+        "janjetinu."
+      ]
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "bezLaptopa": true,
+      "mood": "bored",
+      "ton": "sighs",
+      "text": "Kažeš da ne možeš. Imaš smjenu."
+    },
+    {
+      "scene": "townDay",
+      "shot": "dvoje",
+      "samo": true,
+      "likovi": {
+        "pericaHome": [
+          -0.9,
+          0,
+          0.3
+        ],
+        "kofs": [
+          0.9,
+          0,
+          0.3
+        ]
+      },
+      "mood": "happy",
+      "otherMood": "happy",
+      "bicikl": true,
+      "ton": "deadpan",
+      "text": "Već si na biciklu."
+    },
+    {
+      "scene": "townDay",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "kofs": [
+          0,
+          0,
+          0.3
+        ]
+      },
+      "speaker": "kofs",
+      "mood": "bored",
+      "drzi": "lonac",
+      "silent": true,
+      "ton": "whispers",
+      "text": "Kofs vozi s tobom. I on mora vratiti lonac."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "dvoje",
+      "samo": true,
+      "likovi": {
+        "baka": [
+          0,
+          0,
+          0
+        ],
+        "perica": [
+          -1.1,
+          0,
+          0.3,
+          0.3
+        ],
+        "kofs": [
+          1.1,
+          0,
+          0.3,
+          -0.3
+        ]
+      },
+      "speaker": "baka",
+      "mood": "happy",
+      "otherMood": "happy",
+      "hrana": "lonac",
+      "silent": true,
+      "ton": "excited",
+      "text": "Pošalji ovo nekome čija baka ima njegov lonac.",
+      "hl": [
+        "lonac."
+      ]
+    }
+  ]
+}
