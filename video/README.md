@@ -23,3 +23,9 @@ Rezultat ide u `out/`: `.mp4`, `.srt` (titlovi) i `.tajming.txt` (koja rečenica
 - na vrhu: `handle` (tvoj @profil)
 
 Novi video = kopiraj JSON, promijeni tekstove i scene.
+
+## Novo (v2)
+- `"titlovi": "rijec"` – jedna riječ odjednom, velikim slovima (psovke crvene i cenzurirane: J*BOTE). `"cenzura": false` ih ne cenzurira.
+- `"glazba": "glazba/lofi-pozadina.mp3"` – pozadinska glazba (originalna, ElevenLabs Music), `"glazbaGlasnoca": 0.16`.
+- Glas: izvorni hrvatski glasovi iz ElevenLabs biblioteke – Luka `ZLYZToA7aDsMbHwM9AOr` (zadani), Adnan `FXFcxnjikw0naYO1PPrU`, Karlo `pTD8166KADi6ZFJ5FEXi`, Marko `peXmQaCErbfrWCM5FqjH`.
+- `--provjeri` – AI prepiše generirani glas natrag u tekst da provjeriš izgovor.

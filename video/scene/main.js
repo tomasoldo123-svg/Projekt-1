@@ -408,6 +408,7 @@ const ui = {
 const PAUSE_WORDS = /[.,!?:;…]$/;
 function chunkWords(text) {
   const words = text.split(/\s+/).filter(Boolean);
+  if (TL && TL.titlovi === 'rijec') return words.map(w => [w]);
   const chunks = []; let cur = [];
   for (const w of words) {
     cur.push(w);
@@ -456,7 +457,7 @@ function setup(tl) {
     if (s.card || s.phone || s.big || s.title) events.push({ t: s.t0 + 0.05, type: 'pop' });
     if (s.cta) events.push({ t: s.t0 + 0.6, type: 'ding' });
   });
-  return { duration: t, cues, events, voice: tl._voice ? { file: tl._voice.file, t: 0.2 } : null };
+  return { duration: t, cues, events, voice: tl._voice ? { file: tl._voice.file, t: 0.2 } : null, music: tl.glazba || null };
 }
 
 function hlWords(words, hl) {
@@ -464,8 +465,11 @@ function hlWords(words, hl) {
   return words.map(w => {
     const clean = w.toLowerCase().replace(/[^\p{L}\d*-]/gu, '');
     const isHl = hls.some(h => h.split(/\s+/).some(p => p.replace(/[^\p{L}\d*-]/gu, '') === clean));
-    const ww = w.replace(/-/g, '\u2011');
-    return isHl ? `<span class="hl">${ww}</span>` : ww;
+    const swear = /jeb|kurac|pičk|sranj/i.test(w);
+    let ww = w.replace(/-/g, '\u2011');
+    if (TL && TL.cenzura !== false) ww = ww.replace(/(j)e(b)/gi, '$1*$2');
+    if (TL && TL.titlovi === 'rijec') ww = ww.toUpperCase().replace(/[.,!?:;…]+$/, m => m.includes('?') ? '?' : '');
+    return isHl || swear ? `<span class="${swear ? 'hl2' : 'hl'}">${ww}</span>` : ww;
   }).join(' ');
 }
 
@@ -473,18 +477,18 @@ function phoneHTML(p) {
   if (p.type === 'video') return `<div class="vid"><div class="vt">${p.title}</div><div class="bot"></div><div class="vs">${p.views}</div></div>`;
   if (p.type === 'chat') return `<div class="ph-head">CLAUDE</div><div class="chat-u">${p.prompt}</div>
     <div class="chat-a"><div class="who"><i></i>Claude</div>${p.answer || 'Može! Evo plana: 1) čitam račun, 2) pretvaram ga u e-račun, 3) šaljem ga u sustav…'}</div>`;
-  if (p.type === 'code') return `<div class="ph-head">bot_eracun.py</div><div class="code"><span class="c"># Claude: bot za e-račune</span>
-<span class="k">import</span> eracun
+  if (p.type === 'code') return `<div class="ph-head">bot_poruke.py</div><div class="code"><span class="c"># Claude: bot koji odgovara kupcima</span>
+<span class="k">import</span> claude, poruke
 
-<span class="k">def</span> <span class="f">posalji</span>(racun):
-  xml = eracun.<span class="f">u_xml</span>(racun)
-  eracun.<span class="f">potpisi</span>(xml)
-  r = eracun.<span class="f">posalji</span>(xml)
-  <span class="k">return</span> r.status
+<span class="k">def</span> <span class="f">odgovori</span>(poruka):
+  r = claude.<span class="f">pitaj</span>(
+    <span class="s">"Odgovori kupcu ljubazno"</span>,
+    poruka.tekst)
+  poruke.<span class="f">posalji</span>(poruka.od, r)
 
-<span class="k">for</span> racun <span class="k">in</span> <span class="f">novi_racuni</span>():
-  <span class="f">posalji</span>(racun)
-  <span class="f">print</span>(<span class="s">"✓ poslano"</span>)</div>`;
+<span class="k">for</span> p <span class="k">in</span> poruke.<span class="f">nove</span>():
+  <span class="f">odgovori</span>(p)
+  <span class="f">print</span>(<span class="s">"✓ odgovoreno"</span>)</div>`;
   if (p.type === 'invoice') return `<div class="ph-head">E-RAČUN</div><div class="inv"><div class="h">${p.title || 'Salon Ana'}</div>
     <div class="r"><span>Šišanje</span><span>25,00 €</span></div><div class="r"><span>Bojanje</span><span>60,00 €</span></div>
     <div class="r"><span>PDV 25%</span><span>21,25 €</span></div><div class="r" style="border:0;font-weight:900"><span>Ukupno</span><span>106,25 €</span></div></div>
@@ -572,6 +576,7 @@ function renderAt(t) {
   // titlovi
   if (activeChunk) {
     ui.cap.innerHTML = hlWords(activeChunk.words, seg.hl);
+    ui.cap.classList.toggle('word', TL.titlovi === 'rijec');
     const ck = clamp((t - activeChunk.t0) / 0.12, 0, 1);
     ui.cap.style.transform = `scale(${0.85 + 0.15 * easeOutBack(ck)})`;
     ui.cap.style.top = (seg.phone || seg.card ? (seg.card ? 1120 : 1130) : 1060) + 'px';

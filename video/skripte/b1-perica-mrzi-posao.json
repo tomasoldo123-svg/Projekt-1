@@ -1,6 +1,6 @@
 {
   "naziv": "B1 – Perica mrzi svoj posao (jednostavna verzija)",
-  "glas": { "ime": "liam", "model": "eleven_multilingual_v2",
+  "glas": { "ime": "ZLYZToA7aDsMbHwM9AOr", "model": "eleven_multilingual_v2",
     "voice": { "stability": 0.5, "similarity_boost": 0.8, "style": 0.35, "speed": 1.05 } },
   "izgovor": { "Claude": "Klod", "Claudeom": "Klodom", "Claudea": "Kloda", "fast foodu": "fest fudu", "e-račune": "e-račune" },
   "segments": [

@@ -139,6 +139,13 @@ function makeSfx(dir) {
     const ms = Math.round(info.voice.t * 1000);
     filters.push(`[${idx}:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay=${ms}|${ms}[g]`); labels.push('[g]');
   }
+  if (info.music) {
+    const idx = inputs.filter(x => x === '-i').length;
+    inputs.push('-stream_loop', '-1', '-i', path.resolve(ROOT, info.music));
+    const vol = tl.glazbaGlasnoca ?? 0.16, fadeAt = Math.max(0, info.duration - 1.5).toFixed(2);
+    filters.push(`[${idx}:a]aformat=sample_rates=44100:channel_layouts=stereo,atrim=0:${info.duration.toFixed(2)},volume=${vol},afade=t=in:d=0.3,afade=t=out:st=${fadeAt}:d=1.5[m]`);
+    labels.push('[m]');
+  }
   filters.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100,apad[a]`);
   ff([...inputs, '-filter_complex', filters.join(';'), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
     '-t', info.duration.toFixed(3), '-movflags', '+faststart', out]);
