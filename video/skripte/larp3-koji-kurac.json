@@ -1,0 +1,23 @@
+{
+  "naziv": "LARP 3 – Koji kurac radiš sa svojim životom?",
+  "klipovi": "larp/px",
+  "naslov": "KOJI K*RAC RADIŠ|SA SVOJIM ŽIVOTOM?",
+  "glazba": "glazba/luxury-trap.mp3",
+  "glazbaGlasnoca": 0.2,
+  "glas": { "ime": "ZLYZToA7aDsMbHwM9AOr", "model": "eleven_v3", "voice": { "stability": 0.0, "similarity_boost": 0.85 }, "tempo": 1.15 },
+  "izgovor": { "Claude": "Klod", "AI": "ej-aj", "AI-em": "ej-ajem", "Rolls": "Rols" },
+  "ctaTekst": "NAPIŠI BOT U DM",
+  "ctaHandle": "@perica.i.claude",
+  "segments": [
+    { "klip": ["budilica.mp4", "guzva.mp4"], "fokus": [0.75, 0.5], "ton": "shouting", "text": "Koji kurac ti radiš sa svojim životom?" },
+    { "klip": "guzva.mp4", "od": 6, "ton": "angry", "text": "Ustaješ u šest da bi stajao u jebenoj gužvi." },
+    { "klip": "perica-friteza.mp4", "text": "Osam sati pržiš krumpiriće za devetsto eura.", "hl": ["devetsto"] },
+    { "klip": "perica-sef.mp4", "ton": "frustrated", "text": "Šef ti se dere, a ti mu još kažeš hvala, u pičku materinu." },
+    { "klip": "grad-noc.mp4", "ton": "whispers", "text": "A u istom tom trenutku…" },
+    { "klip": ["dubai-more.mp4", "sampanjac.mp4"], "ton": "excited", "text": "netko sjedi u Dubaiju i pije šampanjac na stotom katu.", "hl": ["Dubaiju", "šampanjac"] },
+    { "klip": ["monako.mp4", "rolls.mp4"], "od": [26, 0], "text": "Jahta u Monaku. Rolls ispred vrata.", "hl": ["Monaku", "Rolls"] },
+    { "klip": "bogatas.mp4", "ton": "laughs", "text": "I znaš šta je najjebenije?" },
+    { "klip": ["zlato.mp4", "brojanje.mp4"], "text": "Nije pametniji od tebe. Samo radi s AI-em, a ti skrolaš.", "hl": ["AI-em"] },
+    { "klip": "lambo2.mp4", "ton": "shouting", "text": "Hoćeš naučiti? Napiši mi BOT u DM. Ajde, jebote!", "hl": ["BOT"] }
+  ]
+}

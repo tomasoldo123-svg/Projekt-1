@@ -37,3 +37,10 @@ Savjeti:
 - Odgovaraj na komentare prvih sat vremena – to najviše diže doseg.
 - Pitanje iz komentara ("koliko košta?", "treba li znati programirati?") = ideja za idući video.
 - Prati koji video ima najviše gledanja do kraja i radi više takvih.
+
+## LARP 3–5 (agresivniji, v3 glas)
+- **LARP 3 – Koji k*rac radiš sa svojim životom?** Opis: "Šest ujutro, gužva, friteza… a netko pije šampanjac u Dubaiju. 🥂 Napiši mi BOT u DM 📩"
+- **LARP 4 – 3 razloga zašto si još švorc.** Opis: "Broj 2 boli najviše 😅 Napiši mi BOT u DM 📩"
+- **LARP 5 – Šef: nema povišice!** Opis: "Perica još nije u Dubaiju. Ali radi na tome. 🍟➡️🌴 Napiši mi BOT u DM 📩"
+Pjesmu (Mercy, A Milli…) dodaj u aplikaciji na verziju `-bez-glazbe`, glasnoća ~15–20 %. Uključi AI oznaku.
+Za komentare: prikvači komentar "Koji si ti razlog? 1, 2 ili 3? 👇" – komentari dižu doseg.

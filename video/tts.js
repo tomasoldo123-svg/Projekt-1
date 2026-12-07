@@ -17,9 +17,10 @@ const KEY = () => process.env.ELEVENLABS_API_KEY || 'proxy-injected';
 function spoken(seg, izgovor = {}) {
   let s = seg.say || seg.text;
   s = s.replace(/\*/g, 'e');
+  const ton = seg.ton ? seg.ton.split(',').map(t => `[${t.trim()}]`).join(' ') + ' ' : '';
   for (const [k, v] of Object.entries(izgovor).sort((a, b) => b[0].length - a[0].length))
     s = s.replace(new RegExp(`(^|[\\s"'(])${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=$|[\\s.,!?:;"')])`, 'g'), `$1${v}`);
-  return s;
+  return ton + s;
 }
 
 function curl(args, input) {
@@ -62,10 +63,10 @@ function wordTimes(align) {
   const words = []; let cur = null;
   ch.forEach((c, i) => {
     if (/\s/.test(c)) { if (cur) { words.push(cur); cur = null; } return; }
-    if (!cur) cur = { t0: st[i], t1: en[i] }; else cur.t1 = en[i];
+    if (!cur) cur = { t0: st[i], t1: en[i], w: c }; else { cur.t1 = en[i]; cur.w += c; }
   });
   if (cur) words.push(cur);
-  return words;
+  return words.filter(w => !/^\[.*\]$/.test(w.w));   // v3 oznake emocija ([shouting]…) nisu riječi
 }
 
 // Jedan poziv za cijelu skriptu; riječi se raspodijele po segmentima.
@@ -74,7 +75,7 @@ function addVoice(tl, voice, cacheDir) {
   const segs = tl.segments.filter(s => s.text);
   const parts = segs.map(s => spoken(s, tl.izgovor));
   segs.forEach((s, i) => {
-    const a = s.text.split(/\s+/).filter(Boolean).length, b = parts[i].split(/\s+/).filter(Boolean).length;
+    const a = s.text.split(/\s+/).filter(Boolean).length, b = parts[i].split(/\s+/).filter(w => w && !/^\[.*\]$/.test(w)).length;
     if (a !== b) throw new Error(`Izgovor mijenja broj riječi u: "${s.text}" → "${parts[i]}"`);
   });
   console.log('Generiram glas…');
@@ -83,8 +84,16 @@ function addVoice(tl, voice, cacheDir) {
   let wi = 0;
   for (const s of segs) { const n = s.text.split(/\s+/).filter(Boolean).length; s._words = wt.slice(wi, wi + n); wi += n; }
   if (wi !== wt.length) console.warn(`Upozorenje: riječi u snimci ${wt.length}, u skripti ${wi}`);
-  tl._voice = { file: mp3, dur: align.character_end_times_seconds.at(-1) };
-  return mp3;
+  let file = mp3, dur = align.character_end_times_seconds.at(-1);
+  const tempo = tl.glas?.tempo;   // npr. 1.12 = 12 % brže, bez promjene visine glasa
+  if (tempo && tempo !== 1) {
+    file = mp3.replace(/\.mp3$/, `-x${tempo}.mp3`);
+    if (!fs.existsSync(file)) spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', mp3, '-af', `atempo=${tempo}`, '-b:a', '192k', file]);
+    for (const s of segs) s._words = s._words.map(w => ({ ...w, t0: w.t0 / tempo, t1: w.t1 / tempo }));
+    dur /= tempo;
+  }
+  tl._voice = { file, dur };
+  return file;
 }
 
 module.exports = { addVoice, transcribe, GLASOVI };

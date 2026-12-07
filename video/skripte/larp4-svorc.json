@@ -1,0 +1,22 @@
+{
+  "naziv": "LARP 4 – Tri razloga zašto si još švorc",
+  "klipovi": "larp/px",
+  "naslov": "3 RAZLOGA ZAŠTO|SI JOŠ ŠVORC",
+  "glazba": "glazba/luxury-trap.mp3",
+  "glazbaGlasnoca": 0.2,
+  "glas": { "ime": "ZLYZToA7aDsMbHwM9AOr", "model": "eleven_v3", "voice": { "stability": 0.0, "similarity_boost": 0.85 }, "tempo": 1.15 },
+  "izgovor": { "Claude": "Klod", "AI": "ej-aj", "AI-em": "ej-ajem", "AI-a": "ej-aja", "AI-u": "ej-aju", "DM": "di-em" },
+  "ctaTekst": "NAPIŠI BOT U DM",
+  "ctaHandle": "@perica.i.claude",
+  "segments": [
+    { "klip": ["bogatas.mp4", "guzva.mp4"], "ton": "shouting", "text": "Tri razloga zašto si još jebeno švorc.", "hl": ["Tri"] },
+    { "klip": "perica-friteza.mp4", "ton": "angry", "text": "Jedan. Radiš za drugoga osam sati za kikiriki.", "hl": ["Jedan."] },
+    { "klip": "grad-noc.mp4", "text": "Dva. Navečer skrolaš ovakve videe umjesto da nešto naučiš.", "hl": ["Dva."] },
+    { "klip": "perica-pauza.mp4", "ton": "laughs", "text": "Da, ti, jebote. Tebi pričam." },
+    { "klip": "budilica.mp4", "fokus": 0.75, "ton": "shouting", "text": "Tri. Misliš da je AI za štrebere. U pičku materinu, nije!", "hl": ["Tri."] },
+    { "klip": ["brojanje.mp4", "zlato.mp4"], "text": "Firme danas plaćaju da im AI odgovara na poruke i šalje račune.", "hl": ["plaćaju"] },
+    { "klip": "vila-more.mp4", "ton": "excited", "text": "I to se radi s laptopa. S bilo kojeg mjesta.", "hl": ["bilo", "kojeg"] },
+    { "klip": ["dubai-v2.mp4", "monako.mp4", "macka.mp4"], "od": [0, 26, 0], "fokus": [0.5, 0.5, 0.12], "text": "Dubai. Monako. Bengalska mačka na krevetu.", "hl": ["Dubai.", "Monako.", "Bengalska"] },
+    { "klip": "lambo.mp4", "ton": "shouting", "text": "Koji kurac čekaš? Napiši mi BOT u DM i pokažem ti.", "hl": ["BOT"] }
+  ]
+}

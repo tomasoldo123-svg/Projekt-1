@@ -45,24 +45,33 @@ const total = VO + tl._voice.dur + 2.2;
 segs.forEach((s, i) => { s.t1 = i < segs.length - 1 ? segs[i + 1].t0 : total; s.dur = s.t1 - s.t0; });
 console.log(`Trajanje: ${total.toFixed(1)} s, rezova: ${segs.length}`);
 
-// 2) svaki klip → 1080x1920 s laganim zumom
-const parts = [];
+// 2) svaki klip → 1080x1920. "klip" može biti i niz – segment se tada reže na više brzih kadrova.
+//    Svaki kadar počinje "udarnim" zumom (punch-in) pa lagano klizi – drži oko na ekranu.
+const parts = [], cuts = [];
+let pi = 0;
 segs.forEach((s, i) => {
-  const src = path.resolve(ROOT, tl.klipovi || 'larp/klipovi', s.klip);
-  if (!fs.existsSync(src)) throw new Error('Nema klipa: ' + src);
-  const d = s.dur, frames = Math.ceil(d * FPS) + 2;
-  const zoomIn = i % 2 === 0;
-  const z = zoomIn ? `1+0.10*on/${frames}` : `1.10-0.10*on/${frames}`;
-  const p = path.join(tmp, `seg${i}.mp4`);
-  ff(['-stream_loop', '-1', '-ss', String(s.od || 0), '-i', src, '-t', d.toFixed(3), '-an',
-    '-vf', `scale=${W * 1.25}:${H * 1.25}:force_original_aspect_ratio=increase,crop=${W * 1.25}:${H * 1.25}:x='(iw-ow)*${s.fokus ?? 0.5}':y='(ih-oh)/2',` +
-      `zoompan=z='${z}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=${W}x${H}:fps=${FPS},` +
-      `eq=brightness=-0.03:saturation=1.15:contrast=1.05,vignette=PI/5,setsar=1`,
-    '-r', String(FPS), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p', p]);
-  parts.push(p);
-  process.stdout.write(`\rKlip ${i + 1}/${segs.length}   `);
+  const klipovi = [].concat(s.klip);
+  const fok = [].concat(s.fokus ?? 0.5), od = [].concat(s.od ?? 0);
+  const n = klipovi.length, step = s.dur / n;
+  klipovi.forEach((k, j) => {
+    const src = path.resolve(ROOT, tl.klipovi || 'larp/klipovi', k);
+    if (!fs.existsSync(src)) throw new Error('Nema klipa: ' + src);
+    const t0 = s.t0 + j * step, d = j === n - 1 ? s.t1 - t0 : step;
+    if (t0 > 0.01) cuts.push(t0);
+    const frames = Math.ceil(d * FPS) + 2;
+    const drift = (pi % 2 === 0) ? `+0.06*on/${frames}` : `-0.06*on/${frames}+0.06`;
+    const z = `1.03${drift}+0.16*exp(-on/3.5)`;
+    const p = path.join(tmp, `seg${pi++}.mp4`);
+    ff(['-stream_loop', '-1', '-ss', String(od[j % od.length]), '-i', src, '-t', d.toFixed(3), '-an',
+      '-vf', `scale=${W * 1.25}:${H * 1.25}:force_original_aspect_ratio=increase,crop=${W * 1.25}:${H * 1.25}:x='(iw-ow)*${fok[j % fok.length]}':y='(ih-oh)/2',` +
+        `zoompan=z='${z}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=${W}x${H}:fps=${FPS},` +
+        `eq=brightness=-0.02:saturation=1.25:contrast=1.08,unsharp=5:5:0.6,vignette=PI/5,setsar=1`,
+      '-r', String(FPS), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p', p]);
+    parts.push(p);
+  });
+  process.stdout.write(`\rSegment ${i + 1}/${segs.length}   `);
 });
-console.log();
+console.log(`\nKadrova: ${parts.length}`);
 
 // 3) spajanje + tekst
 const list = path.join(tmp, 'list.txt');
@@ -70,7 +79,19 @@ fs.writeFileSync(list, parts.map(p => `file '${p}'`).join('\n'));
 const joined = path.join(tmp, 'joined.mp4');
 ff(['-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', joined]);
 
+const swear = w => /jeb|kurac|kurc|pičk|pick|sranj|govn|mater/i.test(w);
+const swearT = [];
+segs.forEach(s => s.text.split(/\s+/).filter(Boolean).forEach((w, i) => {
+  if (swear(w)) swearT.push([VO + s._words[i].t0, VO + s._words[i].t1 + 0.1]);
+}));
 const dt = [];
+// trešnja ekrana dok se psuje
+if (swearT.length) {
+  const on = swearT.map(([a, b]) => `between(t,${a.toFixed(2)},${b.toFixed(2)})`).join('+');
+  dt.push(`scale=${W + 48}:${H + 85},crop=${W}:${H}:x='24+gt(${on},0)*18*sin(t*71)':y='42+gt(${on},0)*14*cos(t*83)'`);
+}
+// kratki bijeli bljesak na svakom rezu
+cuts.forEach(c => dt.push(`drawbox=x=0:y=0:w=iw:h=ih:color=white@0.35:t=fill:enable='between(t,${c.toFixed(3)},${(c + 0.05).toFixed(3)})'`));
 const draw = (txt, o) => dt.push(`drawtext=fontfile=${FONT}:textfile='${esc(textFile(txt))}':` +
   `fontcolor=${o.color || 'white'}:borderw=${o.border ?? 12}:bordercolor=black:` +
   `fontsize='${o.size}':x=(w-text_w)/2:y=${o.y}:enable='between(t,${o.a.toFixed(3)},${o.b.toFixed(3)})'` +
@@ -79,20 +100,19 @@ const draw = (txt, o) => dt.push(`drawtext=fontfile=${FONT}:textfile='${esc(text
 // naslov (hook) na početku
 if (tl.naslov) {
   const lines = tl.naslov.split('|');
-  lines.forEach((l, i) => draw(l, { size: 104, y: 260 + i * 118, a: 0, b: Math.min(segs[0].t1 + (segs[1]?.dur || 0), 4.5) }));
+  lines.forEach((l, i) => draw(l, { size: Math.min(112, Math.round(1650 / l.length)), y: 250 + i * 128, color: i === lines.length - 1 ? '#ffd23f' : 'white', border: 14, a: 0, b: Math.min(segs[0].t1 + (segs[1]?.dur || 0), 4.5) }));
 }
 // titlovi riječ po riječ
-const swear = w => /jeb|kurac|pičk|sranj/i.test(w);
 segs.forEach(s => {
   const words = s.text.split(/\s+/).filter(Boolean);
   words.forEach((w, i) => {
     const a = VO + s._words[i].t0;
     const b = i < words.length - 1 ? VO + s._words[i + 1].t0 : VO + s._words[i].t1 + 0.15;
     let shown = w.toUpperCase().replace(/[.,!:;…]+$/, '');
-    if (tl.cenzura !== false) shown = shown.replace(/(J)E(B)/g, '$1*$2');
-    const S = Math.min(124, Math.round(124 * 11 / Math.max(11, shown.length)));
+    if (tl.cenzura !== false) shown = shown.replace(/(J)E(B)/g, '$1*$2').replace(/K(U)R(AC|C)/g, 'K*R$2').replace(/P(I|Č)(Č|Ć)?K/g, 'P*$2K').replace(/(SRA)N/g, 'SR*N');
+    const S = Math.min(138, Math.round(138 * 10 / Math.max(10, shown.length)));
     const hl = swear(w) ? '#ff5a3c' : (s.hl || []).some(h => h.toLowerCase().replace(/[.,!?:;…]+$/, '') === w.toLowerCase().replace(/[.,!?:;…]+$/, '')) ? '#ffb020' : 'white';
-    draw(shown, { size: `if(lt(t-${a.toFixed(3)},0.09),${S}*(0.82+2*(t-${a.toFixed(3)})),${S})`, y: 1240, a, b, color: hl });
+    draw(shown, { size: `if(lt(t-${a.toFixed(3)},0.09),${S}*(0.7+3.4*(t-${a.toFixed(3)})),${S})`, y: 1240, a, b, color: hl });
   });
 });
 // CTA na kraju
@@ -119,12 +139,16 @@ if (tl.glazba) {
   filters.push(`[2:a]aformat=sample_rates=44100:channel_layouts=stereo,atrim=0:${total.toFixed(2)},volume=${tl.glazbaGlasnoca ?? 0.22},afade=t=out:st=${(total - 1.5).toFixed(2)}:d=1.5[m]`);
   labels.push('[m]');
 }
-segs.slice(1).forEach((s, i) => {
+const boom = path.join(tmp, 'boom.wav');
+ff(['-f', 'lavfi', '-i', "aevalsrc='0.9*sin(2*PI*(55-25*t)*t)*exp(-6*t)':d=0.6:s=44100", '-ac', '2', boom]);
+const addSfx = (file, t, lab) => {
   const idx = inputs.filter(x => x === '-i').length;
-  inputs.push('-i', sfx);
-  const ms = Math.round(s.t0 * 1000);
-  filters.push(`[${idx}:a]adelay=${ms}|${ms}[w${i}]`); labels.push(`[w${i}]`);
-});
+  inputs.push('-i', file);
+  const ms = Math.max(0, Math.round(t * 1000));
+  filters.push(`[${idx}:a]adelay=${ms}|${ms}[${lab}]`); labels.push(`[${lab}]`);
+};
+cuts.forEach((c, i) => addSfx(sfx, c - 0.12, 'w' + i));
+[0, ...swearT.map(x => x[0])].forEach((t, i) => addSfx(boom, t, 'b' + i));
 filters.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100,apad[a]`);
 ff([...inputs, '-filter_complex', filters.join(';'), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
   '-t', total.toFixed(3), '-movflags', '+faststart', out]);

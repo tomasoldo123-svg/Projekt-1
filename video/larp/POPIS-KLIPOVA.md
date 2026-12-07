@@ -30,3 +30,12 @@ lambo=152184, lambo2=135728, dubai=296958, dubai-fontana=163160, dubai-vatromet=
 macka=27038, vila=211152, vila-more=78557, avion=180279, novac=179649, rolex=231544, laptop=10822, auto-svjetla=181537.
 `"fokus": 0.12` u segmentu pomiče rez lijevo (0) / desno (1) kad je glavni objekt sa strane.
 API ključ se NE sprema u repo.
+
+Novi (LARP 3–5): budilica=15629, guzva=98176, brojanje=50622, sampanjac=275054, monako=323513, grad-noc=19627,
+rolls=98022, dubai-v2=303794, dubai-more=205449, zlato=69279, bogatas=144452, marina=23064.
+
+## Novo u larp.js
+- `"klip": ["a.mp4","b.mp4"]` – segment se reže na više brzih kadrova (uz `"od"` i `"fokus"` kao nizove).
+- Udarni zoom na svakom rezu, bijeli bljesak, trešnja ekrana + bas-udarac na psovkama.
+- `"ton": "shouting"` (ili angry, whispers, laughs, excited…) – emocija glasa, radi s modelom `eleven_v3`.
+- `"tempo": 1.15` u `glas` – ubrza glas bez promjene visine.
