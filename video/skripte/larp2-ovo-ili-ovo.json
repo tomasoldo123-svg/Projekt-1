@@ -1,0 +1,75 @@
+{
+  "naziv": "LARP 2 – Ovo ili ovo?",
+  "klipovi": "larp/klipovi",
+  "naslov": "OVO ILI|OVO?",
+  "glazba": "glazba/luxury-trap.mp3",
+  "glazbaGlasnoca": 0.24,
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_multilingual_v2",
+    "voice": {
+      "stability": 0.5,
+      "similarity_boost": 0.8,
+      "style": 0.3,
+      "speed": 1.1
+    }
+  },
+  "izgovor": {
+    "Claude": "Klod",
+    "Claudea": "Kloda",
+    "TikTok": "Tiktok",
+    "online": "onlajn"
+  },
+  "ctaTekst": "NAPIŠI BOT U DM",
+  "ctaHandle": "@perica.i.claude",
+  "segments": [
+    {
+      "klip": "perica-friteza.mp4",
+      "text": "Jebena friteza,"
+    },
+    {
+      "klip": "dubai.mp4",
+      "text": "ili Dubai?",
+      "hl": [
+        "Dubai?"
+      ]
+    },
+    {
+      "klip": "perica-pauza.mp4",
+      "text": "Pauza od petnaest minuta,"
+    },
+    {
+      "klip": "jahta.mp4",
+      "text": "ili cijeli dan na jahti?",
+      "hl": [
+        "jahti?"
+      ]
+    },
+    {
+      "klip": "perica-sef.mp4",
+      "text": "Šef koji ti jebeno viče,"
+    },
+    {
+      "klip": "macka.mp4",
+      "text": "ili mačka koja ti spava na tipkovnici?"
+    },
+    {
+      "klip": "voznja.mp4",
+      "text": "Razlika nije sreća, jebote."
+    },
+    {
+      "klip": "laptop-plaza.mp4",
+      "text": "Razlika je što znaš raditi s AI-em.",
+      "hl": [
+        "AI-em."
+      ]
+    },
+    {
+      "klip": "lambo2.mp4",
+      "text": "Kako? Napiši mi BOT u DM.",
+      "hl": [
+        "BOT"
+      ]
+    }
+  ]
+}

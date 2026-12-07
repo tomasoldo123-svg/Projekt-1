@@ -1,2 +1,4 @@
 node_modules/
 out/
+larp/klipovi/*
+!larp/klipovi/perica-*.mp4
