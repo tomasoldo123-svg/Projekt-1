@@ -587,6 +587,9 @@ function renderAt(t) {
   if (activeChunk) {
     ui.cap.innerHTML = hlWords(activeChunk.words, seg.hl);
     ui.cap.classList.toggle('word', TL.titlovi === 'rijec');
+    // preduge riječi smanji da stanu u širinu ekrana
+    const longest = Math.max(...activeChunk.words.map(w => w.length));
+    ui.cap.style.fontSize = TL.titlovi === 'rijec' && longest > 11 ? Math.round(128 * 11 / longest) + 'px' : '';
     const ck = clamp((t - activeChunk.t0) / 0.12, 0, 1);
     ui.cap.style.transform = `scale(${0.85 + 0.15 * easeOutBack(ck)})`;
     ui.cap.style.top = (seg.phone || seg.card ? (seg.card ? 1120 : 1130) : 1060) + 'px';
