@@ -1,0 +1,148 @@
+{
+  "naziv": "V4 – 3 bota koje firme plaćaju odmah",
+  "titlovi": "rijec",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_multilingual_v2",
+    "voice": {
+      "stability": 0.5,
+      "similarity_boost": 0.8,
+      "style": 0.3,
+      "speed": 1.1
+    }
+  },
+  "izgovor": {
+    "Claude": "Klod",
+    "Claudea": "Kloda",
+    "TikTok": "Tiktok",
+    "online": "onlajn"
+  },
+  "segments": [
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "smug",
+      "text": "Tri jebena bota koje firme plaćaju odmah.",
+      "title": {
+        "lines": [
+          "3 BOTA KOJE",
+          "FIRME PLAĆAJU"
+        ],
+        "hl": [
+          "3"
+        ]
+      }
+    },
+    {
+      "scene": "room",
+      "shot": "medium",
+      "mood": "neutral",
+      "text": "I ne trebaš znati programirati.",
+      "gesture": "type"
+    },
+    {
+      "scene": "salon",
+      "shot": "wide",
+      "mood": "happy",
+      "text": "Prvi. Bot koji odgovara kupcima na poruke.",
+      "otherMood": "neutral",
+      "card": {
+        "label": "BOT #1",
+        "title": "BOT ZA PORUKE",
+        "sub": "odgovara kupcima 0–24",
+        "n": 1,
+        "of": 3
+      }
+    },
+    {
+      "scene": "salon",
+      "shot": "medium",
+      "mood": "happy",
+      "text": "Frizerka više ne odgovara u ponoć, jebote.",
+      "otherMood": "happy"
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "neutral",
+      "text": "Drugi. Bot koji iz računa sam radi tablice.",
+      "gesture": "type",
+      "phone": {
+        "type": "chat",
+        "prompt": "Izvuci podatke iz ovih računa u Excel tablicu.",
+        "answer": "Gotovo! Pročitao sam 48 računa i složio tablicu: datum, dobavljač, iznos, PDV…"
+      },
+      "card": {
+        "label": "BOT #2",
+        "title": "BOT ZA TABLICE",
+        "sub": "iz PDF-a ravno u Excel",
+        "n": 2,
+        "of": 3
+      }
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "shock",
+      "text": "Računovođe plaču od sreće."
+    },
+    {
+      "scene": "room",
+      "shot": "medium",
+      "mood": "happy",
+      "text": "Treći. Bot koji prima rezervacije.",
+      "gesture": "phone",
+      "card": {
+        "label": "BOT #3",
+        "title": "BOT ZA REZERVACIJE",
+        "sub": "kafići, restorani, saloni",
+        "n": 3,
+        "of": 3
+      },
+      "phone": {
+        "type": "notify",
+        "items": [
+          {
+            "icon": "✓",
+            "title": "Nova rezervacija",
+            "text": "Stol za 4 · subota 20:00"
+          },
+          {
+            "icon": "✓",
+            "title": "Nova rezervacija",
+            "text": "Šišanje · utorak 10:30"
+          },
+          {
+            "icon": "✓",
+            "title": "Nova rezervacija",
+            "text": "Stol za 2 · petak 19:00"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "angry",
+      "text": "A ti stojiš za jebenom fritezom."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "text": "Sve to ti Claude napiše. Ti samo kažeš što želiš.",
+      "phone": {
+        "type": "code"
+      }
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "happy",
+      "text": "Kako početi? Link je u opisu.",
+      "gesture": "point",
+      "cta": true
+    }
+  ]
+}

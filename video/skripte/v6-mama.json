@@ -1,0 +1,167 @@
+{
+  "naziv": "V6 – Mama misli da si poludio",
+  "titlovi": "rijec",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_multilingual_v2",
+    "voice": {
+      "stability": 0.5,
+      "similarity_boost": 0.8,
+      "style": 0.3,
+      "speed": 1.1
+    }
+  },
+  "izgovor": {
+    "Claude": "Klod",
+    "Claudea": "Kloda",
+    "TikTok": "Tiktok",
+    "online": "onlajn"
+  },
+  "segments": [
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "neutral",
+      "text": "Sjediš za laptopom do tri ujutro.",
+      "title": {
+        "lines": [
+          "MAMA MISLI DA",
+          "SI POLUDIO"
+        ],
+        "hl": [
+          "POLUDIO"
+        ],
+        "small": "POV:"
+      },
+      "tag": "03:00"
+    },
+    {
+      "scene": "room",
+      "shot": "medium",
+      "mood": "neutral",
+      "text": "Mama misli da igraš jebene igrice.",
+      "gesture": "type"
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "smug",
+      "text": "Ali ti radiš bota."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "neutral",
+      "text": "Bota koji podsjeća klijente na termin.",
+      "gesture": "type",
+      "phone": {
+        "type": "chat",
+        "prompt": "Napravi bota koji dan prije podsjeti klijente na termin.",
+        "answer": "Može! Svaki dan u 18:00 bot pošalje poruku svima koji sutra imaju termin…"
+      }
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "shock",
+      "text": "Claude ti napiše cijeli kod, jebote.",
+      "phone": {
+        "type": "code"
+      }
+    },
+    {
+      "scene": "salon",
+      "shot": "wide",
+      "mood": "neutral",
+      "text": "Mama ima frizerski salon.",
+      "otherMood": "neutral"
+    },
+    {
+      "scene": "salon",
+      "shot": "medium",
+      "mood": "neutral",
+      "text": "I svaki dan joj netko ne dođe na jebeni termin.",
+      "otherMood": "angry"
+    },
+    {
+      "scene": "salon",
+      "shot": "medium",
+      "mood": "happy",
+      "text": "Ti joj postaviš bota.",
+      "otherMood": "shock",
+      "card": {
+        "label": "KORAK 1",
+        "title": "POSTAVIŠ BOTA",
+        "sub": "prvo na svojima",
+        "n": 1,
+        "of": 3
+      }
+    },
+    {
+      "scene": "salon",
+      "shot": "medium",
+      "mood": "happy",
+      "text": "Sad joj nitko ne zaboravi termin.",
+      "otherMood": "happy",
+      "phone": {
+        "type": "notify",
+        "items": [
+          {
+            "icon": "✓",
+            "blue": true,
+            "title": "Podsjetnik poslan",
+            "text": "Marija · sutra 09:00"
+          },
+          {
+            "icon": "✓",
+            "blue": true,
+            "title": "Podsjetnik poslan",
+            "text": "Ivana · sutra 11:30"
+          },
+          {
+            "icon": "✓",
+            "blue": true,
+            "title": "Podsjetnik poslan",
+            "text": "Petra · sutra 14:00"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "salon",
+      "shot": "medium",
+      "mood": "happy",
+      "text": "Mama te pita možeš li to napraviti njenim prijateljicama.",
+      "otherMood": "happy",
+      "card": {
+        "label": "KORAK 2",
+        "title": "PREPORUKE",
+        "sub": "mama ti nađe klijente",
+        "n": 2,
+        "of": 3
+      }
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "smug",
+      "text": "Možeš. Ali sad naplaćuješ, jebote.",
+      "card": {
+        "label": "KORAK 3",
+        "title": "NAPLATIŠ",
+        "sub": "i mamine prijateljice",
+        "n": 3,
+        "of": 3
+      }
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "happy",
+      "text": "Kako se to radi? Link je u opisu.",
+      "gesture": "point",
+      "cta": true
+    }
+  ]
+}
