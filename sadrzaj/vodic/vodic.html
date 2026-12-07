@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>Od friteze do prvog bota – vodič</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; color: #16161a; font-size: 11.5pt; line-height: 1.55; }
+  .page { width: 210mm; min-height: 297mm; padding: 20mm 18mm 18mm; position: relative; page-break-after: always; background: #fff; }
+  .compact { font-size: 10.4pt; line-height: 1.45; padding-top: 16mm; }
+  .compact .box { margin: 3mm 0; padding: 4mm 5mm; }
+  .compact table { font-size: 9.8pt; margin: 2mm 0 3mm; }
+  .compact td, .compact th { padding: 2mm 2.5mm; }
+  .page { height: 297mm; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+  .foot { position: absolute; bottom: 9mm; left: 18mm; right: 18mm; font-size: 8.5pt; color: #8a8a94; display: flex; justify-content: space-between; }
+
+  /* naslovnica */
+  .cover { background: #ffd23f; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .tag { display: inline-block; background: #16161a; color: #ffd23f; font-weight: 800; font-size: 10pt; letter-spacing: 2px; padding: 6px 14px; border-radius: 6px; }
+  .cover h1 { font-family: 'Inter Display', 'Inter'; font-weight: 900; font-size: 50pt; line-height: 0.98; letter-spacing: -2px; margin-top: 14mm; }
+  .cover h1 span { color: #d62e2e; }
+  .cover .sub { font-size: 15pt; font-weight: 600; margin-top: 8mm; max-width: 140mm; }
+  .cover img { width: 95mm; border-radius: 50%; border: 5px solid #16161a; align-self: flex-end; }
+  .cover .who { font-weight: 800; font-size: 12pt; }
+
+  h2 { font-family: 'Inter Display', 'Inter'; font-weight: 900; font-size: 24pt; letter-spacing: -0.5px; line-height: 1.1; margin-bottom: 5mm; }
+  h2 .n { display: inline-block; background: #ffd23f; border: 3px solid #16161a; border-radius: 8px; padding: 0 9px; margin-right: 8px; font-size: 18pt; vertical-align: 3px; }
+  h3 { font-weight: 800; font-size: 13pt; margin: 6mm 0 2mm; }
+  p { margin-bottom: 3mm; }
+  ul, ol { margin: 0 0 3mm 6mm; }
+  li { margin-bottom: 1.5mm; }
+  b { font-weight: 800; }
+  .box { border: 2.5px solid #16161a; border-radius: 12px; padding: 5mm 6mm; margin: 4mm 0; background: #fbf4e6; }
+  .box.y { background: #fff6cf; }
+  .box.r { background: #ffe9e4; }
+  .box .t { font-weight: 900; font-size: 11pt; letter-spacing: 1px; margin-bottom: 2mm; }
+  .prompt { font-family: 'DejaVu Sans Mono', monospace; font-size: 9.3pt; line-height: 1.5; background: #16161a; color: #f3efe6; border-radius: 10px; padding: 4mm 5mm; margin: 2mm 0 4mm; white-space: pre-wrap; }
+  .prompt .c { color: #ffb020; }
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 10.5pt; }
+  th { text-align: left; background: #16161a; color: #fff; padding: 2.5mm 3mm; font-weight: 800; }
+  td { padding: 2.5mm 3mm; border-bottom: 1.5px solid #e4ded2; vertical-align: top; }
+  .steps { counter-reset: s; list-style: none; margin-left: 0; }
+  .steps li { counter-increment: s; position: relative; padding-left: 11mm; margin-bottom: 3.5mm; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: -1px; width: 7.5mm; height: 7.5mm; border-radius: 50%; background: #d62e2e; color: #fff;
+    font-weight: 900; font-size: 10pt; display: flex; align-items: center; justify-content: center; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .small { font-size: 9.5pt; color: #55555f; }
+  .check li { list-style: none; margin-left: -6mm; }
+  .check li::before { content: '☐  '; font-weight: 800; }
+</style>
+</head>
+<body>
+
+<!-- 1 NASLOVNICA -->
+<section class="page cover">
+  <div>
+    <span class="tag">VODIČ · KORAK PO KORAK</span>
+    <h1>Od friteze<br>do prvog<br><span>AI bota.</span></h1>
+    <p class="sub">Kako s Claudeom napraviti bota koji firmama štedi vrijeme, kako naći prvog klijenta i koliko mu naplatiti. Bez faksa i bez programiranja.</p>
+  </div>
+  <img src="perica.png" alt="Perica">
+  <div class="who">Perica · @perica.i.claude</div>
+</section>
+
+<!-- 2 UVOD -->
+<section class="page compact">
+  <h2>Prije nego kreneš</h2>
+  <p>Svaka mala firma u Hrvatskoj gubi sate tjedno na iste stvari: odgovaranje na ista pitanja, prepisivanje računa u tablice, potvrđivanje termina. To je dosadan posao koji AI danas radi u par sekundi.</p>
+  <p>Većina njih <b>nema pojma kako to postaviti</b>. Tu ulaziš ti: ti postaviš, oni plate.</p>
+
+  <div class="box y">
+    <div class="t">ŠTO ĆEŠ NAUČITI</div>
+    <ol>
+      <li>Što ti treba (spoiler: laptop i oko 20 € mjesečno)</li>
+      <li>3 bota koje firme najčešće trebaju</li>
+      <li>Kako napraviti prvog bota korak po korak</li>
+      <li>Kako naći prvog klijenta i što mu napisati</li>
+      <li>Koliko naplatiti i kako ne zeznuti dogovor</li>
+      <li>Gotove promptove za Claude koje samo kopiraš</li>
+    </ol>
+  </div>
+
+  <div class="box r">
+    <div class="t">ISKRENO, DA SE RAZUMIJEMO</div>
+    <p>Ovo nije "brzo bogaćenje". Ovo je <b>vještina i usluga</b>: učiš postavljati AI alate i naplaćuješ firmama što im štediš vrijeme. Koliko ćeš zaraditi ovisi o tome koliko klijenata nađeš i koliko dobro radiš. Nitko ti ne može garantirati iznos, pa ni ja.</p>
+  </div>
+
+  <h3>Što ti treba</h3>
+  <table>
+    <tr><th>Što</th><th>Cijena</th><th>Zašto</th></tr>
+    <tr><td><b>Laptop</b></td><td>već ga imaš</td><td>bilo koji, ne treba jak</td></tr>
+    <tr><td><b>Claude Pro</b> (claude.ai)</td><td>oko 20 € / mj.</td><td>tvoj "programer": piše kod, tekstove, upute</td></tr>
+    <tr><td><b>Make.com</b></td><td>besplatno za start</td><td>spaja aplikacije (mail, Gmail, Google Sheets, Instagram…) bez programiranja</td></tr>
+    <tr><td><b>Anthropic API ključ</b></td><td>plaća se po korištenju</td><td>da bot radi za klijenta 0–24; trošak plaća klijent</td></tr>
+  </table>
+  <p class="small">Bot za klijenta ide preko API ključa (console.anthropic.com) otvorenog na ime i karticu klijenta, pa on plaća svoj trošak.</p>
+  <div class="foot"><span>Od friteze do prvog AI bota</span><span>2</span></div>
+</section>
+
+<!-- 3 TRI BOTA -->
+<section class="page">
+  <h2><span class="n">1</span>3 bota koje firme trebaju</h2>
+
+  <div class="box">
+    <div class="t">BOT #1 · ODGOVARA NA PORUKE I MAILOVE</div>
+    <p><b>Problem:</b> vlasnik salona u ponoć odgovara na "koliko košta šišanje?" i "radite li subotom?".</p>
+    <p><b>Rješenje:</b> bot pročita poruku, pogleda cjenik i radno vrijeme, napiše odgovor. Na početku samo <b>predloži odgovor</b>, a vlasnik ga potvrdi jednim klikom. Kad vidi da radi dobro, može ga pustiti da šalje sam.</p>
+    <p class="small">Za koga: saloni, kafići, apartmani, obrtnici, web trgovine.</p>
+  </div>
+
+  <div class="box">
+    <div class="t">BOT #2 · IZ RAČUNA U TABLICU</div>
+    <p><b>Problem:</b> netko ručno prepisuje 50 računa mjesečno u Excel.</p>
+    <p><b>Rješenje:</b> račun stigne mailom kao PDF, bot izvuče datum, dobavljača, iznos i PDV i upiše ih u Google Sheets.</p>
+    <p class="small">Za koga: računovodstveni servisi, obrtnici, male firme.</p>
+  </div>
+
+  <div class="box">
+    <div class="t">BOT #3 · TERMINI I PODSJETNICI</div>
+    <p><b>Problem:</b> klijenti zaborave termin i ne dođu, a to je izgubljen novac.</p>
+    <p><b>Rješenje:</b> dan prije bot pošalje poruku "Podsjetnik: sutra u 10:30 imate termin. Potvrdite s DA". Termini se čitaju iz Google kalendara.</p>
+    <p class="small">Za koga: frizeri, kozmetičari, fizioterapeuti, autoservisi, zubari.</p>
+  </div>
+
+  <div class="box y">
+    <div class="t">SAVJET</div>
+    <p>Kreni s <b>botom #1</b>. Najlakše ga je objasniti klijentu ("više nećeš odgovarati na ista pitanja") i najbrže pokazuje rezultat.</p>
+  </div>
+  <div class="foot"><span>Od friteze do prvog AI bota</span><span>3</span></div>
+</section>
+
+<!-- 4 PRVI BOT -->
+<section class="page">
+  <h2><span class="n">2</span>Prvi bot, korak po korak</h2>
+  <p>Radimo bota #1: <b>bot koji odgovara na mailove kupaca</b>. Prvo ga napravi za izmišljenu firmu (npr. "Salon Ana"), pa tek onda za pravog klijenta.</p>
+
+  <ol class="steps">
+    <li><b>Napravi "mozak" bota u Claudeu.</b> Na claude.ai otvori <b>Projects → New project</b> i nazovi ga "Salon Ana". U <i>Project knowledge</i> ubaci cjenik, radno vrijeme, adresu i česta pitanja. Za prvu probu sve to može biti izmišljeno.</li>
+    <li><b>Napiši upute.</b> U <i>Instructions</i> zalijepi prompt <b>P1</b> sa stranice 7. Testiraj: napiši u chat "Koliko košta pramenovi i imate li slobodno u subotu?" i pogledaj odgovor. Doradi upute dok odgovori ne budu dobri.</li>
+    <li><b>Otvori Make.com</b> (besplatni račun) i napravi novi <i>Scenario</i> s tri koraka:
+      <br><b>Gmail – Watch emails</b> → <b>Anthropic Claude – Create a message</b> → <b>Gmail – Create a draft</b>.</li>
+    <li><b>Spoji Claude.</b> U koraku Anthropic Claude zalijepi API ključ s console.anthropic.com. U "System prompt" kopiraj iste upute kao u koraku 2, a u poruku ubaci tekst maila koji je stigao.</li>
+    <li><b>Spremi kao skicu, ne šalji.</b> Bot napravi <b>draft</b> odgovora u Gmailu, a vlasnik ga samo pregleda i klikne Pošalji. Tako nema neugodnih iznenađenja.</li>
+    <li><b>Testiraj 10 mailova</b> s raznim pitanjima. Gdje bot griješi, dopuni upute ili cjenik.</li>
+    <li><b>Snimi ekran</b> dok bot radi. Taj video ti je najbolja reklama za prvog klijenta.</li>
+  </ol>
+
+  <div class="box y">
+    <div class="t">ZAPNEŠ? PITAJ CLAUDE</div>
+    <p>Kad ne znaš što kliknuti u Make.com ili ti nešto javi grešku, napravi screenshot, ubaci ga u Claude i napiši: <i>"Radim ovaj korak u Make.com i dobijem ovu grešku. Objasni mi kao da imam 12 godina što da napravim."</i> To je cijela tajna: ne moraš znati, moraš znati pitati.</p>
+  </div>
+  <div class="foot"><span>Od friteze do prvog AI bota</span><span>4</span></div>
+</section>
+
+<!-- 5 KLIJENT -->
+<section class="page">
+  <h2><span class="n">3</span>Kako naći prvog klijenta</h2>
+  <ol class="steps">
+    <li><b>Napravi listu 30 lokalnih firmi:</b> saloni, kafići, apartmani, obrtnici u tvom gradu. Google Maps → "frizerski salon [grad]". Upiši ih u tablicu: ime, Instagram, mail, broj.</li>
+    <li><b>Kreni od ljudi koje znaš:</b> mama, teta, prijatelj s obrtom, frizerka kod koje se šišaš. Prvi klijent je skoro uvijek netko poznat.</li>
+    <li><b>Ponudi prvom klijentu besplatnu probu na 7 dana.</b> Ne radiš to zauvijek besplatno. Cilj je da dobiješ rezultat, recenziju i preporuku.</li>
+    <li><b>Javi se osobno ili porukom</b> (predložak ispod). Kratko, bez tehničkih riječi, s fokusom na njihov problem.</li>
+    <li><b>Nakon probe pitaj:</b> "Je li vam uštedjelo vrijeme? Želite li da ostane?" Ako da, naplati postavljanje i mjesečno održavanje.</li>
+  </ol>
+
+  <h3>Poruka za vlasnika firme</h3>
+  <div class="prompt">Bok [ime]! Ja sam [tvoje ime] iz [grad].
+Postavljam AI asistente malim firmama, koji odgovaraju na
+upite kupaca (cijene, radno vrijeme, termini) umjesto vas.
+
+Primijetio sam da vam ljudi često pišu na Instagram/mail.
+Mogu vam postaviti asistenta koji vam svaki upit pripremi
+kao gotov odgovor, a vi samo kliknete "pošalji".
+
+Prvih 7 dana besplatno, da vidite štedi li vam vrijeme.
+Imate li 10 minuta da vam pokažem kako izgleda?</div>
+
+  <div class="box r">
+    <div class="t">NEMOJ</div>
+    <ul>
+      <li>pričati o "API-ju", "modelima" i "automatizaciji". Pričaj o <b>vremenu i novcu</b> koji im štediš.</li>
+      <li>obećavati da će bot "sve sam". Na početku uvijek ide <b>pregled prije slanja</b>.</li>
+      <li>slati istu poruku 300 ljudi. 30 osobnih poruka je bolje od 300 kopiranih.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Od friteze do prvog AI bota</span><span>5</span></div>
+</section>
+
+<!-- 6 NAPLATA -->
+<section class="page">
+  <h2><span class="n">4</span>Koliko naplatiti</h2>
+  <p>Naplaćuješ dvije stvari: <b>postavljanje</b> (jednokratno) i <b>održavanje</b> (mjesečno: praćenje, dorade, podrška). Mjesečno održavanje ti je najvrjednije jer se ponavlja.</p>
+  <table>
+    <tr><th>Bot</th><th>Postavljanje</th><th>Mjesečno</th></tr>
+    <tr><td>#1 Odgovori na poruke / mailove</td><td>150–300 €</td><td>30–60 €</td></tr>
+    <tr><td>#2 Računi → tablica</td><td>200–400 €</td><td>30–80 €</td></tr>
+    <tr><td>#3 Podsjetnici za termine</td><td>150–300 €</td><td>30–50 €</td></tr>
+  </table>
+  <p class="small">Ovo su orijentacijski rasponi za male firme, ne garancija. Prvom klijentu (poznaniku) slobodno daj nižu cijenu u zamjenu za recenziju i preporuku. Svakom sljedećem podigni.</p>
+
+  <h3>Kako izračunati cijenu</h3>
+  <p>Pitaj klijenta: <i>"Koliko vam sati tjedno ode na ovo?"</i> Ako kaže 5 sati tjedno, to je oko 20 sati mjesečno. Čak i po 10 € na sat, to je 200 € mjesečno njihovog vremena. Tvojih 50 € mjesečno im se onda očito isplati.</p>
+
+  <h3>Prije prve uplate</h3>
+  <ul class="check">
+    <li>Otvori <b>obrt</b> (paušalni je najjednostavniji). Bez toga ne smiješ izdavati račune.</li>
+    <li>Pitaj knjigovođu za <b>fiskalizaciju i PDV</b>.</li>
+    <li>Dogovor stavi <b>na papir</b> (mail je dovoljan): što bot radi, cijena, što je uključeno u mjesečno, otkazni rok.</li>
+    <li>API ključ i računi (Make, Anthropic) idu <b>na ime klijenta</b>, a ti imaš pristup za postavljanje.</li>
+    <li>Ne diraj osjetljive podatke (OIB-i, zdravlje, kartice) dok ne znaš što radiš. Pitaj klijenta što smije ići kroz AI.</li>
+  </ul>
+  <div class="foot"><span>Od friteze do prvog AI bota</span><span>6</span></div>
+</section>
+
+<!-- 7 PROMPTOVI -->
+<section class="page">
+  <h2><span class="n">5</span>Gotovi promptovi</h2>
+  <p>Kopiraj, zamijeni <span style="background:#ffd23f;padding:0 4px;border-radius:3px">[uglate zagrade]</span> i zalijepi u Claude.</p>
+
+  <h3>P1 · Upute za bota koji odgovara kupcima</h3>
+  <div class="prompt">Ti si asistent firme <span class="c">[Salon Ana, Split]</span>. Odgovaraš na upite
+kupaca na hrvatskom, ljubazno, kratko (do 4 rečenice), u stilu
+<span class="c">[opušteno, na "ti" / formalno, na "Vi"]</span>.
+Koristi SAMO podatke iz cjenika i dokumenata projekta.
+Ako ne znaš odgovor ili netko pita za nešto osobno, napiši:
+"Provjerit ću i javiti vam se uskoro." i ništa ne izmišljaj.
+Za rezervaciju uvijek predloži da se javi na <span class="c">[broj]</span>.</div>
+
+  <h3>P2 · Kad ne znaš kako nešto napraviti</h3>
+  <div class="prompt">Ne znam programirati. Želim napraviti <span class="c">[bota koji iz PDF
+računa izvuče iznos i datum u Google Sheets]</span> koristeći
+Make.com i Claude. Vodi me korak po korak, jedan po jedan
+korak, i pričekaj da ti javim da sam gotov prije sljedećeg.</div>
+
+  <h3>P3 · Poruka za klijenta</h3>
+  <div class="prompt">Napiši kratku, prijateljsku poruku za vlasnika <span class="c">[kafića]</span>
+u kojoj mu nudim da mu postavim AI asistenta koji <span class="c">[odgovara
+na rezervacije]</span>. Bez tehničkih riječi, fokus na uštedu vremena,
+ponudi 7 dana besplatne probe. Najviše 6 rečenica.</div>
+
+  <h3>P4 · Ponuda i dogovor</h3>
+  <div class="prompt">Napiši jednostavnu ponudu za klijenta <span class="c">[ime firme]</span>: bot koji
+<span class="c">[opis]</span>, postavljanje <span class="c">[X] €</span>, održavanje <span class="c">[Y] €</span> mjesečno.
+Navedi što je uključeno, što nije, rok izrade i otkazni rok
+od 30 dana. Jasno i na jednoj stranici.</div>
+
+  <h3>P5 · Kad bot pogriješi</h3>
+  <div class="prompt">Moj bot je na pitanje "<span class="c">[pitanje]</span>" odgovorio "<span class="c">[odgovor]</span>",
+a trebao je "<span class="c">[ispravno]</span>". Ovo su njegove trenutne upute:
+<span class="c">[upute]</span>. Popravi upute da se to više ne ponovi.</div>
+  <div class="foot"><span>Od friteze do prvog AI bota</span><span>7</span></div>
+</section>
+
+<!-- 8 PLAN -->
+<section class="page">
+  <h2>Tvoj plan za prvih 14 dana</h2>
+  <table>
+    <tr><th style="width:26mm">Dan</th><th>Zadatak</th></tr>
+    <tr><td><b>1</b></td><td>Uzmi Claude Pro, otvori Make.com. Napravi projekt "Salon Ana" (strana 4, koraci 1–2).</td></tr>
+    <tr><td><b>2–3</b></td><td>Složi bota #1 u Make.com za izmišljenu firmu. Testiraj 10 mailova.</td></tr>
+    <tr><td><b>4</b></td><td>Snimi ekran dok bot radi. To ti je demo za klijente.</td></tr>
+    <tr><td><b>5</b></td><td>Napravi listu 30 firmi + 5 poznanika s obrtom.</td></tr>
+    <tr><td><b>6–8</b></td><td>Pošalji 10 osobnih poruka dnevno (predložak sa strane 5).</td></tr>
+    <tr><td><b>9–10</b></td><td>Pokaži demo onima koji se jave. Ponudi 7 dana probe.</td></tr>
+    <tr><td><b>11–14</b></td><td>Postavi bota prvom klijentu. Prati ga svaki dan, dorađuj upute.</td></tr>
+  </table>
+
+  <div class="box y">
+    <div class="t">NAJVAŽNIJE</div>
+    <p>Prvi klijent je najteži. Drugi dođe lakše, a treći često sam, preko preporuke. Ne odustaj nakon 10 poruka bez odgovora, to je normalno.</p>
+  </div>
+
+  <div class="box">
+    <div class="t">ZAPEO SI?</div>
+    <p>Piši mi na Instagram <b>@perica.i.claude</b> i reci na kojem si koraku. Odgovaram osobno.</p>
+  </div>
+
+  <p class="small" style="margin-top:10mm">Ovaj vodič je edukativni materijal. Rezultati ovise o tvom radu, tržištu i klijentima; zarada nije zajamčena. Claude je proizvod tvrtke Anthropic, Make.com tvrtke Celonis. Autor nije povezan s njima. Perica je AI animirani lik.</p>
+  <div class="foot"><span>Od friteze do prvog AI bota</span><span>8</span></div>
+</section>
+
+</body>
+</html>

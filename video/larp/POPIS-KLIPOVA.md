@@ -23,3 +23,10 @@ Pokretanje: `node larp.js skripte/larp1-zivjeti-ovako.json` (traje ~30 s).
 lambo=74, lambo2=63, dubai=39451, jahta=4446, vila=4045, macka=49058, laptop-plaza=41183, voznja=52427,
 grad-noc=40654, kontrolna=64, parking=66 → https://mixkit.co/free-stock-video/ (ID na kraju URL-a)
 Ponovno skidanje: `curl -o lambo.mp4 https://assets.mixkit.co/videos/74/74-1080.mp4`
+
+## Pixabay (aktualno, mapa larp/px – nije u gitu)
+Skripte koriste `"klipovi": "larp/px"`. ID-jevi (pixabay.com/videos/…-ID/):
+lambo=152184, lambo2=135728, dubai=296958, dubai-fontana=163160, dubai-vatromet=46950, jahta=91774, gliser=114445,
+macka=27038, vila=211152, vila-more=78557, avion=180279, novac=179649, rolex=231544, laptop=10822, auto-svjetla=181537.
+`"fokus": 0.12` u segmentu pomiče rez lijevo (0) / desno (1) kad je glavni objekt sa strane.
+API ključ se NE sprema u repo.

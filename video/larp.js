@@ -55,7 +55,7 @@ segs.forEach((s, i) => {
   const z = zoomIn ? `1+0.10*on/${frames}` : `1.10-0.10*on/${frames}`;
   const p = path.join(tmp, `seg${i}.mp4`);
   ff(['-stream_loop', '-1', '-ss', String(s.od || 0), '-i', src, '-t', d.toFixed(3), '-an',
-    '-vf', `scale=${W * 1.25}:${H * 1.25}:force_original_aspect_ratio=increase,crop=${W * 1.25}:${H * 1.25},` +
+    '-vf', `scale=${W * 1.25}:${H * 1.25}:force_original_aspect_ratio=increase,crop=${W * 1.25}:${H * 1.25}:x='(iw-ow)*${s.fokus ?? 0.5}':y='(ih-oh)/2',` +
       `zoompan=z='${z}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=${W}x${H}:fps=${FPS},` +
       `eq=brightness=-0.03:saturation=1.15:contrast=1.05,vignette=PI/5,setsar=1`,
     '-r', String(FPS), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p', p]);

@@ -1,6 +1,6 @@
 {
   "naziv": "LARP 2 – Ovo ili ovo?",
-  "klipovi": "larp/klipovi",
+  "klipovi": "larp/px",
   "naslov": "OVO ILI|OVO?",
   "glazba": "glazba/luxury-trap.mp3",
   "glazbaGlasnoca": 0.24,
@@ -18,7 +18,8 @@
     "Claude": "Klod",
     "Claudea": "Kloda",
     "TikTok": "Tiktok",
-    "online": "onlajn"
+    "online": "onlajn",
+    "AI-em": "ej-ajem"
   },
   "ctaTekst": "NAPIŠI BOT U DM",
   "ctaHandle": "@perica.i.claude",
@@ -28,7 +29,8 @@
       "text": "Jebena friteza,"
     },
     {
-      "klip": "dubai.mp4",
+      "klip": "dubai-vatromet.mp4",
+      "od": 3,
       "text": "ili Dubai?",
       "hl": [
         "Dubai"
@@ -40,7 +42,7 @@
     },
     {
       "klip": "jahta.mp4",
-      "text": "ili cijela večer na jahti?",
+      "text": "ili cijeli dan na jahti?",
       "hl": [
         "jahti"
       ]
@@ -51,24 +53,25 @@
     },
     {
       "klip": "macka.mp4",
-      "text": "ili mačka sa sunčanim naočalama?",
+      "text": "ili bengalska mačka u fotelji?",
       "hl": [
-        "naočalama"
-      ]
+        "bengalska"
+      ],
+      "fokus": 0.12
     },
     {
-      "klip": "voznja.mp4",
+      "klip": "rolex.mp4",
       "text": "Razlika nije sreća, jebote."
     },
     {
-      "klip": "grad-noc.mp4",
+      "klip": "laptop.mp4",
       "text": "Razlika je što znaš raditi s AI-em.",
       "hl": [
         "AI-em"
       ]
     },
     {
-      "klip": "lambo2.mp4",
+      "klip": "lambo.mp4",
       "text": "Kako? Napiši mi BOT u DM.",
       "hl": [
         "BOT"
