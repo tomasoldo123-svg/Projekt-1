@@ -31,26 +31,36 @@
       "klip": "dubai.mp4",
       "text": "Danas si u Dubaiju.",
       "hl": [
-        "Dubaiju."
+        "Dubaiju"
       ]
     },
     {
       "klip": "jahta.mp4",
-      "text": "Sutra na jahti.",
+      "text": "Navečer na jahti.",
       "hl": [
-        "jahti."
+        "jahti"
+      ]
+    },
+    {
+      "klip": "vila.mp4",
+      "text": "Sutra u vili s bazenom.",
+      "hl": [
+        "vili"
       ]
     },
     {
       "klip": "macka.mp4",
-      "text": "Bengalska mačka ti spava na laptopu."
+      "text": "Mačka ti nosi jebene sunčane naočale.",
+      "hl": [
+        "naočale"
+      ]
     },
     {
       "klip": "laptop-plaza.mp4",
       "text": "A laptop radi umjesto tebe.",
       "hl": [
         "umjesto",
-        "tebe."
+        "tebe"
       ]
     },
     {
@@ -58,10 +68,11 @@
       "text": "Ljudi koji ovako žive ne rade za četiri eura na sat."
     },
     {
-      "klip": "grad-noc.mp4",
+      "klip": "kontrolna.mp4",
+      "od": 2,
       "text": "Oni rade s AI-em. A ti još skrolaš, jebote.",
       "hl": [
-        "AI-em."
+        "AI-em"
       ]
     },
     {
