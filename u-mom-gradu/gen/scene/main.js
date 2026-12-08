@@ -291,7 +291,7 @@ function animChar(c, t, mood, talking, gesture) {
   if (gesture === 'type') { lx = -1.2 + Math.sin(t * 14) * 0.05; rx = -1.2 + Math.cos(t * 13) * 0.05; lz = -0.25; rz = 0.25; }
   if (gesture === 'wave') { rz = 2.4 + Math.sin(t * 8) * 0.3; }
   if (gesture === 'point') { rx = -1.5; rz = 0.1; }
-  if (gesture === 'hold') { rx = -1.0; rz = 0.3; }
+  if (gesture === 'hold') { rx = -1.7; rz = -0.3; }
   if (gesture === 'bike') { lx = -1.15; rx = -1.15; lz = -0.15; rz = 0.15; }
   if (gesture === 'guitar') { lx = -1.0; lz = -0.75; rx = -0.55 + Math.sin(t * 11) * 0.18; rz = 0.55; }
   if (talking && !gesture && mood !== 'shock') { rx = -0.4 + Math.sin(t * 3) * 0.25; rz = 0.3; }
@@ -1124,6 +1124,16 @@ const holdProps = {
   mikrofon: (() => { const m = new THREE.Group(); m.add(mesh(new THREE.CylinderGeometry(0.05, 0.035, 0.3, 8), gold(), 0, 0, 0)); m.add(mesh(new THREE.SphereGeometry(0.09, 8, 6), gold(), 0, 0.18, 0)); return m; })(),
   popis: (() => { const m = new THREE.Group(); const tx = canvasTex(128, 512, (x, w, h) => { x.fillStyle = '#f6eed8'; x.fillRect(0, 0, w, h); x.fillStyle = '#333'; for (let i = 0; i < 22; i++) x.fillRect(12, 20 + i * 22, 50 + hash(i) * 60, 6); }); m.add(new THREE.Mesh(new THREE.PlaneGeometry(0.3, 1.1), new THREE.MeshBasicMaterial({ map: tx, side: THREE.DoubleSide }))); return m; })(),
 };
+function makeFries(burnt) {
+  const m = new THREE.Group();
+  m.add(mesh(new THREE.BoxGeometry(0.28, 0.24, 0.14), mat('#d62e2e'), 0, 0, 0));
+  m.add(mesh(new THREE.BoxGeometry(0.14, 0.1, 0.01), mat('#ffd23f'), 0, 0.02, 0.075, false));
+  for (let i = 0; i < 9; i++) { const f = mesh(new THREE.BoxGeometry(0.035, 0.24, 0.035), mat(burnt ? '#1c1410' : '#ffc53a'), -0.1 + (i % 5) * 0.05, 0.16 + hash(i) * 0.05, -0.03 + Math.floor(i / 5) * 0.05); f.rotation.z = (hash(i + 3) - 0.5) * 0.4; m.add(f); }
+  return m;
+}
+holdProps.pomfrit = makeFries(false);
+holdProps.zagoreno = makeFries(true);
+holdProps.ruza = (() => { const m = new THREE.Group(); m.add(mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.5, 5), mat('#2f8f3a'), 0, 0, 0)); const h = mesh(new THREE.IcosahedronGeometry(0.09, 1), mat('#e0102f'), 0, 0.28, 0); h.scale.set(1, 1.2, 1); m.add(h); const l = mesh(new THREE.ConeGeometry(0.04, 0.12, 4), mat('#2f8f3a'), 0.05, 0.05, 0); l.rotation.z = -1; m.add(l); return m; })();
 const holdGroup = new THREE.Group(); Object.values(holdProps).forEach(p => { p.visible = false; holdGroup.add(p); });
 
 const CAT2_POS = { townNight: [1.6, 0, 0.9, -1.45], xmas: [-1.4, 0, 1.4, 0.5], beach: [-1.4, 0.4, 0.3, 0.4] };
@@ -1204,9 +1214,9 @@ function extraScene(seg, t, lt, lay, speaker, ud) {
   if (seg.drzi && holder) {
     const arm = holder.arms[1];
     if (prevHoldArm !== arm) { arm.add(holdGroup); prevHoldArm = arm; }
-    holdGroup.visible = true; holdGroup.position.set(-0.05, -0.95, 0.15); holdGroup.rotation.set(1.0, 0, 0);
+    holdGroup.visible = true; holdGroup.position.set(0, -0.95, 0.12); holdGroup.rotation.set(1.7, 0, 0.3);
     for (const [k, p] of Object.entries(holdProps)) p.visible = k === seg.drzi;
-    holdProps.popis.rotation.set(-1.0, 0, 0);
+    holdProps.popis.rotation.set(-1.0, 0, 0); holdProps.popis.position.set(0, 0, 0);
   } else holdGroup.visible = false;
 }
 
@@ -1244,6 +1254,8 @@ function extraUI(seg, t, lt) {
     bar.querySelector('.lb').innerHTML = `NOVA ELEKTRANA: <span class="hl">${Math.round(v * 100)}%</span>`;
   } else bar.classList.add('hide');
 
+  const al = document.getElementById('alarm');
+  al.style.opacity = seg.alarm ? (0.12 + 0.18 * (Math.sin(t * 14) > 0 ? 1 : 0)).toFixed(2) : 0;
   const fx = document.getElementById('fx');
   if (seg.fx) {
     const glyph = { note: ['♪', '♫'], zzz: ['Z', 'z'], srce: ['♥', '♥'] }[seg.fx];
