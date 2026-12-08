@@ -1,0 +1,153 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "ctaHandle": "@perica.i.claude",
+  "jezik": "hr",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.12
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "DM": "di-em",
+    "AI": "ej-aj",
+    "Claudeom": "Klodom",
+    "Tinder": "Tinder",
+    "matcheva": "mečeva",
+    "match": "meč",
+    "match.": "meč.",
+    "stream": "strim",
+    "WC": "ve-ce",
+    "WC.": "ve-ce.",
+    "Bloodmaster": "Bladmaster",
+    "autotune": "autotjun",
+    "chat": "čet"
+  },
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "naziv": "p9-ponocna-smjena (hr)",
+  "glazba": "glazba/grad.mp3",
+  "segments": [
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "happy",
+      "mrak": true,
+      "ton": "calm",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "PONOĆNA",
+          "SMJENA"
+        ],
+        "hl": [
+          "SMJENA",
+          "SHIFT"
+        ]
+      },
+      "text": "Ponoćna smjena u Mekiju. Sam sam. Mir."
+    },
+    {
+      "scene": "stream",
+      "shot": "medium",
+      "speaker": "prase",
+      "mood": "happy",
+      "chat": true,
+      "ton": "excited",
+      "tag": "BAKA PRASE",
+      "text": "Onda Baka Prase upali stream i kaže: ajmo naručiti sve iz Mekija."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "shock",
+      "big": "400",
+      "alarm": true,
+      "text": "Četiristo narudžbi. U pet minuta."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "angry",
+      "ton": "frustrated",
+      "text": "Sam. Na jednoj fritezi. Jebote."
+    },
+    {
+      "scene": "stream",
+      "shot": "close",
+      "speaker": "prase",
+      "mood": "happy",
+      "silent": true,
+      "chat": true,
+      "text": "Chat piše: brže, Perice!"
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "sleep",
+      "silent": true,
+      "fx": "zzz",
+      "text": "Zovem šefa. Šef kaže: to je tvoj problem, ja spavam."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "sick",
+      "drzi": "zagoreno",
+      "alarm": true,
+      "ton": "deadpan",
+      "text": "U tri ujutro izgorjelo je sve. Pomfrit, friteza, i moja volja za životom."
+    },
+    {
+      "scene": "stream",
+      "shot": "close",
+      "speaker": "prase",
+      "mood": "cry",
+      "konfeti": true,
+      "chat": true,
+      "text": "Prase je rekao: ovo je najbolji stream ikad."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "ton": "deadpan",
+      "big": "0,50 €",
+      "text": "Dobio sam napojnicu. Pedeset centi."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "smug",
+      "gesture": "type",
+      "phone": {
+        "type": "code"
+      },
+      "text": "Sad imam bota koji prima narudžbe. Kad Prase upali stream, bot mu kaže: zatvoreno, brate."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "text": "Hoćeš raditi botove umjesto noćnih smjena? Napiši mi BOT u DM."
+    }
+  ]
+}

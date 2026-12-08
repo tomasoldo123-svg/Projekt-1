@@ -1,0 +1,729 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "jezik": "en",
+  "glas": {
+    "ime": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.06,
+    "jezik": "en"
+  },
+  "izgovor": {
+    "Perica": "Pereetsa",
+    "Perica,": "Pereetsa,",
+    "Bublé": "Boublay",
+    "Meki's": "Mekee's",
+    "Zdravko.": "Zdrahvko."
+  },
+  "naziv": "In my town – the power goes out when Kai goes live",
+  "glazba": "glazba/grad.mp3",
+  "segments": [
+    {
+      "scene": "townNight",
+      "shot": "medium",
+      "samo": true,
+      "likovi": {
+        "kai": [
+          0,
+          0,
+          0.3
+        ]
+      },
+      "speaker": "kai",
+      "mood": "smug",
+      "silent": true,
+      "mrak": true,
+      "ton": "deadpan",
+      "title": {
+        "lines": [
+          "IN MY TOWN",
+          "NO POWER"
+        ],
+        "hl": [
+          "POWER"
+        ]
+      },
+      "text": "In my town, the power goes out every time Kai Cenat goes live."
+    },
+    {
+      "scene": "stream",
+      "shot": "close",
+      "speaker": "kai",
+      "mood": "smug",
+      "silent": true,
+      "chat": true,
+      "tag": "KAI CENAT",
+      "text": "The whole town knows: when the lights go out, Kai is online.",
+      "samo": true,
+      "likovi": {
+        "kai": [
+          0,
+          0,
+          0.1
+        ]
+      }
+    },
+    {
+      "scene": "kitchen",
+      "shot": "dvoje",
+      "likovi": {
+        "perica": [
+          -0.8,
+          0,
+          0.1,
+          0.35
+        ],
+        "sef": [
+          0.9,
+          0,
+          0.2,
+          -0.4
+        ]
+      },
+      "mood": "bored",
+      "otherMood": "angry",
+      "mrak": true,
+      "ton": "sighs",
+      "tag": "PERICA · €4/HOUR",
+      "text": "And I work the fryer at Meki's for four euros an hour. With no power."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "angry",
+      "mrak": true,
+      "ton": "shouting",
+      "text": "My boss says: Perica, wave your hands over the oil, maybe it heats up, goddammit!"
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "gesture": "wave",
+      "mrak": true,
+      "ton": "deadpan",
+      "hl": [
+        "eight"
+      ],
+      "text": "I waved for two hours. For eight euros."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "medium",
+      "speaker": "baka",
+      "mood": "angry",
+      "mrak": true,
+      "svijeca": true,
+      "silent": true,
+      "bubble": "#@!%&!!",
+      "text": "My grandma cooks lunch by a candle from twenty nineteen. And she swears. A lot."
+    },
+    {
+      "scene": "townNight",
+      "shot": "medium",
+      "samo": true,
+      "likovi": {
+        "beast": [
+          -0.4,
+          0,
+          0.3
+        ]
+      },
+      "speaker": "beast",
+      "mood": "smug",
+      "silent": true,
+      "agregat": true,
+      "mrak": true,
+      "tag": "MRBEAST",
+      "text": "MrBeast bought a generator. So loud it woke up the next town. So he bought the next town."
+    },
+    {
+      "scene": "stage",
+      "shot": "medium",
+      "speaker": "drake",
+      "mood": "neutral",
+      "mrak": true,
+      "silent": true,
+      "tag": "DRAKE",
+      "bubble": "BOOO?",
+      "text": "Drake rapped in the dark, so nobody knew who was rapping. Three people reported a ghostwriter.",
+      "hl": [
+        "ghostwriter."
+      ],
+      "samo": true,
+      "likovi": {
+        "drake": [
+          0,
+          0,
+          0.3
+        ]
+      }
+    },
+    {
+      "scene": "townNight",
+      "shot": "medium",
+      "samo": true,
+      "likovi": {
+        "buble": [
+          0,
+          0,
+          0.3
+        ]
+      },
+      "speaker": "buble",
+      "mood": "happy",
+      "silent": true,
+      "mrak": true,
+      "fx": "note",
+      "tag": "MICHAEL BUBLÉ",
+      "text": "Michael Bublé sang in the street, so nobody would feel sad."
+    },
+    {
+      "scene": "townNight",
+      "shot": "macka2",
+      "samo": true,
+      "likovi": {
+        "buble": [
+          -0.6,
+          0,
+          0.3
+        ]
+      },
+      "speaker": "buble",
+      "silent": true,
+      "macka2": "tuzna",
+      "mrak": true,
+      "ton": "deadpan",
+      "text": "People were fine. The cats were not."
+    },
+    {
+      "scene": "garage",
+      "shot": "close",
+      "speaker": "speed",
+      "mood": "smug",
+      "silent": true,
+      "tag": "SPEED",
+      "text": "Only Speed had a plan.",
+      "samo": true,
+      "likovi": {
+        "speed": [
+          0,
+          0,
+          0.2
+        ]
+      }
+    },
+    {
+      "scene": "garage",
+      "shot": "medium",
+      "speaker": "speed",
+      "mood": "happy",
+      "silent": true,
+      "bicikl": true,
+      "text": "He hooked a bike up to a dynamo. When he pedals, the power runs.",
+      "samo": true,
+      "likovi": {
+        "speed": [
+          0,
+          0,
+          0.2
+        ]
+      }
+    },
+    {
+      "scene": "garage",
+      "shot": "medium",
+      "speaker": "speed",
+      "mood": "happy",
+      "silent": true,
+      "bicikl": true,
+      "zarulja": true,
+      "hl": [
+        "One"
+      ],
+      "text": "He pedaled for eleven minutes. One light bulb turned on.",
+      "samo": true,
+      "likovi": {
+        "speed": [
+          0,
+          0,
+          0.2
+        ]
+      }
+    },
+    {
+      "scene": "garage",
+      "shot": "medium",
+      "speaker": "speed",
+      "mood": "sleep",
+      "silent": true,
+      "bicikl": true,
+      "spava": true,
+      "mrak": true,
+      "fx": "zzz",
+      "ton": "deadpan",
+      "text": "Speed fell asleep. The bulb went out.",
+      "samo": true,
+      "likovi": {
+        "speed": [
+          0,
+          0,
+          0.2
+        ]
+      }
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "ton": "sighs",
+      "text": "Fuck it."
+    },
+    {
+      "scene": "stream",
+      "shot": "medium",
+      "speaker": "kai",
+      "mood": "happy",
+      "chat": true,
+      "ton": "excited",
+      "text": "Then Kai announced the biggest stream in the history of our town.",
+      "samo": true,
+      "likovi": {
+        "kai": [
+          0,
+          0,
+          0.1
+        ]
+      }
+    },
+    {
+      "scene": "stream",
+      "shot": "close",
+      "speaker": "kai",
+      "mood": "neutral",
+      "bar": 0.08,
+      "barOd": 0,
+      "text": "The goal: raise money for a new power plant. But we had to last the whole night.",
+      "samo": true,
+      "likovi": {
+        "kai": [
+          0,
+          0,
+          0.1
+        ]
+      }
+    },
+    {
+      "scene": "townNight",
+      "shot": "grupa",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.6
+        ],
+        "speed": [
+          -1.95,
+          0,
+          0.2
+        ],
+        "baka": [
+          -0.98,
+          0,
+          0.4
+        ],
+        "beast": [
+          0.98,
+          0,
+          0.4
+        ],
+        "drake": [
+          1.95,
+          0,
+          0.2
+        ]
+      },
+      "mood": "bored",
+      "otherMood": "neutral",
+      "bicikl": true,
+      "text": "So the whole town got on bikes. Even me, after my shift at the fryer.",
+      "speaker": "perica"
+    },
+    {
+      "scene": "townNight",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "baka": [
+          0,
+          0,
+          0.3
+        ]
+      },
+      "speaker": "baka",
+      "mood": "angry",
+      "bicikl": true,
+      "silent": true,
+      "bubble": "#@!%&!!",
+      "text": "My grandma rode in her slippers, cursing every saint in order."
+    },
+    {
+      "scene": "townNight",
+      "shot": "wide",
+      "samo": true,
+      "likovi": {
+        "beast": [
+          0,
+          0,
+          0.3,
+          2.5
+        ]
+      },
+      "speaker": "beast",
+      "bicikl": true,
+      "silent": true,
+      "ton": "deadpan",
+      "text": "MrBeast rode backwards. Nobody knows why. Not even him."
+    },
+    {
+      "scene": "townNight",
+      "shot": "grupa",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.6
+        ],
+        "speed": [
+          -1.95,
+          0,
+          0.2
+        ],
+        "baka": [
+          -0.98,
+          0,
+          0.4
+        ],
+        "beast": [
+          0.98,
+          0,
+          0.4
+        ],
+        "drake": [
+          1.95,
+          0,
+          0.2
+        ]
+      },
+      "mood": "neutral",
+      "otherMood": "neutral",
+      "bicikl": true,
+      "ton": "excited",
+      "text": "And every time someone slowed down, the whole town would yell:",
+      "speaker": "perica"
+    },
+    {
+      "scene": "townNight",
+      "shot": "grupa",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.6
+        ],
+        "speed": [
+          -1.95,
+          0,
+          0.2
+        ],
+        "baka": [
+          -0.98,
+          0,
+          0.4
+        ],
+        "beast": [
+          0.98,
+          0,
+          0.4
+        ],
+        "drake": [
+          1.95,
+          0,
+          0.2
+        ]
+      },
+      "mood": "shock",
+      "otherMood": "shock",
+      "bicikl": true,
+      "huss": [
+        "huss1",
+        "huss2"
+      ],
+      "hussBoom": true,
+      "silent": true,
+      "text": "Huss huss huss huss huss huss",
+      "hl": [],
+      "speaker": "perica"
+    },
+    {
+      "scene": "stream",
+      "shot": "medium",
+      "speaker": "kai",
+      "mood": "sleep",
+      "silent": true,
+      "chat": "huss",
+      "bar": 0.86,
+      "barOd": 0.45,
+      "text": "At five in the morning, the chat was typing only one thing.",
+      "samo": true,
+      "likovi": {
+        "kai": [
+          0,
+          0,
+          0.1
+        ]
+      }
+    },
+    {
+      "scene": "stream",
+      "shot": "close",
+      "speaker": "kai",
+      "mood": "sleep",
+      "chat": "huss",
+      "bar": 0.9,
+      "barOd": 0.86,
+      "huss": "huss1",
+      "silent": true,
+      "text": "Huss huss huss",
+      "hl": [],
+      "samo": true,
+      "likovi": {
+        "kai": [
+          0,
+          0,
+          0.1
+        ]
+      }
+    },
+    {
+      "scene": "stream",
+      "shot": "close",
+      "speaker": "kai",
+      "mood": "cry",
+      "bar": 1,
+      "barOd": 0.9,
+      "konfeti": true,
+      "ton": "crying",
+      "text": "At six, Kai said: chat... we did it, motherfucker.",
+      "samo": true,
+      "likovi": {
+        "kai": [
+          0,
+          0,
+          0.1
+        ]
+      }
+    },
+    {
+      "scene": "townDay",
+      "shot": "grupa",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.6
+        ],
+        "kai": [
+          -1.95,
+          0,
+          0.1
+        ],
+        "speed": [
+          -0.98,
+          0,
+          0.3
+        ],
+        "beast": [
+          0.98,
+          0,
+          0.3
+        ],
+        "drake": [
+          1.95,
+          0,
+          0.1
+        ]
+      },
+      "mood": "happy",
+      "otherMood": "happy",
+      "konfeti": true,
+      "ton": "excited",
+      "text": "We built the power plant. The lights never went out again.",
+      "speaker": "perica"
+    },
+    {
+      "scene": "townNight",
+      "shot": "grupa",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.6
+        ],
+        "speed": [
+          -1.6,
+          0,
+          0.3
+        ],
+        "baka": [
+          1.6,
+          0,
+          0.3
+        ]
+      },
+      "mood": "neutral",
+      "otherMood": "happy",
+      "bicikl": true,
+      "ton": "emotional",
+      "text": "But every night at midnight, the whole town still rides the bikes a little.",
+      "speaker": "perica"
+    },
+    {
+      "scene": "townNight",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "baka": [
+          0,
+          0,
+          0.3
+        ]
+      },
+      "speaker": "baka",
+      "mood": "sad",
+      "silent": true,
+      "fx": "srce",
+      "text": "Not for the power. Because we miss it."
+    },
+    {
+      "scene": "garage",
+      "shot": "medium",
+      "speaker": "speed",
+      "mood": "sleep",
+      "silent": true,
+      "bicikl": true,
+      "spava": true,
+      "mrak": true,
+      "fx": "zzz",
+      "ton": "deadpan",
+      "text": "And when a light does go out somewhere, we know Speed fell asleep on his bike again.",
+      "samo": true,
+      "likovi": {
+        "speed": [
+          0,
+          0,
+          0.2
+        ]
+      }
+    },
+    {
+      "scene": "townDay",
+      "shot": "grupa",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.6
+        ],
+        "kai": [
+          -1.95,
+          0,
+          0.1
+        ],
+        "speed": [
+          -0.98,
+          0,
+          0.3
+        ],
+        "beast": [
+          0.98,
+          0,
+          0.3
+        ],
+        "drake": [
+          1.95,
+          0,
+          0.1
+        ]
+      },
+      "mood": "happy",
+      "otherMood": "happy",
+      "gesture": "wave",
+      "ton": "excited",
+      "hl": [
+        "comments."
+      ],
+      "text": "When did your power last go out? Tell me in the comments.",
+      "speaker": "perica"
+    },
+    {
+      "scene": "townDay",
+      "shot": "grupa",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.6
+        ],
+        "kai": [
+          -1.95,
+          0,
+          0.1
+        ],
+        "speed": [
+          -0.98,
+          0,
+          0.3
+        ],
+        "beast": [
+          0.98,
+          0,
+          0.3
+        ],
+        "drake": [
+          1.95,
+          0,
+          0.1
+        ]
+      },
+      "mood": "smug",
+      "otherMood": "smug",
+      "huss": "huss1",
+      "hussBoom": true,
+      "silent": true,
+      "text": "Huss huss huss",
+      "hl": [],
+      "speaker": "perica"
+    }
+  ]
+}

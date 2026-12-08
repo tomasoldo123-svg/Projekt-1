@@ -1,0 +1,208 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "ctaHandle": "@perica.i.claude",
+  "jezik": "en",
+  "glas": {
+    "ime": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.06,
+    "jezik": "en"
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "BOT.": "bot.",
+    "Perica": "Pereetsa",
+    "Perica,": "Pereetsa,",
+    "Perica.": "Pereetsa.",
+    "Perica!": "Pereetsa!",
+    "Perica?": "Pereetsa?",
+    "Kofs": "Koffs",
+    "Kofs.": "Koffs.",
+    "Kofs,": "Koffs,",
+    "Maja": "Maya",
+    "Maja.": "Maya.",
+    "Meki's": "Mekee's",
+    "Meki's.": "Mekee's.",
+    "Bublé": "Boublay",
+    "Bublé.": "Boublay."
+  },
+  "ctaTekst": "DM ME <b>BOT</b>",
+  "naziv": "p6-sef-bot (en)",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "segments": [
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "angry",
+      "ton": "shouting",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "YOU BUILT A BOT",
+          "FOR YOUR BOSS"
+        ],
+        "hl": [
+          "BOTA",
+          "BOT"
+        ]
+      },
+      "text": "My boss says: Perica, you're the dumbest worker I have."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "ton": "deadpan",
+      "text": "I'm his only worker."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "neutral",
+      "gesture": "type",
+      "phone": {
+        "type": "code"
+      },
+      "text": "That night, with Claude, I built a bot that does his job."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "smug",
+      "card": {
+        "label": "BOSS-BOT 1.0",
+        "title": "YELLS AT 6:00 SHARP",
+        "sub": "makes schedules · doesn't steal fries",
+        "n": 0,
+        "of": 0
+      },
+      "text": "It yells at people. Makes schedules. And doesn't steal fries."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "smug",
+      "gesture": "phone",
+      "text": "I showed it to the owner of Meki's."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "dvoje",
+      "likovi": {
+        "perica": [
+          -0.8,
+          0,
+          0.1,
+          0.35
+        ],
+        "sef": [
+          0.9,
+          0,
+          0.2,
+          -0.4
+        ]
+      },
+      "speaker": "sef",
+      "mood": "happy",
+      "otherMood": "shock",
+      "silent": true,
+      "hl": [
+        "better"
+      ],
+      "text": "The owner said: this bot is a better boss than the boss."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "cry",
+      "silent": true,
+      "text": "My boss cried. And the bot told him: no crying on shift."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "sad",
+      "silent": true,
+      "drzi": "pomfrit",
+      "hl": [
+        "four"
+      ],
+      "text": "Now my boss works the fryer. For four euros an hour."
+    },
+    {
+      "scene": "lambo",
+      "shot": "medium",
+      "mood": "smug",
+      "novac": true,
+      "text": "And I sell the boss-bot to other companies."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "sad",
+      "silent": true,
+      "gesture": "phone",
+      "text": "Yesterday my ex boss texted me: Perica, you need a worker?"
+    },
+    {
+      "scene": "lambo",
+      "shot": "close",
+      "mood": "smug",
+      "ton": "deadpan",
+      "text": "I said: I have a bot, dumbass."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT.",
+        "BOT"
+      ],
+      "text": "Want to build bots that make money too? DM me BOT."
+    }
+  ]
+}

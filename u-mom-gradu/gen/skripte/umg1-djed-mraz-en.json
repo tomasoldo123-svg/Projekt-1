@@ -1,0 +1,794 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "jezik": "en",
+  "glas": {
+    "ime": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.06,
+    "jezik": "en"
+  },
+  "izgovor": {
+    "Perica": "Pereetsa",
+    "Perica,": "Pereetsa,",
+    "Bublé": "Boublay",
+    "Meki's": "Mekee's",
+    "Zdravko.": "Zdrahvko."
+  },
+  "naziv": "In my town – Santa and the huss huss huss",
+  "glazba": "glazba/bozic.mp3",
+  "segments": [
+    {
+      "scene": "xmas",
+      "shot": "medium",
+      "mood": "neutral",
+      "ton": "deadpan",
+      "title": {
+        "lines": [
+          "IN MY TOWN",
+          "SANTA IS..."
+        ],
+        "hl": [
+          "SANTA"
+        ]
+      },
+      "text": "In my town, Santa doesn't ask if you've been good."
+    },
+    {
+      "scene": "fireplace",
+      "shot": "close",
+      "speaker": "djed",
+      "mood": "smug",
+      "silent": true,
+      "text": "He only asks one thing. Can you say…"
+    },
+    {
+      "scene": "fireplace",
+      "shot": "close",
+      "speaker": "djed",
+      "mood": "smug",
+      "huss": [
+        "huss1",
+        "huss2"
+      ],
+      "silent": true,
+      "text": "Huss huss huss huss huss huss",
+      "hl": []
+    },
+    {
+      "scene": "fireplace",
+      "shot": "medium",
+      "speaker": "djed",
+      "mood": "neutral",
+      "silent": true,
+      "drzi": "krumpir",
+      "hl": [
+        "potato."
+      ],
+      "text": "If you can, you get a present. If you can't, you get a potato."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "ton": "sighs",
+      "tag": "PERICA · €4/HOUR",
+      "text": "I work the fryer at Meki's for four euros an hour. Potatoes? I've got plenty, goddammit."
+    },
+    {
+      "scene": "stream",
+      "shot": "medium",
+      "speaker": "kai",
+      "mood": "smug",
+      "silent": true,
+      "tag": "KAI CENAT",
+      "chat": true,
+      "text": "Last Christmas, Kai Cenat went live and said:",
+      "samo": true,
+      "likovi": {
+        "kai": [
+          0,
+          0,
+          0.1
+        ]
+      }
+    },
+    {
+      "scene": "stream",
+      "shot": "close",
+      "speaker": "kai",
+      "mood": "shock",
+      "chat": "huss",
+      "huss": "huss1",
+      "hussBoom": true,
+      "silent": true,
+      "text": "Huss huss huss",
+      "hl": [],
+      "samo": true,
+      "likovi": {
+        "kai": [
+          0,
+          0,
+          0.1
+        ]
+      }
+    },
+    {
+      "scene": "stream",
+      "shot": "medium",
+      "speaker": "kai",
+      "mood": "shock",
+      "silent": true,
+      "chat": "huss",
+      "hl": [
+        "cops."
+      ],
+      "text": "So loud the neighbors called the cops.",
+      "samo": true,
+      "likovi": {
+        "kai": [
+          0,
+          0,
+          0.1
+        ]
+      }
+    },
+    {
+      "scene": "stream",
+      "shot": "close",
+      "speaker": "kai",
+      "mood": "happy",
+      "silent": true,
+      "hl": [
+        "kebab."
+      ],
+      "text": "He got a new PC. Sold the old one for six pounds of kebab.",
+      "samo": true,
+      "likovi": {
+        "kai": [
+          0,
+          0,
+          0.1
+        ]
+      }
+    },
+    {
+      "scene": "stage",
+      "shot": "medium",
+      "speaker": "drake",
+      "mood": "smug",
+      "silent": true,
+      "drzi": "mikrofon",
+      "tag": "DRAKE",
+      "text": "Drake turned on the autotune and sang:",
+      "samo": true,
+      "likovi": {
+        "drake": [
+          0,
+          0,
+          0.3
+        ]
+      }
+    },
+    {
+      "scene": "stage",
+      "shot": "close",
+      "speaker": "drake",
+      "mood": "happy",
+      "drzi": "mikrofon",
+      "fx": "note",
+      "huss": "huss1",
+      "silent": true,
+      "text": "Huss huss huss",
+      "hl": [],
+      "samo": true,
+      "likovi": {
+        "drake": [
+          0,
+          0,
+          0.3
+        ]
+      }
+    },
+    {
+      "scene": "stage",
+      "shot": "medium",
+      "speaker": "drake",
+      "mood": "smug",
+      "silent": true,
+      "drzi": "mikrofon",
+      "hl": [
+        "three"
+      ],
+      "text": "He won three Grammys. For three words.",
+      "samo": true,
+      "likovi": {
+        "drake": [
+          0,
+          0,
+          0.3
+        ]
+      }
+    },
+    {
+      "scene": "stream",
+      "shot": "medium",
+      "samo": true,
+      "likovi": {
+        "beast": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "beast",
+      "mood": "smug",
+      "silent": true,
+      "tag": "MRBEAST",
+      "text": "MrBeast just whispered it in a video."
+    },
+    {
+      "scene": "stream",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "beast": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "beast",
+      "mood": "smug",
+      "chat": "huss",
+      "huss": "huss2",
+      "silent": true,
+      "text": "Huss huss huss",
+      "hl": []
+    },
+    {
+      "scene": "stream",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "beast": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "beast",
+      "mood": "bored",
+      "silent": true,
+      "ton": "deadpan",
+      "chat": "huss",
+      "text": "A hundred million people fell off their chairs. So he gave each of them a new chair.",
+      "hl": [
+        "chair."
+      ]
+    },
+    {
+      "scene": "xmas",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "speed": [
+          0,
+          0,
+          0.3
+        ]
+      },
+      "speaker": "speed",
+      "mood": "shock",
+      "silent": true,
+      "tag": "SPEED",
+      "bubble": "HUSS... WOOF WOOF!",
+      "text": "Speed tried, but he barked on the second one."
+    },
+    {
+      "scene": "fireplace",
+      "shot": "dvoje",
+      "likovi": {
+        "djed": [
+          -0.9,
+          0,
+          0.1,
+          0.35
+        ],
+        "speed": [
+          0.9,
+          0,
+          0.2,
+          -0.4
+        ]
+      },
+      "speaker": "djed",
+      "mood": "angry",
+      "otherMood": "sad",
+      "silent": true,
+      "drzi": "krumpir",
+      "ton": "sighs",
+      "text": "Santa looked at him, sighed, and handed him a potato.",
+      "samo": true
+    },
+    {
+      "scene": "xmas",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "speed": [
+          0,
+          0,
+          0.3
+        ]
+      },
+      "speaker": "speed",
+      "mood": "cry",
+      "silent": true,
+      "text": "Speed cried for two days. Live."
+    },
+    {
+      "scene": "basement",
+      "shot": "medium",
+      "mood": "bored",
+      "krumpiri": 14,
+      "hl": [
+        "fourteen"
+      ],
+      "text": "I could never say it. I have fourteen potatoes in my basement."
+    },
+    {
+      "scene": "basement",
+      "shot": "close",
+      "mood": "smug",
+      "drzi": "zdravko",
+      "krumpiri": 13,
+      "ton": "deadpan",
+      "hl": [
+        "Zdravko."
+      ],
+      "text": "One of them sprouted. His name is Zdravko."
+    },
+    {
+      "scene": "xmas",
+      "shot": "dvoje",
+      "likovi": {
+        "perica": [
+          -0.9,
+          0,
+          0.3,
+          0.3
+        ],
+        "speed": [
+          0.9,
+          0,
+          0.3,
+          -0.3
+        ]
+      },
+      "mood": "smug",
+      "otherMood": "smug",
+      "bubble": "huss... huss...",
+      "text": "This year, Speed and I made a plan. We practiced all of December.",
+      "samo": true,
+      "speaker": "perica"
+    },
+    {
+      "scene": "kitchen",
+      "shot": "dvoje",
+      "likovi": {
+        "perica": [
+          -0.8,
+          0,
+          0.1,
+          0.35
+        ],
+        "sef": [
+          0.9,
+          0,
+          0.2,
+          -0.4
+        ]
+      },
+      "mood": "happy",
+      "otherMood": "angry",
+      "bubble": "HUSS HUSS!",
+      "text": "Even at the fryer."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "angry",
+      "ton": "shouting",
+      "big": "FIRED!",
+      "text": "My boss said: Perica, say that one more time and you are fired, goddammit!"
+    },
+    {
+      "scene": "roof",
+      "shot": "nebo",
+      "speaker": "djed",
+      "samo": true,
+      "likovi": {},
+      "saonice": "leti",
+      "ton": "excited",
+      "text": "On Christmas Eve, at midnight, Santa landed on my roof."
+    },
+    {
+      "scene": "roof",
+      "shot": "wide",
+      "speaker": "djed",
+      "mood": "smug",
+      "silent": true,
+      "saonice": "krov",
+      "hl": [
+        "subwoofer."
+      ],
+      "text": "His sleigh had LED lights and a subwoofer."
+    },
+    {
+      "scene": "fireplace",
+      "shot": "dvoje",
+      "likovi": {
+        "djed": [
+          -0.9,
+          0,
+          0.1,
+          0.35
+        ],
+        "perica": [
+          0.9,
+          0,
+          0.2,
+          -0.4
+        ]
+      },
+      "speaker": "djed",
+      "mood": "neutral",
+      "otherMood": "shock",
+      "silent": true,
+      "drzi": "popis",
+      "text": "He came down the chimney, opened his list and looked at me."
+    },
+    {
+      "scene": "fireplace",
+      "shot": "close",
+      "speaker": "djed",
+      "mood": "neutral",
+      "text": "Name?"
+    },
+    {
+      "scene": "fireplace",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.2
+        ]
+      },
+      "mood": "shock",
+      "huss": "huss1",
+      "silent": true,
+      "text": "Huss huss huss",
+      "hl": []
+    },
+    {
+      "scene": "fireplace",
+      "shot": "close",
+      "speaker": "djed",
+      "mood": "angry",
+      "ton": "frustrated",
+      "text": "No. Your NAME, dammit."
+    },
+    {
+      "scene": "fireplace",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.2
+        ]
+      },
+      "mood": "shock",
+      "huss": "huss2",
+      "silent": true,
+      "text": "Huss huss huss",
+      "hl": []
+    },
+    {
+      "scene": "fireplace",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "speed": [
+          0,
+          0,
+          0.2
+        ]
+      },
+      "speaker": "speed",
+      "mood": "shock",
+      "ton": "whispers",
+      "hl": [
+        "six."
+      ],
+      "text": "Speed whispered: bro, that's six. It's supposed to be three."
+    },
+    {
+      "scene": "fireplace",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.2
+        ]
+      },
+      "mood": "bored",
+      "ton": "sighs",
+      "text": "Six. Fuck me."
+    },
+    {
+      "scene": "fireplace",
+      "shot": "dvoje",
+      "likovi": {
+        "djed": [
+          -0.9,
+          0,
+          0.1,
+          0.35
+        ],
+        "buble": [
+          0.9,
+          0,
+          0.3,
+          -0.35
+        ]
+      },
+      "speaker": "buble",
+      "mood": "happy",
+      "otherMood": "shock",
+      "silent": true,
+      "tag": "MICHAEL BUBLÉ",
+      "text": "Then Michael Bublé walked out of my kitchen. Freshly defrosted for December.",
+      "hl": [
+        "defrosted"
+      ],
+      "samo": true
+    },
+    {
+      "scene": "roof",
+      "shot": "wide",
+      "samo": true,
+      "likovi": {
+        "buble": [
+          0.4,
+          0,
+          0.6
+        ]
+      },
+      "speaker": "buble",
+      "mood": "happy",
+      "silent": true,
+      "saonice": "krov",
+      "fx": "note",
+      "text": "He climbed on the roof and sang:"
+    },
+    {
+      "scene": "roof",
+      "shot": "wide",
+      "samo": true,
+      "likovi": {
+        "buble": [
+          0.4,
+          0,
+          0.6
+        ]
+      },
+      "speaker": "buble",
+      "mood": "happy",
+      "saonice": "krov",
+      "fx": "note",
+      "huss": [
+        "huss1",
+        "huss2"
+      ],
+      "hussBoom": true,
+      "silent": true,
+      "text": "Huss huss huss huss huss huss",
+      "hl": []
+    },
+    {
+      "scene": "roof",
+      "shot": "wide",
+      "samo": true,
+      "likovi": {
+        "buble": [
+          0.4,
+          0,
+          0.6
+        ]
+      },
+      "speaker": "buble",
+      "mood": "happy",
+      "silent": true,
+      "saonice": "krov",
+      "fx": "srce",
+      "text": "So beautifully that the reindeer started crying."
+    },
+    {
+      "scene": "fireplace",
+      "shot": "close",
+      "speaker": "djed",
+      "mood": "cry",
+      "ton": "crying",
+      "fx": "srce",
+      "text": "Santa sat on my couch and said: three hundred years I waited for someone to do it right."
+    },
+    {
+      "scene": "beach",
+      "shot": "medium",
+      "speaker": "djed",
+      "mood": "happy",
+      "silent": true,
+      "hl": [
+        "Croatia."
+      ],
+      "text": "Now Bublé drives the sleigh, and Santa retired to an island in Croatia."
+    },
+    {
+      "scene": "xmas",
+      "shot": "grupa",
+      "likovi": {
+        "kai": [
+          -1.95,
+          0,
+          0.1
+        ],
+        "drake": [
+          -0.65,
+          0,
+          0.3
+        ],
+        "beast": [
+          0.65,
+          0,
+          0.3
+        ],
+        "speed": [
+          1.95,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "drake",
+      "mood": "happy",
+      "otherMood": "happy",
+      "silent": true,
+      "pokloni": true,
+      "konfeti": true,
+      "macka2": true,
+      "text": "This year everybody got a present. Even the cat.",
+      "samo": true
+    },
+    {
+      "scene": "basement",
+      "shot": "close",
+      "mood": "bored",
+      "drzi": "krumpir",
+      "ton": "deadpan",
+      "hl": [
+        "fifteen."
+      ],
+      "text": "And me? I got a potato. Number fifteen."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "angry",
+      "drzi": "krumpir",
+      "ton": "frustrated",
+      "text": "At least I know what to do with it. Fries, motherfucker."
+    },
+    {
+      "scene": "xmas",
+      "shot": "grupa",
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.6
+        ],
+        "kai": [
+          -1.95,
+          0,
+          0.1
+        ],
+        "drake": [
+          -0.98,
+          0,
+          0.3
+        ],
+        "beast": [
+          0.98,
+          0,
+          0.3
+        ],
+        "speed": [
+          1.95,
+          0,
+          0.1
+        ]
+      },
+      "mood": "happy",
+      "otherMood": "happy",
+      "gesture": "wave",
+      "konfeti": true,
+      "ton": "excited",
+      "hl": [
+        "comments."
+      ],
+      "text": "What do you want for Christmas? Tell me in the comments.",
+      "samo": true,
+      "speaker": "perica"
+    },
+    {
+      "scene": "xmas",
+      "shot": "grupa",
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.6
+        ],
+        "kai": [
+          -1.95,
+          0,
+          0.1
+        ],
+        "drake": [
+          -0.98,
+          0,
+          0.3
+        ],
+        "beast": [
+          0.98,
+          0,
+          0.3
+        ],
+        "speed": [
+          1.95,
+          0,
+          0.1
+        ]
+      },
+      "mood": "smug",
+      "otherMood": "smug",
+      "konfeti": true,
+      "huss": "huss1",
+      "hussBoom": true,
+      "silent": true,
+      "text": "Huss huss huss",
+      "hl": [],
+      "samo": true,
+      "speaker": "perica"
+    }
+  ]
+}

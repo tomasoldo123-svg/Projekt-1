@@ -1,0 +1,210 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "ctaHandle": "@perica.i.claude",
+  "jezik": "hr",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.12
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "DM": "di-em",
+    "AI": "ej-aj",
+    "Claudeom": "Klodom",
+    "Tinder": "Tinder",
+    "matcheva": "mečeva",
+    "match": "meč",
+    "match.": "meč.",
+    "stream": "strim",
+    "WC": "ve-ce",
+    "WC.": "ve-ce.",
+    "Bloodmaster": "Bladmaster",
+    "autotune": "autotjun",
+    "chat": "čet"
+  },
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "naziv": "p11-razgovor-za-posao (hr)",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "segments": [
+    {
+      "scene": "kitchen",
+      "shot": "dvoje",
+      "likovi": {
+        "perica": [
+          -0.8,
+          0,
+          0.1,
+          0.35
+        ],
+        "sef": [
+          0.9,
+          0,
+          0.2,
+          -0.4
+        ]
+      },
+      "mood": "happy",
+      "otherMood": "neutral",
+      "ton": "calm",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "RAZGOVOR",
+          "ZA POSAO"
+        ],
+        "hl": [
+          "POSAO",
+          "INTERVIEW"
+        ]
+      },
+      "text": "Prije tri godine. Razgovor za posao u Mekiju."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "neutral",
+      "text": "Šef pita: gdje se vidiš za pet godina?"
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "smug",
+      "ton": "confident",
+      "hl": [
+        "jahti."
+      ],
+      "text": "Rekao sam: na jahti."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "happy",
+      "silent": true,
+      "ton": "laughs",
+      "text": "Šef se smijao deset minuta."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "smug",
+      "text": "Onda je rekao: primljen si. Friteza. Četiri eura."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "ton": "deadpan",
+      "drzi": "pomfrit",
+      "text": "Tri godine kasnije. I dalje sam na fritezi."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "smug",
+      "ton": "mocking",
+      "text": "Šef me svaki dan pita: kako jahta, Perice?"
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "angry",
+      "ton": "frustrated",
+      "text": "Svaki. Jebeni. Dan."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "neutral",
+      "gesture": "type",
+      "phone": {
+        "type": "code"
+      },
+      "text": "Onda sam naučio raditi botove za firme."
+    },
+    {
+      "scene": "yacht",
+      "shot": "medium",
+      "mood": "smug",
+      "gesture": "phone",
+      "novac": true,
+      "text": "Danas sam na jahti. Poslao sam šefu sliku."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "shock",
+      "silent": true,
+      "gesture": "phone",
+      "text": "Šef je odgovorio: dobro, a kad se vraćaš na smjenu?"
+    },
+    {
+      "scene": "yacht",
+      "shot": "close",
+      "mood": "smug",
+      "ton": "deadpan",
+      "text": "Za pet godina, šefe."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "text": "Hoćeš i ti na jahtu? Napiši mi BOT u DM."
+    }
+  ]
+}

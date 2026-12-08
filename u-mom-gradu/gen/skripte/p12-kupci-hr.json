@@ -1,0 +1,182 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "ctaHandle": "@perica.i.claude",
+  "jezik": "hr",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.12
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "DM": "di-em",
+    "AI": "ej-aj",
+    "Claudeom": "Klodom",
+    "Tinder": "Tinder",
+    "matcheva": "mečeva",
+    "match": "meč",
+    "match.": "meč.",
+    "stream": "strim",
+    "WC": "ve-ce",
+    "WC.": "ve-ce.",
+    "Bloodmaster": "Bladmaster",
+    "autotune": "autotjun",
+    "chat": "čet"
+  },
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "naziv": "p12-kupci (hr)",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "segments": [
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "ton": "deadpan",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "RADIŠ U",
+          "MEKIJU"
+        ],
+        "hl": [
+          "MEKIJU",
+          "MEKI'S"
+        ]
+      },
+      "text": "Radim na fritezi. Danas sam imao tri kupca koje neću zaboraviti."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "grse": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "grse",
+      "mood": "happy",
+      "silent": true,
+      "fx": "note",
+      "bubble": "POMFRIIIIT 🎤",
+      "tag": "GRŠE",
+      "text": "Prvi je bio Grše. Naručio je pomfrit. Na autotune."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "blood": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "blood",
+      "mood": "neutral",
+      "silent": true,
+      "tag": "BLOODMASTER",
+      "text": "Drugi je bio Bloodmaster. Pitao je imamo li pomfrit bez krumpira."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "ton": "deadpan",
+      "text": "Rekao sam: to je onda samo vruće ulje, brate."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "oliver": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "oliver",
+      "mood": "happy",
+      "silent": true,
+      "fx": "note",
+      "tag": "OLIVER",
+      "text": "Treći je bio Oliver. Platio je pjesmom."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "smug",
+      "silent": true,
+      "text": "Šef mi je pjesmu odbio od plaće."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "angry",
+      "ton": "shouting",
+      "text": "Kako se pjesma odbija od plaće, u pičku materinu?"
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "smug",
+      "ton": "deadpan",
+      "text": "Četiri eura. Toliko košta pjesma."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "sad",
+      "ton": "sighs",
+      "text": "Znači danas sam radio besplatno. Za Olivera."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "smug",
+      "gesture": "type",
+      "phone": {
+        "type": "code"
+      },
+      "text": "Sutra ne idem. Sutra radim botove."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "text": "Hoćeš da ti kupci plaćaju parama, a ne pjesmom? Napiši mi BOT u DM."
+    }
+  ]
+}

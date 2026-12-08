@@ -128,9 +128,10 @@ function makeSfx(dir) {
   const inputs = ['-i', tmpVideo];
   const filters = []; const labels = [];
   info.events.forEach((e, i) => {
-    inputs.push('-i', path.join(sfxDir, e.type + '.wav'));
+    const own = path.join(ROOT, 'sfx', e.type + '.wav');
+    inputs.push('-i', fs.existsSync(own) ? own : path.join(sfxDir, e.type + '.wav'));
     const ms = Math.round(e.t * 1000);
-    filters.push(`[${i + 1}:a]adelay=${ms}|${ms},volume=${hasVoice ? 0.35 : 0.6}[e${i}]`); labels.push(`[e${i}]`);
+    filters.push(`[${i + 1}:a]adelay=${ms}|${ms},volume=${e.vol ?? (hasVoice ? 0.35 : 0.6)}[e${i}]`); labels.push(`[e${i}]`);
   });
   if (voice) {
     inputs.push('-i', path.resolve(voice));

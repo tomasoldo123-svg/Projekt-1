@@ -1,0 +1,203 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "ctaHandle": "@perica.i.claude",
+  "jezik": "hr",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.12
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "DM": "di-em",
+    "AI": "ej-aj",
+    "Claudeom": "Klodom",
+    "Tinder": "Tinder",
+    "matcheva": "mečeva",
+    "match": "meč",
+    "match.": "meč.",
+    "stream": "strim",
+    "WC": "ve-ce",
+    "WC.": "ve-ce.",
+    "Bloodmaster": "Bladmaster",
+    "autotune": "autotjun",
+    "chat": "čet"
+  },
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "naziv": "p4-povisica (hr)",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "segments": [
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "happy",
+      "ton": "excited",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "ŠEF TI DAJE",
+          "POVIŠICU"
+        ],
+        "hl": [
+          "POVIŠICU",
+          "RAISE"
+        ]
+      },
+      "text": "Perice, dođi. Zaslužio si povišicu."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "shock",
+      "ton": "excited",
+      "text": "Konačno, jebote. Tri godine na fritezi."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "smug",
+      "ton": "deadpan",
+      "big": "+0,03 €",
+      "text": "Tri centa. Na sat."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "ton": "deadpan",
+      "text": "Tri centa."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "happy",
+      "ton": "cheerfully",
+      "text": "I nemoj sve potrošiti odjednom."
+    },
+    {
+      "scene": "room",
+      "shot": "medium",
+      "mood": "neutral",
+      "gesture": "type",
+      "card": {
+        "label": "MATEMATIKA",
+        "title": "LAMBO = 2.847 GOD.",
+        "sub": "uz povišicu od 3 centa",
+        "n": 0,
+        "of": 0
+      },
+      "text": "Doma sam izračunao. Za Lambu mi treba dvije tisuće osamsto godina rada."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "sick",
+      "ton": "sighs",
+      "text": "Bez pauze za WC."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "neutral",
+      "gesture": "phone",
+      "hl": [
+        "botove"
+      ],
+      "text": "Onda me nazvao Kofs. On radi AI botove za firme."
+    },
+    {
+      "scene": "yacht",
+      "shot": "medium",
+      "samo": true,
+      "likovi": {
+        "kofs": [
+          -0.2,
+          0,
+          0.3
+        ]
+      },
+      "speaker": "kofs",
+      "mood": "happy",
+      "silent": true,
+      "gesture": "phone",
+      "novac": true,
+      "hl": [
+        "godišnju"
+      ],
+      "text": "Javio se s jahte. Danas je zaradio moju godišnju plaću."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "shock",
+      "ton": "whispers",
+      "text": "Do ručka."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "dvoje",
+      "likovi": {
+        "perica": [
+          -0.8,
+          0,
+          0.1,
+          0.35
+        ],
+        "sef": [
+          0.9,
+          0,
+          0.2,
+          -0.4
+        ]
+      },
+      "mood": "smug",
+      "otherMood": "shock",
+      "ton": "excited",
+      "big": "OTKAZ",
+      "text": "Sutra sam šefu rekao da svoja tri centa može staviti u pičku materinu."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "text": "Hoćeš zarađivati kao Kofs, a ne kao ja? Napiši mi BOT u DM."
+    }
+  ]
+}

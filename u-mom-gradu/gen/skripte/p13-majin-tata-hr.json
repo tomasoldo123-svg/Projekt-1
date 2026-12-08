@@ -1,0 +1,232 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "ctaHandle": "@perica.i.claude",
+  "jezik": "hr",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.12
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "DM": "di-em",
+    "AI": "ej-aj",
+    "Claudeom": "Klodom",
+    "Tinder": "Tinder",
+    "matcheva": "mečeva",
+    "match": "meč",
+    "match.": "meč.",
+    "stream": "strim",
+    "WC": "ve-ce",
+    "WC.": "ve-ce.",
+    "Bloodmaster": "Bladmaster",
+    "autotune": "autotjun",
+    "chat": "čet"
+  },
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "naziv": "p13-majin-tata (hr)",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "segments": [
+    {
+      "scene": "salon",
+      "shot": "wide",
+      "mood": "happy",
+      "otherMood": "happy",
+      "ton": "excited",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "UPOZNAJEŠ",
+          "NJEZINOG TATU"
+        ],
+        "hl": [
+          "TATU",
+          "DAD"
+        ]
+      },
+      "text": "Maja me vodi upoznati njezinog tatu."
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "sef": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "sef",
+      "mood": "shock",
+      "silent": true,
+      "big": "ŠEF?!",
+      "text": "Otvore se vrata. To je moj šef."
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "pericaHome": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "pericaHome",
+      "mood": "shock",
+      "ton": "whispers",
+      "text": "Šef gleda mene. Ja gledam šefa."
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "sef": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "sef",
+      "mood": "angry",
+      "ton": "shouting",
+      "text": "Kaže: moja kći i moj radnik za četiri eura?"
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "pericaHome": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "pericaHome",
+      "mood": "smug",
+      "ton": "deadpan",
+      "text": "Četiri eura i tri centa, šefe."
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "sef": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "sef",
+      "mood": "angry",
+      "silent": true,
+      "text": "Pita me kako ću je uzdržavati."
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "pericaHome": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "pericaHome",
+      "mood": "happy",
+      "ton": "proud",
+      "hl": [
+        "pomfritom."
+      ],
+      "text": "Rekao sam: pomfritom."
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "ana": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "ana",
+      "mood": "smug",
+      "silent": true,
+      "text": "Maja kaže: tata, ja radim botove. Ja ću njega uzdržavati."
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "sef": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "sef",
+      "mood": "shock",
+      "silent": true,
+      "text": "Šef je sjeo. Pitao je koliko zarađuje."
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "sef": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "sef",
+      "mood": "cry",
+      "silent": true,
+      "text": "Pa je pitao može li i on raditi kod nje."
+    },
+    {
+      "scene": "salon",
+      "shot": "wide",
+      "mood": "smug",
+      "otherMood": "happy",
+      "ton": "excited",
+      "konfeti": true,
+      "text": "Sad mi je šef zaposlenik moje cure. Jebote, kakav obrat."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "text": "Hoćeš biti Maja u ovoj priči? Napiši mi BOT u DM."
+    }
+  ]
+}

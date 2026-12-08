@@ -1,0 +1,207 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "ctaHandle": "@perica.i.claude",
+  "jezik": "en",
+  "glas": {
+    "ime": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.06,
+    "jezik": "en"
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "BOT.": "bot.",
+    "Perica": "Pereetsa",
+    "Perica,": "Pereetsa,",
+    "Perica.": "Pereetsa.",
+    "Perica!": "Pereetsa!",
+    "Perica?": "Pereetsa?",
+    "Kofs": "Koffs",
+    "Kofs.": "Koffs.",
+    "Kofs,": "Koffs,",
+    "Maja": "Maya",
+    "Maja.": "Maya.",
+    "Meki's": "Mekee's",
+    "Meki's.": "Mekee's.",
+    "Bublé": "Boublay",
+    "Bublé.": "Boublay."
+  },
+  "ctaTekst": "DM ME <b>BOT</b>",
+  "naziv": "p4-povisica (en)",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "segments": [
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "happy",
+      "ton": "excited",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "YOUR BOSS GIVES",
+          "YOU A RAISE"
+        ],
+        "hl": [
+          "POVIŠICU",
+          "RAISE"
+        ]
+      },
+      "text": "Perica, come here. You've earned a raise."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "shock",
+      "ton": "excited",
+      "text": "Finally, holy shit. Three years at the fryer."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "smug",
+      "ton": "deadpan",
+      "big": "+€0.03",
+      "text": "Three cents. An hour."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "ton": "deadpan",
+      "text": "Three cents."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "happy",
+      "ton": "cheerfully",
+      "text": "Don't spend it all in one place."
+    },
+    {
+      "scene": "room",
+      "shot": "medium",
+      "mood": "neutral",
+      "gesture": "type",
+      "card": {
+        "label": "THE MATH",
+        "title": "LAMBO = 2,847 YRS",
+        "sub": "with my 3 cent raise",
+        "n": 0,
+        "of": 0
+      },
+      "text": "At home I did the math. For a Lambo I need to work two thousand eight hundred years."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "sick",
+      "ton": "sighs",
+      "text": "No bathroom breaks."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "neutral",
+      "gesture": "phone",
+      "hl": [
+        "bots"
+      ],
+      "text": "Then Kofs called. He builds AI bots for businesses."
+    },
+    {
+      "scene": "yacht",
+      "shot": "medium",
+      "samo": true,
+      "likovi": {
+        "kofs": [
+          -0.2,
+          0,
+          0.3
+        ]
+      },
+      "speaker": "kofs",
+      "mood": "happy",
+      "silent": true,
+      "gesture": "phone",
+      "novac": true,
+      "hl": [
+        "yearly"
+      ],
+      "text": "He called from a yacht. Today he made my yearly salary."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "shock",
+      "ton": "whispers",
+      "text": "Before lunch."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "dvoje",
+      "likovi": {
+        "perica": [
+          -0.8,
+          0,
+          0.1,
+          0.35
+        ],
+        "sef": [
+          0.9,
+          0,
+          0.2,
+          -0.4
+        ]
+      },
+      "mood": "smug",
+      "otherMood": "shock",
+      "ton": "excited",
+      "big": "I QUIT",
+      "text": "Next day I told my boss to shove his three cents up his ass."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT.",
+        "BOT"
+      ],
+      "text": "Want to make money like Kofs, not like me? DM me BOT."
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "ctaHandle": "@perica.i.claude",
+  "jezik": "en",
+  "glas": {
+    "ime": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.06,
+    "jezik": "en"
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "BOT.": "bot.",
+    "Perica": "Pereetsa",
+    "Perica,": "Pereetsa,",
+    "Perica.": "Pereetsa.",
+    "Perica!": "Pereetsa!",
+    "Perica?": "Pereetsa?",
+    "Kofs": "Koffs",
+    "Kofs.": "Koffs.",
+    "Kofs,": "Koffs,",
+    "Maja": "Maya",
+    "Maja.": "Maya.",
+    "Meki's": "Mekee's",
+    "Meki's.": "Mekee's.",
+    "Bublé": "Boublay",
+    "Bublé.": "Boublay."
+  },
+  "ctaTekst": "DM ME <b>BOT</b>",
+  "naziv": "p5-tinder (en)",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "segments": [
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "smug",
+      "gesture": "phone",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "PERICA ON",
+          "TINDER"
+        ],
+        "hl": [
+          "TINDERU",
+          "TINDER"
+        ]
+      },
+      "text": "I made a Tinder. In my bio I wrote the truth."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "card": {
+        "label": "MY PROFILE",
+        "title": "PERICA, 24",
+        "sub": "fryer at Meki's · €4/hour · free fries",
+        "n": 0,
+        "of": 0
+      },
+      "text": "Perica, twenty four. I work the fryer. I get free fries."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "bored",
+      "ton": "deadpan",
+      "big": "0",
+      "text": "One week. Zero matches."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "shock",
+      "ton": "whispers",
+      "hl": [
+        "boss."
+      ],
+      "text": "Then one match. My boss."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "smug",
+      "silent": true,
+      "text": "He texted: see you tomorrow at six. Don't be late."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "angry",
+      "gesture": "type",
+      "text": "So I changed one line in my bio."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "smug",
+      "card": {
+        "label": "MY PROFILE",
+        "title": "PERICA, 24",
+        "sub": "AI developer · I build bots for businesses",
+        "n": 0,
+        "of": 0
+      },
+      "text": "AI developer. I build bots for businesses."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "shock",
+      "gesture": "phone",
+      "hl": [
+        "hundred"
+      ],
+      "phone": {
+        "type": "notify",
+        "items": [
+          {
+            "icon": "❤",
+            "title": "New match!",
+            "text": "Emma sent you a message"
+          },
+          {
+            "icon": "❤",
+            "title": "New match!",
+            "text": "Sophie sent you a message"
+          },
+          {
+            "icon": "❤",
+            "title": "New match!",
+            "text": "+298 more"
+          }
+        ]
+      },
+      "text": "Three hundred matches in one day. My phone overheated."
+    },
+    {
+      "scene": "salon",
+      "shot": "wide",
+      "speaker": "ana",
+      "mood": "happy",
+      "otherMood": "happy",
+      "silent": true,
+      "text": "On the date Maja asks: so what bots do you build?"
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "pericaHome": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "pericaHome",
+      "mood": "shock",
+      "ton": "whispers",
+      "text": "And then it hit me. I have no fucking idea how to build bots."
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "ana": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "ana",
+      "mood": "smug",
+      "silent": true,
+      "hl": [
+        "ten"
+      ],
+      "text": "She says: I do. I build bots. I make ten times what you make."
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "pericaHome": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "pericaHome",
+      "mood": "bored",
+      "ton": "deadpan",
+      "text": "She paid for dinner. And my fries."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT.",
+        "BOT"
+      ],
+      "text": "Don't be me on a date. DM me BOT and learn to make money."
+    }
+  ]
+}

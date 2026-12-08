@@ -1,0 +1,233 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "ctaHandle": "@perica.i.claude",
+  "jezik": "hr",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.12
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "DM": "di-em",
+    "AI": "ej-aj",
+    "Claudeom": "Klodom",
+    "Tinder": "Tinder",
+    "matcheva": "mečeva",
+    "match": "meč",
+    "match.": "meč.",
+    "stream": "strim",
+    "WC": "ve-ce",
+    "WC.": "ve-ce.",
+    "Bloodmaster": "Bladmaster",
+    "autotune": "autotjun",
+    "chat": "čet"
+  },
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "naziv": "p8-dubai (hr)",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "segments": [
+    {
+      "scene": "dubai",
+      "shot": "medium",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.2
+        ]
+      },
+      "mood": "happy",
+      "ton": "excited",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "PERICA U",
+          "DUBAIJU"
+        ],
+        "hl": [
+          "DUBAIJU",
+          "DUBAI"
+        ]
+      },
+      "text": "Godinu dana sam skupljao pare. Otišao sam u Dubai."
+    },
+    {
+      "scene": "dubai",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.2
+        ]
+      },
+      "mood": "smug",
+      "text": "Prvi dan sam kupio vodu."
+    },
+    {
+      "scene": "dubai",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.2
+        ]
+      },
+      "mood": "shock",
+      "card": {
+        "label": "RAČUN",
+        "title": "VODA: 12 €",
+        "sub": "= 3 sata na fritezi",
+        "n": 0,
+        "of": 0
+      },
+      "text": "Dvanaest eura. To su tri sata na fritezi."
+    },
+    {
+      "scene": "dubai",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.2
+        ]
+      },
+      "mood": "angry",
+      "ton": "shouting",
+      "text": "Za vodu, u pičku materinu."
+    },
+    {
+      "scene": "dubai",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.2
+        ]
+      },
+      "mood": "sick",
+      "ton": "deadpan",
+      "text": "Drugi dan sam pio vodu iz hotelske kupaonice."
+    },
+    {
+      "scene": "dubai",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.2
+        ]
+      },
+      "mood": "bored",
+      "ton": "sighs",
+      "hl": [
+        "tri"
+      ],
+      "text": "Treći dan sam tražio posao na fritezi. Ovdje plaćaju tri eura."
+    },
+    {
+      "scene": "yacht",
+      "shot": "medium",
+      "samo": true,
+      "likovi": {
+        "kofs": [
+          -0.2,
+          0,
+          0.3
+        ]
+      },
+      "speaker": "kofs",
+      "mood": "happy",
+      "silent": true,
+      "hl": [
+        "jahti."
+      ],
+      "text": "Onda sam na plaži vidio Kofsa. Na jahti."
+    },
+    {
+      "scene": "yacht",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "kofs": [
+          -0.2,
+          0,
+          0.3
+        ]
+      },
+      "speaker": "kofs",
+      "mood": "smug",
+      "silent": true,
+      "hl": [
+        "botovi,"
+      ],
+      "text": "Pitao sam ga kako. Rekao je: botovi, brate."
+    },
+    {
+      "scene": "yacht",
+      "shot": "dvoje",
+      "samo": true,
+      "likovi": {
+        "kofs": [
+          -0.9,
+          0,
+          0.3,
+          0.35
+        ],
+        "perica": [
+          0.9,
+          0,
+          0.3,
+          -0.35
+        ]
+      },
+      "mood": "bored",
+      "otherMood": "happy",
+      "drzi": "pomfrit",
+      "text": "Pustio me na jahtu. Pod uvjetom da mu pržim pomfrit."
+    },
+    {
+      "scene": "yacht",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          -0.2,
+          0,
+          0.3
+        ]
+      },
+      "mood": "bored",
+      "drzi": "pomfrit",
+      "ton": "deadpan",
+      "text": "Tako sam u Dubaiju opet bio na fritezi. Ali s pogledom."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "text": "Hoćeš biti Kofs, a ne Perica? Napiši mi BOT u DM."
+    }
+  ]
+}

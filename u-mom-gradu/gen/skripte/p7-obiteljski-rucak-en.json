@@ -1,0 +1,230 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "ctaHandle": "@perica.i.claude",
+  "jezik": "en",
+  "glas": {
+    "ime": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.06,
+    "jezik": "en"
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "BOT.": "bot.",
+    "Perica": "Pereetsa",
+    "Perica,": "Pereetsa,",
+    "Perica.": "Pereetsa.",
+    "Perica!": "Pereetsa!",
+    "Perica?": "Pereetsa?",
+    "Kofs": "Koffs",
+    "Kofs.": "Koffs.",
+    "Kofs,": "Koffs,",
+    "Maja": "Maya",
+    "Maja.": "Maya.",
+    "Meki's": "Mekee's",
+    "Meki's.": "Mekee's.",
+    "Bublé": "Boublay",
+    "Bublé.": "Boublay."
+  },
+  "ctaTekst": "DM ME <b>BOT</b>",
+  "naziv": "p7-obiteljski-rucak (en)",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "segments": [
+    {
+      "scene": "bakaKitchen",
+      "shot": "dvoje",
+      "likovi": {
+        "baka": [
+          -0.9,
+          0,
+          0,
+          0.35
+        ],
+        "perica": [
+          0.9,
+          0,
+          0.1,
+          -0.4
+        ]
+      },
+      "speaker": "baka",
+      "mood": "happy",
+      "otherMood": "neutral",
+      "hrana": "sarma",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "FAMILY",
+          "DINNER"
+        ],
+        "hl": [
+          "RUČAK",
+          "DINNER"
+        ]
+      },
+      "text": "Family dinner. Grandma asks everyone how much they make."
+    },
+    {
+      "scene": "stage",
+      "shot": "medium",
+      "speaker": "drake",
+      "mood": "smug",
+      "silent": true,
+      "drzi": "mikrofon",
+      "tag": "COUSIN DRAKE",
+      "text": "My cousin Drake says: I'm a rapper. I have Grammys.",
+      "samo": true,
+      "likovi": {
+        "drake": [
+          0,
+          0,
+          0.3
+        ]
+      }
+    },
+    {
+      "scene": "stream",
+      "shot": "medium",
+      "samo": true,
+      "likovi": {
+        "beast": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "beast",
+      "mood": "smug",
+      "silent": true,
+      "tag": "COUSIN MRBEAST",
+      "text": "My cousin MrBeast says: I gave away a hundred cars this week."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "happy",
+      "silent": true,
+      "text": "Grandma is so proud. Then she asks me."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "bored",
+      "ton": "deadpan",
+      "hl": [
+        "Four"
+      ],
+      "text": "Four euros an hour. At the fryer."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "sad",
+      "silent": true,
+      "text": "Grandma got up, went to her room, and came back with twenty euros."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "sad",
+      "ton": "crying",
+      "text": "Sweetie, buy yourself some food."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "cry",
+      "ton": "crying",
+      "text": "Grandma gives me pocket money. From her pension. I'm twenty four, goddammit."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "angry",
+      "gesture": "type",
+      "phone": {
+        "type": "code"
+      },
+      "text": "That night I learned to build bots."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "dvoje",
+      "likovi": {
+        "baka": [
+          -0.9,
+          0,
+          0,
+          0.35
+        ],
+        "pericaRich": [
+          0.9,
+          0,
+          0.1,
+          -0.4
+        ]
+      },
+      "speaker": "pericaRich",
+      "mood": "smug",
+      "otherMood": "shock",
+      "novac": true,
+      "hl": [
+        "hundred"
+      ],
+      "text": "At the next dinner, I gave grandma two hundred euros."
+    },
+    {
+      "scene": "stage",
+      "shot": "close",
+      "speaker": "drake",
+      "mood": "cry",
+      "silent": true,
+      "ton": "deadpan",
+      "text": "Grandma cried. Drake cried too. For different reasons.",
+      "samo": true,
+      "likovi": {
+        "drake": [
+          0,
+          0,
+          0.3
+        ]
+      }
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT.",
+        "BOT"
+      ],
+      "text": "Want grandma to be proud of you? DM me BOT."
+    }
+  ]
+}

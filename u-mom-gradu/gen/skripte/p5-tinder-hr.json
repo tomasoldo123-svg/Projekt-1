@@ -1,0 +1,225 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "ctaHandle": "@perica.i.claude",
+  "jezik": "hr",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.12
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "DM": "di-em",
+    "AI": "ej-aj",
+    "Claudeom": "Klodom",
+    "Tinder": "Tinder",
+    "matcheva": "mečeva",
+    "match": "meč",
+    "match.": "meč.",
+    "stream": "strim",
+    "WC": "ve-ce",
+    "WC.": "ve-ce.",
+    "Bloodmaster": "Bladmaster",
+    "autotune": "autotjun",
+    "chat": "čet"
+  },
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "naziv": "p5-tinder (hr)",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "segments": [
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "smug",
+      "gesture": "phone",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "PERICA NA",
+          "TINDERU"
+        ],
+        "hl": [
+          "TINDERU",
+          "TINDER"
+        ]
+      },
+      "text": "Napravio sam Tinder. U opis sam napisao istinu."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "card": {
+        "label": "MOJ PROFIL",
+        "title": "PERICA, 24",
+        "sub": "friteza u Mekiju · 4 €/sat · besplatan pomfrit",
+        "n": 0,
+        "of": 0
+      },
+      "text": "Perica, dvadeset četiri. Radim na fritezi. Imam besplatan pomfrit."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "bored",
+      "ton": "deadpan",
+      "big": "0",
+      "text": "Tjedan dana. Nula matcheva."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "shock",
+      "ton": "whispers",
+      "hl": [
+        "šef."
+      ],
+      "text": "Onda jedan match. Moj šef."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "smug",
+      "silent": true,
+      "text": "Napisao mi je: vidimo se sutra u šest. Ne kasni."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "angry",
+      "gesture": "type",
+      "text": "Onda sam u opisu promijenio jednu rečenicu."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "smug",
+      "card": {
+        "label": "MOJ PROFIL",
+        "title": "PERICA, 24",
+        "sub": "AI developer · radim botove za firme",
+        "n": 0,
+        "of": 0
+      },
+      "text": "AI developer. Radim botove za firme."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "shock",
+      "gesture": "phone",
+      "hl": [
+        "Tristo"
+      ],
+      "phone": {
+        "type": "notify",
+        "items": [
+          {
+            "icon": "❤",
+            "title": "Novi match!",
+            "text": "Ivana ti je poslala poruku"
+          },
+          {
+            "icon": "❤",
+            "title": "Novi match!",
+            "text": "Lucija ti je poslala poruku"
+          },
+          {
+            "icon": "❤",
+            "title": "Novi match!",
+            "text": "+298 novih"
+          }
+        ]
+      },
+      "text": "Tristo matcheva u jednom danu. Mobitel mi se pregrijao."
+    },
+    {
+      "scene": "salon",
+      "shot": "wide",
+      "speaker": "ana",
+      "mood": "happy",
+      "otherMood": "happy",
+      "silent": true,
+      "text": "Na spoju me Maja pita: a koje botove radiš?"
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "pericaHome": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "pericaHome",
+      "mood": "shock",
+      "ton": "whispers",
+      "text": "I tada sam shvatio. Ja ne znam raditi botove, jebote."
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "ana": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "ana",
+      "mood": "smug",
+      "silent": true,
+      "hl": [
+        "deset"
+      ],
+      "text": "Ona kaže: ja znam. Ja radim botove. Zarađujem deset puta više od tebe."
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "pericaHome": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "pericaHome",
+      "mood": "bored",
+      "ton": "deadpan",
+      "text": "Platila je večeru. I moj pomfrit."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "text": "Nemoj biti ja na spoju. Napiši mi BOT u DM i nauči zarađivati."
+    }
+  ]
+}

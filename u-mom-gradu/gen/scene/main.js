@@ -1222,6 +1222,7 @@ function extraScene(seg, t, lt, lay, speaker, ud) {
 
 // ---- overlay: oblačić, chat, traka, efekti ----
 const CHAT_USERS = [['kofs_official', '#ff7a1a'], ['zdravko_krumpir', '#c9a46a'], ['baka_1947', '#c58bd8'], ['perica.friteza', '#ffd23f'], ['grse_fan', '#3fe0ff'], ['blood_army', '#ff3b3b'], ['oliver4ever', '#8fd18f'], ['huss_master', '#ff6fd8']];
+const CHAT_MIX_EN = ['hush hush hush', 'KAI GOAT', 'bro the lights are out', 'W STREAM', 'HUSS', 'my mom is calling', 'LMAO', 'lets gooo', 'speed asleep again', 'no power here too', 'HUSS HUSS', 'best stream ever'];
 const CHAT_MIX = ['huss huss huss', 'PRASE KRALJ', 'j*bote nema struje', 'gdje je svjetlo??', 'HUSS', 'mama me zove', 'LUDILO', 'ajmo ajmo ajmo', 'kofs spava opet', 'friteza ne radi', 'HUSS HUSS', 'najjači stream'];
 function extraUI(seg, t, lt) {
   const bub = document.getElementById('bubble');
@@ -1238,11 +1239,12 @@ function extraUI(seg, t, lt) {
     const n = Math.floor(t * 3.2), rows = [];
     for (let i = n - 5; i <= n; i++) {
       const u = CHAT_USERS[Math.abs(i * 7 + 3) % CHAT_USERS.length];
-      const msg = seg.chat === 'huss' ? (i % 3 ? 'huss huss huss' : 'HUSS HUSS HUSS') : CHAT_MIX[Math.abs(i * 5 + 1) % CHAT_MIX.length];
+      const MIX = TL.jezik === 'en' ? CHAT_MIX_EN : CHAT_MIX;
+      const msg = seg.chat === 'huss' ? (i % 3 ? 'huss huss huss' : 'HUSS HUSS HUSS') : MIX[Math.abs(i * 5 + 1) % MIX.length];
       rows.push(`<div class="m"><b style="color:${u[1]}">${u[0]}</b> ${msg}</div>`);
     }
     chat.querySelector('.msgs').innerHTML = rows.join('');
-    chat.querySelector('.vw').textContent = (12840 + Math.floor(t * 37)).toLocaleString('hr-HR') + ' gledatelja';
+    chat.querySelector('.vw').textContent = (12840 + Math.floor(t * 37)).toLocaleString(TL.jezik === 'en' ? 'en-US' : 'hr-HR') + (TL.jezik === 'en' ? ' watching' : ' gledatelja');
   } else chat.classList.add('hide');
 
   const bar = document.getElementById('bar');
@@ -1251,7 +1253,7 @@ function extraUI(seg, t, lt) {
     const from = seg.barOd ?? Math.max(0, seg.bar - 0.15);
     const v = lerp(from, seg.bar, ease(clamp(lt / Math.max(1, seg.dur * 0.8), 0, 1)));
     bar.querySelector('.fl').style.width = (v * 100).toFixed(1) + '%';
-    bar.querySelector('.lb').innerHTML = `NOVA ELEKTRANA: <span class="hl">${Math.round(v * 100)}%</span>`;
+    bar.querySelector('.lb').innerHTML = `${TL.jezik === 'en' ? 'NEW POWER PLANT' : 'NOVA ELEKTRANA'}: <span class="hl">${Math.round(v * 100)}%</span>`;
   } else bar.classList.add('hide');
 
   const al = document.getElementById('alarm');
@@ -1304,7 +1306,14 @@ const LAYOUT = {
   roof: { djed: [0.4, 0, 0.6] }, beach: { djed: [0, 0, 0.5] }, townNight: { perica: [0, 0, 0.3] }, townDay: { perica: [0, 0, 0.3] },
   bakaKitchen: { baka: [0, 0, 0] }, stage: { grse: [0, 0, 0.3] }, garage: { kofs: [0, 0, 0.2] },
 };
-const CHARS = { perica, pericaHome, pericaRich, sef, ana, kofs, prase, blood, grse, oliver, djed, baka };
+// EN verzija: općenite parodijske karikature (Drake, Speed, Kai, MrBeast, Bublé)
+const drake = makeChar({ shirt: '#2a2a2e', hair: '#141010', hairStyle: 'short', beard: { color: '#17110d' }, chain: true, collar: '#d4af37', skin: '#9a6644', skinDark: '#7d4f33', seed: 37 });
+const speed = makeChar({ shirt: '#c8102e', hair: '#120d0a', hairStyle: 'short', collar: '#0a6b3a', skin: '#7a4a2c', skinDark: '#603820', seed: 41 });
+const kai = makeChar({ shirt: '#f2f2f2', hair: '#120d0a', hairStyle: 'beanie', beanie: '#e8e8e8', headphones: '#1a1a1f', collar: '#cfcfcf', skin: '#8a5634', skinDark: '#6d4126', seed: 43 });
+const beast = makeChar({ shirt: '#2f80ed', hair: '#4a2f1c', hairStyle: 'short', beard: { color: '#4a2f1c' }, collar: '#1f62c4', seed: 47 });
+const buble = makeChar({ shirt: '#1d2540', hair: '#3a2618', hairStyle: 'short', tie: '#b3161c', collar: '#ffffff', seed: 53 });
+const CHARS = { perica, pericaHome, pericaRich, sef, ana, kofs, prase, blood, grse, oliver, djed, baka, drake, speed, kai, beast, buble };
+[drake, speed, kai, beast, buble].forEach(c => scene.add(c.group));
 
 // kadrovi: [kamera x,y,z, cilj x,y,z, fov]
 const SHOTS = {
@@ -1385,6 +1394,7 @@ function setup(tl) {
     if (s.card || s.phone || s.big || s.title) events.push({ t: s.t0 + 0.05, type: 'pop' });
     if (s.cta) events.push({ t: s.t0 + 0.6, type: 'ding' });
     s._chunks.forEach(c => { if (c.words.some(w => SWEAR.test(w))) events.push({ t: c.t0, type: 'boom' }); });
+    (s._sfx || []).forEach(x => events.push({ t: 0.2 + x.t, type: x.type, vol: 1.0 }));
   });
   return { duration: t, cues, events, voice: tl._voice ? { file: tl._voice.file, t: 0.2 } : null, music: tl.glazba || null };
 }
@@ -1423,7 +1433,7 @@ function phoneHTML(p) {
     <div class="r"><span>Šišanje</span><span>25,00 €</span></div><div class="r"><span>Bojanje</span><span>60,00 €</span></div>
     <div class="r"><span>PDV 25%</span><span>21,25 €</span></div><div class="r" style="border:0;font-weight:900"><span>Ukupno</span><span>106,25 €</span></div></div>
     <div class="ok">✓ e-Račun poslan</div>`;
-  if (p.type === 'notify') return `<div class="ph-head">OBAVIJESTI</div>${(p.items || []).map((it, i) =>
+  if (p.type === 'notify') return `<div class="ph-head">${TL.jezik === 'en' ? 'NOTIFICATIONS' : 'OBAVIJESTI'}</div>${(p.items || []).map((it, i) =>
     `<div class="ntf"><div class="ic ${it.blue ? 'b' : ''}">${it.icon || '€'}</div><div class="tx"><b>${it.title}</b><span>${it.text}</span></div></div>`).join('')}`;
   return '';
 }
@@ -1457,7 +1467,7 @@ function renderAt(t) {
     if (!p) continue;
     c.group.position.set(p[0], p[1], p[2]);
     c.group.rotation.y = p[3] ?? (seg.scene === 'salon' ? (n === 'ana' ? 0.35 : -0.45) : 0);
-    const talking = !!activeChunk && speaker === n && !(seg.silent);
+    const talking = !!activeChunk && speaker === n && !(seg.silent || seg.huss);
     const mood = n === speaker ? (seg.mood || 'neutral') : (seg.otherMood || 'neutral');
     const gest = (n === speaker && (seg.gesture || (seg.drzi ? 'hold' : null))) || (seg.bicikl ? 'bike' : null) || (c.guitar ? 'guitar' : null);
     const mood2 = (seg.moods && seg.moods[n]) || mood;
@@ -1552,7 +1562,7 @@ function renderAt(t) {
     ui.card.querySelector('.label').textContent = seg.card.label;
     ui.card.querySelector('.t').textContent = seg.card.title;
     ui.card.querySelector('.s').textContent = seg.card.sub || '';
-    const n = seg.card.of || 3, on = seg.card.n || 0;
+    const n = seg.card.of ?? 3, on = seg.card.n || 0;
     ui.card.querySelector('.dots').innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i < on ? 'on' : ''}"></i>`).join('');
     const a = easeOutBack(clamp((lt - 0.1) / 0.35, 0, 1));
     ui.card.style.transform = `translateY(${(1 - a) * 300}px) rotate(${(1 - a) * 4}deg)`;

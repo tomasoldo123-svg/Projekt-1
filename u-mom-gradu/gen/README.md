@@ -49,3 +49,16 @@ Nova polja po segmentu: `samo` (samo likovi iz `likovi`), `bubble` (oblačić), 
 `fx` (note | zzz | srce), `mrak`, `svijeca`, `bicikl`, `spava`, `zarulja`, `agregat`, `pokloni`, `konfeti`, `macka2` (true | "tuzna"),
 `drzi` (krumpir | zdravko | lonac | mikrofon | popis), `hrana` (juha | sarma | pohano | kolac | lonac), `krumpiri` (broj), `saonice` (leti | krov),
 `bezLaptopa`, `moods` ({lik: izraz}). Glazba: `glazba/bozic.mp3`, `glazba/grad.mp3`, `glazba/lofi-pozadina.mp3` (ElevenLabs Music).
+
+## Huss huss huss = zvučni efekt (ne glas)
+
+Segment `{ huss: 'huss1' | ['huss1','huss2'], hussBoom: true, text: 'Huss huss huss' }` se ne šalje u TTS.
+`tts.js` u snimku glasa ubaci tišinu, a `render.js` na to mjesto pusti pravi meme zvuk iz `sfx/`
+(`huss1.wav`, `huss2.wav`, `hussboom.wav`). Titl HUSS skače točno na svaki udarac.
+
+## EN verzije i novi likovi
+
+- `jezik: 'en'` u skripti prevodi chat, gledatelje, traku elektrane i obavijesti na mobitelu.
+- EN parodijski likovi: `drake`, `speed`, `kai`, `beast`, `buble` (u EN skriptama zamjenjuju Grše, Kofsa, Prase, Bloodmastera, Olivera).
+- `skripte/izvor/u-mom-gradu.js` → umg1–3 HR+EN, `skripte/izvor/perica10.js` → p4–p13 HR+EN (svi s CTA BOT).
+- `out/lane.sh out/queue.txt` – renderira red skripti (može više paralelnih traka).

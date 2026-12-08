@@ -1,0 +1,237 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "ctaHandle": "@perica.i.claude",
+  "jezik": "en",
+  "glas": {
+    "ime": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.06,
+    "jezik": "en"
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "BOT.": "bot.",
+    "Perica": "Pereetsa",
+    "Perica,": "Pereetsa,",
+    "Perica.": "Pereetsa.",
+    "Perica!": "Pereetsa!",
+    "Perica?": "Pereetsa?",
+    "Kofs": "Koffs",
+    "Kofs.": "Koffs.",
+    "Kofs,": "Koffs,",
+    "Maja": "Maya",
+    "Maja.": "Maya.",
+    "Meki's": "Mekee's",
+    "Meki's.": "Mekee's.",
+    "Bublé": "Boublay",
+    "Bublé.": "Boublay."
+  },
+  "ctaTekst": "DM ME <b>BOT</b>",
+  "naziv": "p8-dubai (en)",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "segments": [
+    {
+      "scene": "dubai",
+      "shot": "medium",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.2
+        ]
+      },
+      "mood": "happy",
+      "ton": "excited",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "PERICA IN",
+          "DUBAI"
+        ],
+        "hl": [
+          "DUBAIJU",
+          "DUBAI"
+        ]
+      },
+      "text": "I saved for a whole year. I went to Dubai."
+    },
+    {
+      "scene": "dubai",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.2
+        ]
+      },
+      "mood": "smug",
+      "text": "First day, I bought a water."
+    },
+    {
+      "scene": "dubai",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.2
+        ]
+      },
+      "mood": "shock",
+      "card": {
+        "label": "RECEIPT",
+        "title": "WATER: €12",
+        "sub": "= 3 hours at the fryer",
+        "n": 0,
+        "of": 0
+      },
+      "text": "Twelve euros. That's three hours at the fryer."
+    },
+    {
+      "scene": "dubai",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.2
+        ]
+      },
+      "mood": "angry",
+      "ton": "shouting",
+      "text": "For water, motherfucker."
+    },
+    {
+      "scene": "dubai",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.2
+        ]
+      },
+      "mood": "sick",
+      "ton": "deadpan",
+      "text": "Day two, I drank from the hotel bathroom sink."
+    },
+    {
+      "scene": "dubai",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.2
+        ]
+      },
+      "mood": "bored",
+      "ton": "sighs",
+      "hl": [
+        "three"
+      ],
+      "text": "Day three, I looked for a fryer job. They pay three euros here."
+    },
+    {
+      "scene": "yacht",
+      "shot": "medium",
+      "samo": true,
+      "likovi": {
+        "kofs": [
+          -0.2,
+          0,
+          0.3
+        ]
+      },
+      "speaker": "kofs",
+      "mood": "happy",
+      "silent": true,
+      "hl": [
+        "yacht."
+      ],
+      "text": "Then on the beach I saw Kofs. On a yacht."
+    },
+    {
+      "scene": "yacht",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "kofs": [
+          -0.2,
+          0,
+          0.3
+        ]
+      },
+      "speaker": "kofs",
+      "mood": "smug",
+      "silent": true,
+      "hl": [
+        "bots,"
+      ],
+      "text": "I asked him how. He said: bots, bro."
+    },
+    {
+      "scene": "yacht",
+      "shot": "dvoje",
+      "samo": true,
+      "likovi": {
+        "kofs": [
+          -0.9,
+          0,
+          0.3,
+          0.35
+        ],
+        "perica": [
+          0.9,
+          0,
+          0.3,
+          -0.35
+        ]
+      },
+      "mood": "bored",
+      "otherMood": "happy",
+      "drzi": "pomfrit",
+      "text": "He let me on the yacht. As long as I fry his fries."
+    },
+    {
+      "scene": "yacht",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          -0.2,
+          0,
+          0.3
+        ]
+      },
+      "mood": "bored",
+      "drzi": "pomfrit",
+      "ton": "deadpan",
+      "text": "So in Dubai I was back at the fryer. But with a view."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT.",
+        "BOT"
+      ],
+      "text": "Want to be Kofs, not Perica? DM me BOT."
+    }
+  ]
+}

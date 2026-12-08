@@ -1,0 +1,204 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "ctaHandle": "@perica.i.claude",
+  "jezik": "hr",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.12
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "DM": "di-em",
+    "AI": "ej-aj",
+    "Claudeom": "Klodom",
+    "Tinder": "Tinder",
+    "matcheva": "mečeva",
+    "match": "meč",
+    "match.": "meč.",
+    "stream": "strim",
+    "WC": "ve-ce",
+    "WC.": "ve-ce.",
+    "Bloodmaster": "Bladmaster",
+    "autotune": "autotjun",
+    "chat": "čet"
+  },
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "naziv": "p6-sef-bot (hr)",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "segments": [
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "angry",
+      "ton": "shouting",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "NAPRAVIO SI",
+          "BOTA ZA ŠEFA"
+        ],
+        "hl": [
+          "BOTA",
+          "BOT"
+        ]
+      },
+      "text": "Šef mi kaže: Perice, ti si najgluplji radnik kojeg imam."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "ton": "deadpan",
+      "text": "Ja sam mu jedini radnik."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "neutral",
+      "gesture": "type",
+      "phone": {
+        "type": "code"
+      },
+      "text": "Te večeri sam s Claudeom napravio bota koji radi njegov posao."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "smug",
+      "card": {
+        "label": "ŠEF-BOT 1.0",
+        "title": "VIČE TOČNO U 6:00",
+        "sub": "radi rasporede · ne krade pomfrit",
+        "n": 0,
+        "of": 0
+      },
+      "text": "Viče na ljude. Radi rasporede. I ne krade pomfrit."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "smug",
+      "gesture": "phone",
+      "text": "Pokazao sam ga vlasniku Mekija."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "dvoje",
+      "likovi": {
+        "perica": [
+          -0.8,
+          0,
+          0.1,
+          0.35
+        ],
+        "sef": [
+          0.9,
+          0,
+          0.2,
+          -0.4
+        ]
+      },
+      "speaker": "sef",
+      "mood": "happy",
+      "otherMood": "shock",
+      "silent": true,
+      "hl": [
+        "bolji"
+      ],
+      "text": "Vlasnik je rekao: ovaj bot je bolji šef od šefa."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "cry",
+      "silent": true,
+      "text": "Šef je plakao. A bot mu je rekao: ne plačemo na smjeni."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "sad",
+      "silent": true,
+      "drzi": "pomfrit",
+      "hl": [
+        "četiri"
+      ],
+      "text": "Sad šef radi na fritezi. Za četiri eura na sat."
+    },
+    {
+      "scene": "lambo",
+      "shot": "medium",
+      "mood": "smug",
+      "novac": true,
+      "text": "A ja šef-bota prodajem drugim firmama."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "sad",
+      "silent": true,
+      "gesture": "phone",
+      "text": "Jučer mi je bivši šef poslao poruku: Perice, treba ti radnik?"
+    },
+    {
+      "scene": "lambo",
+      "shot": "close",
+      "mood": "smug",
+      "ton": "deadpan",
+      "text": "Rekao sam: imam bota, jebote."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "text": "Hoćeš i ti raditi botove koji zarađuju? Napiši mi BOT u DM."
+    }
+  ]
+}

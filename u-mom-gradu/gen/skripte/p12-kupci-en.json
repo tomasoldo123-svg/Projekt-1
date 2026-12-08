@@ -1,0 +1,189 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "ctaHandle": "@perica.i.claude",
+  "jezik": "en",
+  "glas": {
+    "ime": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.06,
+    "jezik": "en"
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "BOT.": "bot.",
+    "Perica": "Pereetsa",
+    "Perica,": "Pereetsa,",
+    "Perica.": "Pereetsa.",
+    "Perica!": "Pereetsa!",
+    "Perica?": "Pereetsa?",
+    "Kofs": "Koffs",
+    "Kofs.": "Koffs.",
+    "Kofs,": "Koffs,",
+    "Maja": "Maya",
+    "Maja.": "Maya.",
+    "Meki's": "Mekee's",
+    "Meki's.": "Mekee's.",
+    "Bublé": "Boublay",
+    "Bublé.": "Boublay."
+  },
+  "ctaTekst": "DM ME <b>BOT</b>",
+  "naziv": "p12-kupci (en)",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "segments": [
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "ton": "deadpan",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "YOU WORK",
+          "AT MEKI'S"
+        ],
+        "hl": [
+          "MEKIJU",
+          "MEKI'S"
+        ]
+      },
+      "text": "I work the fryer. Today I had three customers I'll never forget."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "drake": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "drake",
+      "mood": "happy",
+      "silent": true,
+      "fx": "note",
+      "bubble": "FRIIIIES 🎤",
+      "tag": "DRAKE",
+      "text": "First was Drake. He ordered fries. In autotune."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "beast": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "beast",
+      "mood": "neutral",
+      "silent": true,
+      "tag": "MRBEAST",
+      "text": "Second was MrBeast. He ordered ten thousand burgers. To give away.",
+      "hl": [
+        "thousand"
+      ]
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "ton": "deadpan",
+      "text": "I said: sir, we have twelve."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "buble": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "buble",
+      "mood": "happy",
+      "silent": true,
+      "fx": "note",
+      "tag": "MICHAEL BUBLÉ",
+      "text": "Third was Michael Bublé. He paid with a song."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "smug",
+      "silent": true,
+      "text": "My boss took the song out of my paycheck."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "angry",
+      "ton": "shouting",
+      "text": "How do you take a song out of a paycheck, motherfucker?"
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "smug",
+      "ton": "deadpan",
+      "text": "Four euros. That's what a song costs."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "sad",
+      "ton": "sighs",
+      "text": "So today I worked for free. For Bublé."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "smug",
+      "gesture": "type",
+      "phone": {
+        "type": "code"
+      },
+      "text": "Tomorrow I'm not going. Tomorrow I build bots."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT.",
+        "BOT"
+      ],
+      "text": "Want clients who pay in money, not songs? DM me BOT."
+    }
+  ]
+}

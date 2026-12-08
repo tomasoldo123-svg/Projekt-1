@@ -1,0 +1,181 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "ctaHandle": "@perica.i.claude",
+  "jezik": "en",
+  "glas": {
+    "ime": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.06,
+    "jezik": "en"
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "BOT.": "bot.",
+    "Perica": "Pereetsa",
+    "Perica,": "Pereetsa,",
+    "Perica.": "Pereetsa.",
+    "Perica!": "Pereetsa!",
+    "Perica?": "Pereetsa?",
+    "Kofs": "Koffs",
+    "Kofs.": "Koffs.",
+    "Kofs,": "Koffs,",
+    "Maja": "Maya",
+    "Maja.": "Maya.",
+    "Meki's": "Mekee's",
+    "Meki's.": "Mekee's.",
+    "Bublé": "Boublay",
+    "Bublé.": "Boublay."
+  },
+  "ctaTekst": "DM ME <b>BOT</b>",
+  "naziv": "p9-ponocna-smjena (en)",
+  "glazba": "glazba/grad.mp3",
+  "segments": [
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "happy",
+      "mrak": true,
+      "ton": "calm",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "THE NIGHT",
+          "SHIFT"
+        ],
+        "hl": [
+          "SMJENA",
+          "SHIFT"
+        ]
+      },
+      "text": "Night shift at Meki's. Just me. Peace and quiet."
+    },
+    {
+      "scene": "stream",
+      "shot": "medium",
+      "speaker": "kai",
+      "mood": "happy",
+      "chat": true,
+      "ton": "excited",
+      "tag": "KAI CENAT",
+      "text": "Then Kai Cenat goes live and says: let's order everything from Meki's.",
+      "samo": true,
+      "likovi": {
+        "kai": [
+          0,
+          0,
+          0.1
+        ]
+      }
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "shock",
+      "big": "400",
+      "alarm": true,
+      "text": "Four hundred orders. In five minutes."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "angry",
+      "ton": "frustrated",
+      "text": "Alone. One fryer. Fuck me."
+    },
+    {
+      "scene": "stream",
+      "shot": "close",
+      "speaker": "kai",
+      "mood": "happy",
+      "silent": true,
+      "chat": true,
+      "text": "Chat is typing: faster, Perica!",
+      "samo": true,
+      "likovi": {
+        "kai": [
+          0,
+          0,
+          0.1
+        ]
+      }
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "likovi": {
+        "perica": null,
+        "sef": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "sef",
+      "mood": "sleep",
+      "silent": true,
+      "fx": "zzz",
+      "text": "I call my boss. He says: your problem, I'm sleeping."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "sick",
+      "drzi": "zagoreno",
+      "alarm": true,
+      "ton": "deadpan",
+      "text": "By three a.m. everything burned. The fries, the fryer, and my will to live."
+    },
+    {
+      "scene": "stream",
+      "shot": "close",
+      "speaker": "kai",
+      "mood": "cry",
+      "konfeti": true,
+      "chat": true,
+      "text": "Kai said: best stream ever.",
+      "samo": true,
+      "likovi": {
+        "kai": [
+          0,
+          0,
+          0.1
+        ]
+      }
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "ton": "deadpan",
+      "big": "€0.50",
+      "text": "I got one tip. Fifty cents."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "smug",
+      "gesture": "type",
+      "phone": {
+        "type": "code"
+      },
+      "text": "Now I have a bot that takes orders. When Kai goes live, it tells him: we're closed, bro."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT.",
+        "BOT"
+      ],
+      "text": "Want to build bots instead of working night shifts? DM me BOT."
+    }
+  ]
+}

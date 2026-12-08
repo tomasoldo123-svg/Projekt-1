@@ -1,0 +1,158 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "ctaHandle": "@perica.i.claude",
+  "jezik": "en",
+  "glas": {
+    "ime": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.06,
+    "jezik": "en"
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "BOT.": "bot.",
+    "Perica": "Pereetsa",
+    "Perica,": "Pereetsa,",
+    "Perica.": "Pereetsa.",
+    "Perica!": "Pereetsa!",
+    "Perica?": "Pereetsa?",
+    "Kofs": "Koffs",
+    "Kofs.": "Koffs.",
+    "Kofs,": "Koffs,",
+    "Maja": "Maya",
+    "Maja.": "Maya.",
+    "Meki's": "Mekee's",
+    "Meki's.": "Mekee's.",
+    "Bublé": "Boublay",
+    "Bublé.": "Boublay."
+  },
+  "ctaTekst": "DM ME <b>BOT</b>",
+  "naziv": "p10-mama-bot (en)",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "segments": [
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "smug",
+      "gesture": "phone",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "YOU BUILT A BOT",
+          "TO TEXT YOUR MOM"
+        ],
+        "hl": [
+          "MAMI",
+          "MOM"
+        ]
+      },
+      "text": "My mom texts me fifty times a day. So I built a bot to reply to her."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "neutral",
+      "gesture": "type",
+      "phone": {
+        "type": "chat",
+        "prompt": "Reply to my mom for me. Be nice.",
+        "answer": "Of course! From now on I'm her polite son. 🙂"
+      },
+      "text": "I only told it: be nice."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "sleep",
+      "fx": "zzz",
+      "text": "Week one, perfect. Mom's happy. I'm sleeping."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "happy",
+      "silent": true,
+      "gesture": "phone",
+      "tag": "MOM",
+      "text": "Week two, mom says: son, you finally have manners."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "happy",
+      "silent": true,
+      "fx": "srce",
+      "hl": [
+        "favorite"
+      ],
+      "text": "Week three, mom says the bot is her favorite child."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "shock",
+      "ton": "shouting",
+      "text": "The bot. It's two weeks old. I'm twenty four, goddammit."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "bored",
+      "ton": "deadpan",
+      "hl": [
+        "socks."
+      ],
+      "text": "For Christmas, mom bought the bot a present. I got socks."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "shock",
+      "gesture": "phone",
+      "phone": {
+        "type": "notify",
+        "items": [
+          {
+            "icon": "🤖",
+            "blue": true,
+            "title": "Bot",
+            "text": "Bro, mom asks why you never visit."
+          },
+          {
+            "icon": "🤖",
+            "blue": true,
+            "title": "Bot",
+            "text": "I told her you work at Meki's."
+          }
+        ]
+      },
+      "text": "Then the bot texted me."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "angry",
+      "ton": "frustrated",
+      "text": "The bot snitched on me. My own bot, motherfucker."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT.",
+        "BOT"
+      ],
+      "text": "Want to build bots that make money instead of snitching to your mom? DM me BOT."
+    }
+  ]
+}

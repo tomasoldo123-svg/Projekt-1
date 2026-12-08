@@ -1,0 +1,210 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "ctaHandle": "@perica.i.claude",
+  "jezik": "hr",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.12
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "DM": "di-em",
+    "AI": "ej-aj",
+    "Claudeom": "Klodom",
+    "Tinder": "Tinder",
+    "matcheva": "mečeva",
+    "match": "meč",
+    "match.": "meč.",
+    "stream": "strim",
+    "WC": "ve-ce",
+    "WC.": "ve-ce.",
+    "Bloodmaster": "Bladmaster",
+    "autotune": "autotjun",
+    "chat": "čet"
+  },
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "naziv": "p7-obiteljski-rucak (hr)",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "segments": [
+    {
+      "scene": "bakaKitchen",
+      "shot": "dvoje",
+      "likovi": {
+        "baka": [
+          -0.9,
+          0,
+          0,
+          0.35
+        ],
+        "perica": [
+          0.9,
+          0,
+          0.1,
+          -0.4
+        ]
+      },
+      "speaker": "baka",
+      "mood": "happy",
+      "otherMood": "neutral",
+      "hrana": "sarma",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "OBITELJSKI",
+          "RUČAK"
+        ],
+        "hl": [
+          "RUČAK",
+          "DINNER"
+        ]
+      },
+      "text": "Obiteljski ručak. Baka svakog pita koliko zarađuje."
+    },
+    {
+      "scene": "stage",
+      "shot": "medium",
+      "speaker": "grse",
+      "mood": "smug",
+      "silent": true,
+      "drzi": "mikrofon",
+      "tag": "BRATIĆ GRŠE",
+      "text": "Bratić Grše kaže: ja sam reper, imam zlatni mikrofon."
+    },
+    {
+      "scene": "stream",
+      "shot": "medium",
+      "samo": true,
+      "likovi": {
+        "blood": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "speaker": "blood",
+      "mood": "smug",
+      "silent": true,
+      "tag": "BRATIĆ BLOODMASTER",
+      "text": "Bratić Bloodmaster kaže: imam milijun pratitelja."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "happy",
+      "silent": true,
+      "text": "Baka je presretna. Onda pita mene."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "bored",
+      "ton": "deadpan",
+      "hl": [
+        "Četiri"
+      ],
+      "text": "Četiri eura na sat. Na fritezi."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "sad",
+      "silent": true,
+      "text": "Baka je ustala, otišla u sobu, i vratila se s dvadeset eura."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "sad",
+      "ton": "crying",
+      "text": "Sine, kupi si nešto za jesti."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "cry",
+      "ton": "crying",
+      "text": "Baka mi od mirovine daje džeparac. Meni. S dvadeset četiri godine, jebote."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "angry",
+      "gesture": "type",
+      "phone": {
+        "type": "code"
+      },
+      "text": "Te noći sam naučio raditi botove."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "dvoje",
+      "likovi": {
+        "baka": [
+          -0.9,
+          0,
+          0,
+          0.35
+        ],
+        "pericaRich": [
+          0.9,
+          0,
+          0.1,
+          -0.4
+        ]
+      },
+      "speaker": "pericaRich",
+      "mood": "smug",
+      "otherMood": "shock",
+      "novac": true,
+      "hl": [
+        "dvjesto"
+      ],
+      "text": "Na idućem ručku, ja sam baki dao dvjesto eura."
+    },
+    {
+      "scene": "stage",
+      "shot": "close",
+      "speaker": "grse",
+      "mood": "cry",
+      "silent": true,
+      "ton": "deadpan",
+      "text": "Baka je plakala. Grše je plakao. Iz drugih razloga."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "text": "Hoćeš da baka bude ponosna na tebe? Napiši mi BOT u DM."
+    }
+  ]
+}

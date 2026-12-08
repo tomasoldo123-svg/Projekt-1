@@ -1,0 +1,236 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "ctaHandle": "@perica.i.claude",
+  "jezik": "en",
+  "glas": {
+    "ime": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.06,
+    "jezik": "en"
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "BOT.": "bot.",
+    "Perica": "Pereetsa",
+    "Perica,": "Pereetsa,",
+    "Perica.": "Pereetsa.",
+    "Perica!": "Pereetsa!",
+    "Perica?": "Pereetsa?",
+    "Kofs": "Koffs",
+    "Kofs.": "Koffs.",
+    "Kofs,": "Koffs,",
+    "Maja": "Maya",
+    "Maja.": "Maya.",
+    "Meki's": "Mekee's",
+    "Meki's.": "Mekee's.",
+    "Bublé": "Boublay",
+    "Bublé.": "Boublay."
+  },
+  "ctaTekst": "DM ME <b>BOT</b>",
+  "naziv": "p13-majin-tata (en)",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "segments": [
+    {
+      "scene": "salon",
+      "shot": "wide",
+      "mood": "happy",
+      "otherMood": "happy",
+      "ton": "excited",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "MEETING",
+          "HER DAD"
+        ],
+        "hl": [
+          "TATU",
+          "DAD"
+        ]
+      },
+      "text": "Maja's taking me to meet her dad."
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "sef": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "sef",
+      "mood": "shock",
+      "silent": true,
+      "big": "BOSS?!",
+      "text": "The door opens. It's my boss."
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "pericaHome": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "pericaHome",
+      "mood": "shock",
+      "ton": "whispers",
+      "text": "He looks at me. I look at him."
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "sef": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "sef",
+      "mood": "angry",
+      "ton": "shouting",
+      "text": "He says: my daughter, with my four-euro employee?"
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "pericaHome": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "pericaHome",
+      "mood": "smug",
+      "ton": "deadpan",
+      "text": "Four euros and three cents, sir."
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "sef": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "sef",
+      "mood": "angry",
+      "silent": true,
+      "text": "He asks how I'm going to provide for her."
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "pericaHome": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "pericaHome",
+      "mood": "happy",
+      "ton": "proud",
+      "hl": [
+        "fries."
+      ],
+      "text": "I said: with fries."
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "ana": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "ana",
+      "mood": "smug",
+      "silent": true,
+      "text": "Maja says: dad, I build bots. I'll provide for him."
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "sef": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "sef",
+      "mood": "shock",
+      "silent": true,
+      "text": "He sat down. Asked how much she makes."
+    },
+    {
+      "scene": "salon",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "sef": [
+          0.25,
+          0,
+          0.2,
+          0
+        ]
+      },
+      "speaker": "sef",
+      "mood": "cry",
+      "silent": true,
+      "text": "Then he asked if he could work for her."
+    },
+    {
+      "scene": "salon",
+      "shot": "wide",
+      "mood": "smug",
+      "otherMood": "happy",
+      "ton": "excited",
+      "konfeti": true,
+      "text": "Now my boss works for my girlfriend. What a fucking plot twist."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT.",
+        "BOT"
+      ],
+      "text": "Want to be Maja in this story? DM me BOT."
+    }
+  ]
+}

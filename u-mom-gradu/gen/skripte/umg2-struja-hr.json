@@ -1,6 +1,7 @@
 {
   "titlovi": "rijec",
   "glazbaGlasnoca": 0.13,
+  "jezik": "hr",
   "glas": {
     "ime": "ZLYZToA7aDsMbHwM9AOr",
     "model": "eleven_v3",
@@ -11,9 +12,6 @@
     "tempo": 1.12
   },
   "izgovor": {
-    "huss": "hus",
-    "Huss": "Hus",
-    "hussu": "husu",
     "stream": "strim",
     "streamu": "strimu",
     "Bloodmaster": "Bladmaster",
@@ -21,8 +19,7 @@
     "autotune": "autotjun",
     "online": "onlajn",
     "LED": "led",
-    "subwoofer": "sabvufer",
-    "Mekiju": "Mekiju"
+    "subwoofer": "sabvufer"
   },
   "naziv": "U mom gradu – nestane struje kad Prase upali stream",
   "glazba": "glazba/grad.mp3",
@@ -43,7 +40,6 @@
       "silent": true,
       "mrak": true,
       "ton": "deadpan",
-      "text": "U mom gradu, struja nestane svaki put kad Baka Prase upali stream.",
       "title": {
         "lines": [
           "U MOM GRADU",
@@ -52,7 +48,8 @@
         "hl": [
           "STRUJE"
         ]
-      }
+      },
+      "text": "U mom gradu, struja nestane svaki put kad Baka Prase upali stream."
     },
     {
       "scene": "stream",
@@ -61,8 +58,8 @@
       "mood": "smug",
       "silent": true,
       "chat": true,
-      "text": "Cijeli grad zna: kad se ugase svjetla, Prase je online.",
-      "tag": "BAKA PRASE"
+      "tag": "BAKA PRASE",
+      "text": "Cijeli grad zna: kad se ugase svjetla, Prase je online."
     },
     {
       "scene": "kitchen",
@@ -85,8 +82,8 @@
       "otherMood": "angry",
       "mrak": true,
       "ton": "sighs",
-      "text": "A ja radim na fritezi u Mekiju za četiri eura na sat. Bez struje.",
-      "tag": "PERICA · 4 €/SAT"
+      "tag": "PERICA · 4 €/SAT",
+      "text": "A ja radim na fritezi u Mekiju za četiri eura na sat. Bez struje."
     },
     {
       "scene": "kitchen",
@@ -112,10 +109,10 @@
       "gesture": "wave",
       "mrak": true,
       "ton": "deadpan",
-      "text": "Mahao sam dva sata. Za osam eura.",
       "hl": [
         "osam"
-      ]
+      ],
+      "text": "Mahao sam dva sata. Za osam eura."
     },
     {
       "scene": "bakaKitchen",
@@ -125,8 +122,8 @@
       "mrak": true,
       "svijeca": true,
       "silent": true,
-      "text": "Moja baka kuha ručak uz svijeću od dvije tisuće devetnaeste. I psuje. Puno psuje.",
-      "bubble": "#@!%&!!"
+      "bubble": "#@!%&!!",
+      "text": "Moja baka kuha ručak uz svijeću od dvije tisuće devetnaeste. I psuje. Puno psuje."
     },
     {
       "scene": "townNight",
@@ -144,8 +141,8 @@
       "silent": true,
       "agregat": true,
       "mrak": true,
-      "text": "Bloodmaster je kupio agregat. Bio je toliko glasan da se probudio susjedni grad.",
-      "tag": "BLOODMASTER"
+      "tag": "BLOODMASTER",
+      "text": "Bloodmaster je kupio agregat. Bio je toliko glasan da se probudio susjedni grad."
     },
     {
       "scene": "stage",
@@ -154,9 +151,9 @@
       "mood": "neutral",
       "mrak": true,
       "silent": true,
-      "text": "Grše je repao u mraku, pa nitko nije znao tko repa. Dobio je tri prijave za duha.",
       "tag": "GRŠE",
-      "bubble": "BUUU?"
+      "bubble": "BUUU?",
+      "text": "Grše je repao u mraku, pa nitko nije znao tko repa. Dobio je tri prijave za duha."
     },
     {
       "scene": "townNight",
@@ -174,8 +171,8 @@
       "silent": true,
       "mrak": true,
       "fx": "note",
-      "text": "Oliver je pjevao na ulici, da ljudima ne bude tužno.",
-      "tag": "OLIVER"
+      "tag": "OLIVER",
+      "text": "Oliver je pjevao na ulici, da ljudima ne bude tužno."
     },
     {
       "scene": "townNight",
@@ -201,8 +198,8 @@
       "speaker": "kofs",
       "mood": "smug",
       "silent": true,
-      "text": "Jedino je Marko Kofs imao plan.",
-      "tag": "MARKO KOFS"
+      "tag": "MARKO KOFS",
+      "text": "Jedino je Marko Kofs imao plan."
     },
     {
       "scene": "garage",
@@ -221,10 +218,10 @@
       "silent": true,
       "bicikl": true,
       "zarulja": true,
-      "text": "Vozio je jedanaest minuta. Upalila se jedna žarulja.",
       "hl": [
         "jedna"
-      ]
+      ],
+      "text": "Vozio je jedanaest minuta. Upalila se jedna žarulja."
     },
     {
       "scene": "garage",
@@ -315,8 +312,8 @@
       "mood": "angry",
       "bicikl": true,
       "silent": true,
-      "text": "Moja baka je vozila u papučama i psovala sve svece redom.",
-      "bubble": "#@!%&!!"
+      "bubble": "#@!%&!!",
+      "text": "Moja baka je vozila u papučama i psovala sve svece redom."
     },
     {
       "scene": "townNight",
@@ -367,12 +364,53 @@
           0.2
         ]
       },
+      "mood": "neutral",
+      "otherMood": "neutral",
+      "bicikl": true,
+      "ton": "excited",
+      "text": "I svaki put kad bi netko posustao, cijeli grad bi viknuo:"
+    },
+    {
+      "scene": "townNight",
+      "shot": "grupa",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.6
+        ],
+        "kofs": [
+          -1.95,
+          0,
+          0.2
+        ],
+        "baka": [
+          -0.98,
+          0,
+          0.4
+        ],
+        "blood": [
+          0.98,
+          0,
+          0.4
+        ],
+        "grse": [
+          1.95,
+          0,
+          0.2
+        ]
+      },
       "mood": "shock",
       "otherMood": "shock",
       "bicikl": true,
-      "ton": "shouting",
-      "text": "I svaki put kad bi netko posustao, cijeli grad bi viknuo: huss huss huss!",
-      "bubble": "HUSS HUSS HUSS!"
+      "huss": [
+        "huss1",
+        "huss2"
+      ],
+      "hussBoom": true,
+      "silent": true,
+      "text": "Huss huss huss huss huss huss"
     },
     {
       "scene": "stream",
@@ -383,7 +421,19 @@
       "chat": "huss",
       "bar": 0.86,
       "barOd": 0.45,
-      "text": "U pet ujutro, chat je pisao samo jedno: huss huss huss."
+      "text": "U pet ujutro, chat je pisao samo jedno."
+    },
+    {
+      "scene": "stream",
+      "shot": "close",
+      "speaker": "prase",
+      "mood": "sleep",
+      "chat": "huss",
+      "bar": 0.9,
+      "barOd": 0.86,
+      "huss": "huss1",
+      "silent": true,
+      "text": "Huss huss huss"
     },
     {
       "scene": "stream",
@@ -391,7 +441,7 @@
       "speaker": "prase",
       "mood": "cry",
       "bar": 1,
-      "barOd": 0.86,
+      "barOd": 0.9,
       "konfeti": true,
       "ton": "crying",
       "text": "U šest, Prase je rekao: ljudi... uspjeli smo, u pičku materinu."
@@ -525,10 +575,48 @@
       "otherMood": "happy",
       "gesture": "wave",
       "ton": "excited",
-      "text": "Kad je tebi zadnji put nestalo struje? Napiši u komentar. Huss huss huss!",
       "hl": [
         "komentar."
-      ]
+      ],
+      "text": "Kad je tebi zadnji put nestalo struje? Napiši u komentar."
+    },
+    {
+      "scene": "townDay",
+      "shot": "grupa",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0.6
+        ],
+        "prase": [
+          -1.95,
+          0,
+          0.1
+        ],
+        "kofs": [
+          -0.98,
+          0,
+          0.3
+        ],
+        "blood": [
+          0.98,
+          0,
+          0.3
+        ],
+        "grse": [
+          1.95,
+          0,
+          0.1
+        ]
+      },
+      "mood": "smug",
+      "otherMood": "smug",
+      "huss": "huss1",
+      "hussBoom": true,
+      "silent": true,
+      "text": "Huss huss huss"
     }
   ]
 }

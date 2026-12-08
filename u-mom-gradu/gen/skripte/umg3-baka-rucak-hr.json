@@ -1,6 +1,7 @@
 {
   "titlovi": "rijec",
   "glazbaGlasnoca": 0.13,
+  "jezik": "hr",
   "glas": {
     "ime": "ZLYZToA7aDsMbHwM9AOr",
     "model": "eleven_v3",
@@ -11,9 +12,6 @@
     "tempo": 1.12
   },
   "izgovor": {
-    "huss": "hus",
-    "Huss": "Hus",
-    "hussu": "husu",
     "stream": "strim",
     "streamu": "strimu",
     "Bloodmaster": "Bladmaster",
@@ -21,8 +19,7 @@
     "autotune": "autotjun",
     "online": "onlajn",
     "LED": "led",
-    "subwoofer": "sabvufer",
-    "Mekiju": "Mekiju"
+    "subwoofer": "sabvufer"
   },
   "naziv": "POV: Baka te zove na ručak",
   "glazba": "glazba/lofi-pozadina.mp3",
@@ -33,7 +30,6 @@
       "mood": "bored",
       "gesture": "phone",
       "ton": "deadpan",
-      "text": "Upravo si završio smjenu na fritezi. Baka te zove na ručak.",
       "title": {
         "small": "POV:",
         "lines": [
@@ -43,16 +39,17 @@
         "hl": [
           "RUČAK"
         ]
-      }
+      },
+      "text": "Upravo si završio smjenu na fritezi. Baka te zove na ručak."
     },
     {
       "scene": "kitchen",
       "shot": "close",
       "mood": "smug",
-      "text": "Ti si već pojeo tri burgera. Ona to ne zna.",
       "hl": [
         "tri"
-      ]
+      ],
+      "text": "Ti si već pojeo tri burgera. Ona to ne zna."
     },
     {
       "scene": "kitchen",
@@ -89,10 +86,10 @@
       },
       "mood": "neutral",
       "hrana": "sarma",
-      "text": "Dobiješ sarmu. Kažeš da si sit.",
       "hl": [
         "sarmu."
-      ]
+      ],
+      "text": "Dobiješ sarmu. Kažeš da si sit."
     },
     {
       "scene": "bakaKitchen",
@@ -130,10 +127,10 @@
       },
       "mood": "neutral",
       "hrana": "pohano",
-      "text": "Pojedeš sarmu. Dobiješ pohano.",
       "hl": [
         "pohano."
-      ]
+      ],
+      "text": "Pojedeš sarmu. Dobiješ pohano."
     },
     {
       "scene": "bakaKitchen",
@@ -156,10 +153,10 @@
       },
       "mood": "bored",
       "ton": "deadpan",
-      "text": "Imaš devedeset kila. Od pomfrita.",
       "hl": [
         "devedeset"
-      ]
+      ],
+      "text": "Imaš devedeset kila. Od pomfrita."
     },
     {
       "scene": "bakaKitchen",
@@ -174,10 +171,10 @@
       },
       "mood": "shock",
       "hrana": "kolac",
-      "text": "Pojedeš pohano. Dobiješ kolač.",
       "hl": [
         "kolač."
-      ]
+      ],
+      "text": "Pojedeš pohano. Dobiješ kolač."
     },
     {
       "scene": "bakaKitchen",
@@ -248,10 +245,10 @@
       "mood": "happy",
       "drzi": "lonac",
       "silent": true,
-      "text": "Spakira ti četiri kile hrane. U lonac.",
       "hl": [
         "lonac."
-      ]
+      ],
+      "text": "Spakira ti četiri kile hrane. U lonac."
     },
     {
       "scene": "bakaKitchen",
@@ -305,8 +302,8 @@
       "bezLaptopa": true,
       "mood": "shock",
       "gesture": "phone",
-      "text": "Zazvoni mobitel. Baka.",
-      "big": "BAKA"
+      "big": "BAKA",
+      "text": "Zazvoni mobitel. Baka."
     },
     {
       "scene": "bakaKitchen",
@@ -315,10 +312,10 @@
       "mood": "happy",
       "gesture": "phone",
       "silent": true,
-      "text": "Kaže da u nedjelju radi janjetinu.",
       "hl": [
         "janjetinu."
-      ]
+      ],
+      "text": "Kaže da u nedjelju radi janjetinu."
     },
     {
       "scene": "room",
@@ -397,10 +394,10 @@
       "hrana": "lonac",
       "silent": true,
       "ton": "excited",
-      "text": "Pošalji ovo nekome čija baka ima njegov lonac.",
       "hl": [
         "lonac."
-      ]
+      ],
+      "text": "Pošalji ovo nekome čija baka ima njegov lonac."
     }
   ]
 }

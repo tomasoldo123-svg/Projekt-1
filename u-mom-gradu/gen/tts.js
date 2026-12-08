@@ -70,9 +70,61 @@ function wordTimes(align) {
 }
 
 // Jedan poziv za cijelu skriptu; riječi se raspodijele po segmentima.
+// "Huss huss huss" se NE izgovara: segment s huss: 'huss1' | ['huss1','huss2'] (+ hussBoom: true) dobije pravi
+// zvučni efekt iz sfx/ (izrezan iz meme snimke). U glas se ubaci tišina, a titl HUSS skače točno na svaki udarac.
+const HUSS = {
+  huss1: { len: 0.66, hits: [0.04, 0.25, 0.43] },
+  huss2: { len: 0.68, hits: [0.04, 0.26, 0.46] },
+  hussboom: { len: 1.25, hits: [0.03] },
+};
+function insertHuss(tl, voiced, file, dur) {
+  const gaps = [];
+  tl.segments.forEach((s, i) => {
+    if (!s.huss) return;
+    const clips = [...[].concat(s.huss), ...(s.hussBoom ? ['hussboom'] : [])];
+    const prev = tl.segments.slice(0, i).reverse().find(p => p._words && p._words.length && !p.huss);
+    const at = prev ? prev._words.at(-1).t1 + 0.12 : 0;
+    let off = 0.18; const words = []; const sfx = [];
+    for (const c of clips) {
+      sfx.push({ type: c, t: off });
+      if (c !== 'hussboom') HUSS[c].hits.forEach(h => words.push(off + h));
+      off += HUSS[c].len + (c === 'huss1' ? 0.18 : 0.06);
+    }
+    const n = s.text.split(/\s+/).filter(Boolean).length;
+    if (n !== words.length) throw new Error(`Huss segment mora imati ${words.length} riječi: "${s.text}"`);
+    gaps.push({ seg: s, at, len: off + 0.25, words, sfx });
+  });
+  if (!gaps.length) return { file, dur };
+  // pomakni sve riječi iza svake rupe
+  for (const g of gaps.slice().reverse()) {
+    for (const s of voiced) s._words = s._words.map(w => w.t0 >= g.at ? { ...w, t0: w.t0 + g.len, t1: w.t1 + g.len } : w);
+  }
+  let shift = 0;
+  for (const g of gaps) {
+    const base = g.at + shift;
+    g.seg._words = g.words.map(t => ({ w: 'huss', t0: base + t, t1: base + t + 0.17 }));
+    g.seg._sfx = g.sfx.map(x => ({ type: x.type, t: base + x.t }));
+    shift += g.len;
+  }
+  const out = file.replace(/\.mp3$/, `-huss${gaps.map(g => g.at.toFixed(2) + 'x' + g.len.toFixed(2)).join('_')}.wav`);
+  if (!fs.existsSync(out)) {
+    const f = []; const lab = []; let prev = 0;
+    gaps.forEach((g, i) => {
+      f.push(`[0:a]atrim=${prev}:${g.at},asetpts=PTS-STARTPTS[p${i}]`, `aevalsrc=0|0:d=${g.len.toFixed(3)}:s=44100[s${i}]`);
+      lab.push(`[p${i}]`, `[s${i}]`); prev = g.at;
+    });
+    f.push(`[0:a]atrim=start=${prev},asetpts=PTS-STARTPTS[pe]`); lab.push('[pe]');
+    const pre = lab.map(l => l.startsWith('[p') ? l : l);
+    const fil = f.map(x => x.startsWith('[0:a]') ? x.replace('asetpts', 'aformat=sample_rates=44100:channel_layouts=stereo,asetpts') : x);
+    const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', file, '-filter_complex', fil.join(';') + `;${pre.join('')}concat=n=${lab.length}:v=0:a=1[a]`, '-map', '[a]', out], { stdio: 'inherit' });
+    if (r.status !== 0) throw new Error('ffmpeg huss nije uspio');
+  }
+  return { file: out, dur: dur + shift };
+}
+
 function addVoice(tl, voice, cacheDir) {
   fs.mkdirSync(cacheDir, { recursive: true });
-  const segs = tl.segments.filter(s => s.text);
+  const segs = tl.segments.filter(s => s.text && !s.huss);
   const parts = segs.map(s => spoken(s, tl.izgovor));
   segs.forEach((s, i) => {
     const a = s.text.split(/\s+/).filter(Boolean).length, b = parts[i].split(/\s+/).filter(w => w && !/^\[.*\]$/.test(w)).length;
@@ -92,6 +144,7 @@ function addVoice(tl, voice, cacheDir) {
     for (const s of segs) s._words = s._words.map(w => ({ ...w, t0: w.t0 / tempo, t1: w.t1 / tempo }));
     dur /= tempo;
   }
+  ({ file, dur } = insertHuss(tl, segs, file, dur));
   tl._voice = { file, dur };
   return file;
 }

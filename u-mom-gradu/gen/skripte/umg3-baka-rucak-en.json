@@ -1,0 +1,403 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "jezik": "en",
+  "glas": {
+    "ime": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.06,
+    "jezik": "en"
+  },
+  "izgovor": {
+    "Perica": "Pereetsa",
+    "Perica,": "Pereetsa,",
+    "Bublé": "Boublay",
+    "Meki's": "Mekee's",
+    "Zdravko.": "Zdrahvko."
+  },
+  "naziv": "POV: Grandma invites you to lunch",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "segments": [
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "gesture": "phone",
+      "ton": "deadpan",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "GRANDMA INVITES",
+          "YOU TO LUNCH"
+        ],
+        "hl": [
+          "LUNCH"
+        ]
+      },
+      "text": "You just finished your shift at the fryer. Grandma invites you to lunch."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "smug",
+      "hl": [
+        "three"
+      ],
+      "text": "You already ate three burgers. She doesn't know that."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "shock",
+      "ton": "whispers",
+      "text": "She can never know."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "medium",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "neutral",
+      "hrana": "juha",
+      "text": "You sit down. You get soup. You eat the soup."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "neutral",
+      "hrana": "sarma",
+      "hl": [
+        "full."
+      ],
+      "text": "You get cabbage rolls. You say you're full."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "angry",
+      "ton": "annoyed",
+      "text": "She says: no you are not."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "bored",
+      "ton": "sarcastic",
+      "text": "How the fuck does she know better than you?"
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "neutral",
+      "hrana": "pohano",
+      "hl": [
+        "schnitzel."
+      ],
+      "text": "You eat the rolls. You get schnitzel."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "sad",
+      "silent": true,
+      "text": "You say you're on a diet. She says you're skin and bones."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "bored",
+      "ton": "deadpan",
+      "hl": [
+        "two",
+        "hundred"
+      ],
+      "text": "You weigh two hundred pounds. Of fries."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "shock",
+      "hrana": "kolac",
+      "hl": [
+        "cake."
+      ],
+      "text": "You eat the schnitzel. You get cake."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "sick",
+      "hrana": "kolac",
+      "ton": "sighs",
+      "text": "Cake. Motherfucker."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "shock",
+      "silent": true,
+      "text": "You unbutton your pants. She asks if you're sick."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "sick",
+      "ton": "deadpan",
+      "text": "You're not. But you will be."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "dvoje",
+      "likovi": {
+        "baka": [
+          -0.9,
+          0,
+          0,
+          0.35
+        ],
+        "perica": [
+          0.9,
+          0,
+          0.1,
+          -0.4
+        ]
+      },
+      "speaker": "baka",
+      "mood": "happy",
+      "otherMood": "sick",
+      "silent": true,
+      "text": "You say you have to go. She says: wait, let me pack you something."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "happy",
+      "drzi": "lonac",
+      "silent": true,
+      "hl": [
+        "pot."
+      ],
+      "text": "She packs you ten pounds of food. In a pot."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "shock",
+      "drzi": "lonac",
+      "text": "A pot you have to bring back."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "perica": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mood": "shock",
+      "ton": "whispers",
+      "text": "Which means you have to come back."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "smug",
+      "silent": true,
+      "ton": "deadpan",
+      "text": "She knew. She always knew."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "bezLaptopa": true,
+      "mood": "sick",
+      "text": "At home you collapse on the bed and say: never again."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "bezLaptopa": true,
+      "mood": "shock",
+      "gesture": "phone",
+      "big": "GRANDMA",
+      "text": "Your phone rings. Grandma."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "happy",
+      "gesture": "phone",
+      "silent": true,
+      "hl": [
+        "lamb"
+      ],
+      "text": "She says she's making lamb on Sunday."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "bezLaptopa": true,
+      "mood": "bored",
+      "ton": "sighs",
+      "text": "You say you can't. You have a shift."
+    },
+    {
+      "scene": "townDay",
+      "shot": "dvoje",
+      "samo": true,
+      "likovi": {
+        "pericaHome": [
+          -0.9,
+          0,
+          0.3
+        ],
+        "speed": [
+          0.9,
+          0,
+          0.3
+        ]
+      },
+      "mood": "happy",
+      "otherMood": "happy",
+      "bicikl": true,
+      "ton": "deadpan",
+      "text": "You're already on your bike.",
+      "speaker": "pericaHome"
+    },
+    {
+      "scene": "townDay",
+      "shot": "close",
+      "samo": true,
+      "likovi": {
+        "speed": [
+          0,
+          0,
+          0.3
+        ]
+      },
+      "speaker": "speed",
+      "mood": "bored",
+      "drzi": "lonac",
+      "silent": true,
+      "ton": "whispers",
+      "text": "Speed rides with you. He has a pot to return too."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "dvoje",
+      "samo": true,
+      "likovi": {
+        "baka": [
+          0,
+          0,
+          0
+        ],
+        "perica": [
+          -1.1,
+          0,
+          0.3,
+          0.3
+        ],
+        "speed": [
+          1.1,
+          0,
+          0.3,
+          -0.3
+        ]
+      },
+      "speaker": "baka",
+      "mood": "happy",
+      "otherMood": "happy",
+      "hrana": "lonac",
+      "silent": true,
+      "ton": "excited",
+      "hl": [
+        "pot."
+      ],
+      "text": "Send this to someone whose grandma still has their pot."
+    }
+  ]
+}

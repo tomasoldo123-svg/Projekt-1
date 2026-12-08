@@ -1,0 +1,154 @@
+{
+  "titlovi": "rijec",
+  "glazbaGlasnoca": 0.13,
+  "ctaHandle": "@perica.i.claude",
+  "jezik": "hr",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.12
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "DM": "di-em",
+    "AI": "ej-aj",
+    "Claudeom": "Klodom",
+    "Tinder": "Tinder",
+    "matcheva": "mečeva",
+    "match": "meč",
+    "match.": "meč.",
+    "stream": "strim",
+    "WC": "ve-ce",
+    "WC.": "ve-ce.",
+    "Bloodmaster": "Bladmaster",
+    "autotune": "autotjun",
+    "chat": "čet"
+  },
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "naziv": "p10-mama-bot (hr)",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "segments": [
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "smug",
+      "gesture": "phone",
+      "title": {
+        "small": "POV:",
+        "lines": [
+          "NAPRAVIO SI BOTA",
+          "DA ODGOVARA MAMI"
+        ],
+        "hl": [
+          "MAMI",
+          "MOM"
+        ]
+      },
+      "text": "Mama mi piše pedeset poruka dnevno. Pa sam napravio bota da joj odgovara."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "neutral",
+      "gesture": "type",
+      "phone": {
+        "type": "chat",
+        "prompt": "Odgovaraj mami umjesto mene. Budi pristojan.",
+        "answer": "Naravno! Od sada sam ja njezin pristojni sin. 🙂"
+      },
+      "text": "Rekao sam mu samo: budi pristojan."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "sleep",
+      "fx": "zzz",
+      "text": "Prvi tjedan, savršeno. Mama je sretna. Ja spavam."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "happy",
+      "silent": true,
+      "gesture": "phone",
+      "tag": "MAMA",
+      "text": "Drugi tjedan, mama kaže: sine, konačno si pristojan."
+    },
+    {
+      "scene": "bakaKitchen",
+      "shot": "close",
+      "speaker": "baka",
+      "mood": "happy",
+      "silent": true,
+      "fx": "srce",
+      "hl": [
+        "najdraže"
+      ],
+      "text": "Treći tjedan, mama kaže da joj je bot najdraže dijete."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "shock",
+      "ton": "shouting",
+      "text": "Bot. Ima dva tjedna. Ja imam dvadeset četiri godine, jebote."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "bored",
+      "ton": "deadpan",
+      "hl": [
+        "čarape."
+      ],
+      "text": "Za Božić je mama kupila poklon botu. Meni čarape."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "shock",
+      "gesture": "phone",
+      "phone": {
+        "type": "notify",
+        "items": [
+          {
+            "icon": "🤖",
+            "blue": true,
+            "title": "Bot",
+            "text": "Brate, mama pita zašto nikad ne dolaziš."
+          },
+          {
+            "icon": "🤖",
+            "blue": true,
+            "title": "Bot",
+            "text": "Rekao sam joj da radiš u Mekiju."
+          }
+        ]
+      },
+      "text": "Onda mi je bot poslao poruku."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "angry",
+      "ton": "frustrated",
+      "text": "Bot me cinkao mami. Moj vlastiti bot, u pičku materinu."
+    },
+    {
+      "scene": "room",
+      "shot": "close",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "text": "Hoćeš raditi botove koji zarađuju pare, a ne cinkaju te mami? Napiši mi BOT u DM."
+    }
+  ]
+}
