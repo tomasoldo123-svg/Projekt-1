@@ -103,7 +103,10 @@ function makeSfx(dir) {
     await browser.close(); srv.close(); return;
   }
 
-  const tmpVideo = out.replace(/\.mp4$/, '.tmp.mp4');
+  const remix = args.includes('--samo-zvuk') && fs.existsSync(out);   // samo ponovo složi zvuk na postojeći video
+  const tmpVideo = remix ? out.replace(/\.mp4$/, '.video.mp4') : out.replace(/\.mp4$/, '.tmp.mp4');
+  if (remix) fs.renameSync(out, tmpVideo);
+  if (!remix) {
   const enc = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-r', String(fps), tmpVideo], { stdio: ['pipe', 'inherit', 'inherit'] });
   const frames = Math.ceil(info.duration * fps);
@@ -119,6 +122,7 @@ function makeSfx(dir) {
   }
   enc.stdin.end();
   await new Promise(r => enc.on('close', r));
+  }
   await browser.close(); srv.close();
   console.log('\nVideo renderiran, slažem zvuk…');
 

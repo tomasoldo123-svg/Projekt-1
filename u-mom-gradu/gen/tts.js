@@ -73,8 +73,8 @@ function wordTimes(align) {
 // "Huss huss huss" se NE izgovara: segment s huss: 'huss1' | ['huss1','huss2'] (+ hussBoom: true) dobije pravi
 // zvučni efekt iz sfx/ (izrezan iz meme snimke). U glas se ubaci tišina, a titl HUSS skače točno na svaki udarac.
 const HUSS = {
-  huss1: { len: 0.66, hits: [0.04, 0.25, 0.43] },
-  huss2: { len: 0.68, hits: [0.04, 0.26, 0.46] },
+  huss1: { len: 0.66, hits: [0.04, 0.24, 0.42] },
+  huss2: { len: 0.68, hits: [0.04, 0.26, 0.44] },
   hussboom: { len: 1.25, hits: [0.03] },
 };
 function insertHuss(tl, voiced, file, dur) {
