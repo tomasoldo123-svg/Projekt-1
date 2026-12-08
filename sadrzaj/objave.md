@@ -64,3 +64,8 @@ Za EN račun najbolje vrijeme je navečer po američkom vremenu (≈ 01:00–03:
 
 Prikvačeni komentar (dižu komentare i share): P1 "Šta bi ti prvo kupio? 👇" / "What would you buy first? 👇",
 P2 "Tagaj frenda koji bi povraćao na jahti 🤢" / "Tag a friend who'd puke on a yacht 🤢".
+
+## LARP 6–8 (novi formati)
+- **LARP 6 – Perica reagira na bogataše.** "Madrac iz Lidla vs hrpa novca 💀 Napiši mi BOT u DM 📩" · Prikvači: "Šta je tebi najbolnije? 👇"
+- **LARP 7 – Tvoj dan vs njihov dan.** "Koji si ti, gornji ili donji? 😅 Napiši mi BOT u DM 📩" · Prikvači: "Gore ili dolje? 👇"
+- **LARP 8 – Ocijeni ovaj život.** "Napiši svoju ocjenu u komentar 👇 Za bota – BOT u DM 📩" (video sam traži komentare → algoritam to voli)

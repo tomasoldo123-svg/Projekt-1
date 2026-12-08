@@ -1,0 +1,108 @@
+{
+ "naziv": "LARP 8 – Ocijeni ovaj život",
+ "klipovi": "larp/px",
+ "glazba": "glazba/luxury-trap.mp3",
+ "glazbaGlasnoca": 0.2,
+ "glas": {
+  "ime": "ZLYZToA7aDsMbHwM9AOr",
+  "model": "eleven_v3",
+  "voice": {
+   "stability": 0.0,
+   "similarity_boost": 0.85
+  },
+  "tempo": 1.15
+ },
+ "izgovor": {
+  "BOT": "bot",
+  "AI": "ej-aj",
+  "AI-em": "ejajem",
+  "DM": "di-em",
+  "Rolls": "Rols",
+  "Royce": "Rojs",
+  "Jarunu": "Jarunu"
+ },
+ "ctaTekst": "NAPIŠI BOT U DM",
+ "ctaHandle": "@perica.i.claude",
+ "naslov": "OCIJENI OVAJ|ŽIVOT 1–10",
+ "segments": [
+  {
+   "klip": "dubai-v3.mp4",
+   "ton": "excited",
+   "text": "Ocijeni ovaj život od jedan do deset. Dubai, sedamdeseti kat.",
+   "ocjena": "8/10",
+   "ocjenaKasni": 2.6,
+   "hl": [
+    "Dubai,"
+   ]
+  },
+  {
+   "klip": [
+    "jahta-v.mp4",
+    "jahta-noc.mp4"
+   ],
+   "text": "Jahta na otvorenom moru. Devet, jebote.",
+   "ocjena": "9/10",
+   "hl": [
+    "Jahta"
+   ]
+  },
+  {
+   "klip": "macka.mp4",
+   "fokus": 0.12,
+   "ton": "laughs",
+   "text": "Bengalska mačka koja te mrzi. Deset, bez rasprave.",
+   "ocjena": "10/10",
+   "hl": [
+    "Bengalska"
+   ]
+  },
+  {
+   "klip": "plaza.mp4",
+   "text": "Plaža bez ijednog turista. Osam, nema gdje bacit ručnik.",
+   "ocjena": "8/10",
+   "hl": [
+    "Plaža"
+   ]
+  },
+  {
+   "klip": "bogatas.mp4",
+   "ton": "frustrated",
+   "text": "Spavanje na novcu. Šest, papir reže, u pičku materinu.",
+   "ocjena": "6/10",
+   "hl": [
+    "novcu."
+   ]
+  },
+  {
+   "klip": "perica-friteza.mp4",
+   "ton": "laughs",
+   "text": "Perica kod friteze. Minus tri. Ali radi na tome.",
+   "ocjena": "-3/10",
+   "hl": [
+    "Perica"
+   ]
+  },
+  {
+   "klip": [
+    "brojanje.mp4",
+    "avion-v.mp4"
+   ],
+   "ton": "excited",
+   "text": "Bot koji radi za tebe dok spavaš? Jedanaest.",
+   "ocjena": "11/10",
+   "hl": [
+    "Bot"
+   ]
+  },
+  {
+   "klip": "sportski2.mp4",
+   "ton": "shouting",
+   "text": "A tvoj život? Ocjena u komentar. A za bota, napiši mi BOT u DM.",
+   "hl": [
+    "komentar.",
+    "BOT"
+   ]
+  }
+ ],
+ "naslovDo": 2.5
+}

@@ -39,3 +39,14 @@ rolls=98022, dubai-v2=303794, dubai-more=205449, zlato=69279, bogatas=144452, ma
 - Udarni zoom na svakom rezu, bijeli bljesak, trešnja ekrana + bas-udarac na psovkama.
 - `"ton": "shouting"` (ili angry, whispers, laughs, excited…) – emocija glasa, radi s modelom `eleven_v3`.
 - `"tempo": 1.15` u `glas` – ubrza glas bez promjene visine.
+
+Okomiti 4K (LARP 6–8): portofino=221920, novac-party=215096, dubai-v3=362590, jahta-v=363905, jahta-noc=347697,
+jahta-v2=351290, sportski=327855, sportski2=377567, plaza=369878, uvala=365921, avion-v=321164,
+sampanjac-toranj=360174, pustinja=293681.
+
+## Novi formati (larp.js)
+- `"perica": {"lik":"perica","velicina":700,"x":-150,"y":760}` – 3D Perica u kutu priča i reagira (zeleni ekran).
+  Po segmentu `"pm"` = raspoloženje (shock, happy, angry, bored, smug), `"pg"` = gesta (point, wave).
+- `"gore"` + `"dolje"` umjesto `"klip"` = podijeljeni ekran; `"oznake": ["TI","ON"]`, `"sat": "06:00"`.
+- `"ocjena": "9/10"` = veliki broj iskoči (zeleno iznad 10, crveno ako je minus); `"ocjenaKasni"`, `"naslovDo"`.
+- `"capY"`, `"ctaY"` = visina titlova i CTA gumba.

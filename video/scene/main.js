@@ -594,6 +594,12 @@ const money = new THREE.Group();
   scene.add(money);
 }
 
+// 9) ZELENI EKRAN – Perica za umetanje preko pravih snimki
+{
+  const g = new THREE.Group();
+  g.userData = { bg: '#00ff00', fog: ['#00ff00', 50, 90], fill: '#ffffff', hemi: 1.6 };
+  scenes.zeleno = g;
+}
 Object.values(scenes).forEach(s => { s.visible = false; scene.add(s); });
 
 // likovi
@@ -617,6 +623,7 @@ const LAYOUT = {
   yacht: { pericaRich: [-0.2, 0, 0.3] },
   lambo: { pericaRich: [-0.15, -0.5, 0.15] },
   dubai: { pericaRich: [0, 0, 0.2] },
+  zeleno: { perica: [0, 0, 0] },
 };
 const CHARS = { perica, pericaHome, pericaRich, sef, ana };
 
@@ -659,6 +666,7 @@ const wordWeight = w => 0.16 + w.replace(/[^\p{L}\d*]/gu, '').length * 0.035 + (
 
 function setup(tl) {
   TL = tl;
+  document.getElementById('ui').style.display = tl.bezOverlaya ? 'none' : '';
 
   let t = 0;
   const cues = [];

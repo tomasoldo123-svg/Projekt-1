@@ -1,0 +1,124 @@
+{
+ "naziv": "LARP 6 – Perica reagira na bogataše",
+ "klipovi": "larp/px",
+ "glazba": "glazba/luxury-trap.mp3",
+ "glazbaGlasnoca": 0.2,
+ "glas": {
+  "ime": "ZLYZToA7aDsMbHwM9AOr",
+  "model": "eleven_v3",
+  "voice": {
+   "stability": 0.0,
+   "similarity_boost": 0.85
+  },
+  "tempo": 1.15
+ },
+ "izgovor": {
+  "BOT": "bot",
+  "AI": "ej-aj",
+  "AI-em": "ejajem",
+  "DM": "di-em",
+  "Rolls": "Rols",
+  "Royce": "Rojs",
+  "Jarunu": "Jarunu"
+ },
+ "ctaTekst": "NAPIŠI BOT U DM",
+ "ctaHandle": "@perica.i.claude",
+ "naslov": "PERICA REAGIRA|NA BOGATAŠE",
+ "capY": 1010,
+ "ctaY": 1180,
+ "perica": {
+  "lik": "perica",
+  "shot": "medium",
+  "velicina": 700,
+  "x": -150,
+  "y": 760
+ },
+ "segments": [
+  {
+   "klip": "bogatas.mp4",
+   "ton": "shocked",
+   "pm": "shock",
+   "text": "Ovaj lik spava na hrpi novca. Ja spavam na madracu iz Lidla.",
+   "hl": [
+    "novca.",
+    "Lidla."
+   ]
+  },
+  {
+   "klip": "sampanjac-toranj.mp4",
+   "pm": "bored",
+   "text": "Oni piju šampanjac iz tornja. Ja pijem Cedevitu iz lavora.",
+   "hl": [
+    "tornja.",
+    "lavora."
+   ]
+  },
+  {
+   "klip": [
+    "jahta-v.mp4",
+    "jahta-v2.mp4"
+   ],
+   "ton": "excited",
+   "pm": "happy",
+   "text": "Jahta, jebote! Ja imam pedalinu na Jarunu. Posuđenu.",
+   "hl": [
+    "Jahta,",
+    "pedalinu"
+   ]
+  },
+  {
+   "klip": "macka.mp4",
+   "fokus": 0.12,
+   "pm": "smug",
+   "text": "Bengalska mačka. Moja mačka je susjedu ukrala kobasicu.",
+   "hl": [
+    "Bengalska",
+    "kobasicu."
+   ]
+  },
+  {
+   "klip": "sportski.mp4",
+   "ton": "whispers",
+   "pm": "bored",
+   "text": "Ovaj auto ima tristo konja. Moj ima tri vrata. Četvrta su otpala.",
+   "hl": [
+    "tristo",
+    "otpala."
+   ]
+  },
+  {
+   "klip": [
+    "dubai-v3.mp4",
+    "uvala.mp4"
+   ],
+   "ton": "angry",
+   "pm": "angry",
+   "text": "I znaš šta me najviše jebe? Ne rade više od mene.",
+   "hl": [
+    "više"
+   ]
+  },
+  {
+   "klip": [
+    "brojanje.mp4",
+    "avion-v.mp4"
+   ],
+   "pm": "angry",
+   "text": "Rade pametnije, s AI-em. A ja pržim krumpiriće, u pičku materinu.",
+   "hl": [
+    "pametnije,",
+    "AI-em."
+   ]
+  },
+  {
+   "klip": "sportski2.mp4",
+   "ton": "shouting",
+   "pm": "happy",
+   "pg": "point",
+   "text": "Ajmo to promijeniti. Napiši mi BOT u DM!",
+   "hl": [
+    "BOT"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "naziv": "LARP 7 – Tvoj dan vs njihov dan",
+ "klipovi": "larp/px",
+ "glazba": "glazba/luxury-trap.mp3",
+ "glazbaGlasnoca": 0.2,
+ "glas": {
+  "ime": "ZLYZToA7aDsMbHwM9AOr",
+  "model": "eleven_v3",
+  "voice": {
+   "stability": 0.0,
+   "similarity_boost": 0.85
+  },
+  "tempo": 1.15
+ },
+ "izgovor": {
+  "BOT": "bot",
+  "AI": "ej-aj",
+  "AI-em": "ej-ajem",
+  "DM": "di-em",
+  "Rolls": "Rols",
+  "Royce": "Rojs",
+  "Jarunu": "Jarunu"
+ },
+ "ctaTekst": "NAPIŠI BOT U DM",
+ "ctaHandle": "@perica.i.claude",
+ "naslov": "TVOJ DAN|vs NJIHOV DAN",
+ "oznake": [
+  "TI",
+  "ON"
+ ],
+ "capY": 1180,
+ "segments": [
+  {
+   "gore": "budilica.mp4",
+   "fokusGore": 0.75,
+   "dolje": "dubai-v3.mp4",
+   "sat": "06:00",
+   "ton": "frustrated",
+   "text": "Šest ujutro. Tebe budi jebena budilica. Njega pogled na Dubai.",
+   "hl": [
+    "Dubai."
+   ]
+  },
+  {
+   "gore": "guzva.mp4",
+   "dolje": "sportski.mp4",
+   "sat": "07:30",
+   "text": "Pola osam. Ti stojiš u gužvi. On ne zna što je gužva.",
+   "hl": [
+    "gužva."
+   ]
+  },
+  {
+   "gore": "perica-friteza.mp4",
+   "dolje": "jahta-v.mp4",
+   "sat": "10:00",
+   "ton": "laughs",
+   "text": "Deset sati. Ti pržiš krumpiriće. On se prži na suncu na jahti.",
+   "hl": [
+    "jahti."
+   ]
+  },
+  {
+   "gore": "perica-sef.mp4",
+   "dolje": "sampanjac-toranj.mp4",
+   "sat": "13:00",
+   "text": "Podne. Šef ti se dere u facu. Njemu se jedino pjeni šampanjac.",
+   "hl": [
+    "šampanjac."
+   ]
+  },
+  {
+   "gore": "guzva.mp4",
+   "odGore": 8,
+   "dolje": "uvala.mp4",
+   "sat": "17:00",
+   "ton": "angry",
+   "text": "Pet popodne. Ti opet u gužvi, u pičku materinu. On na plaži.",
+   "hl": [
+    "plaži."
+   ]
+  },
+  {
+   "gore": "perica-pauza.mp4",
+   "dolje": "jahta-noc.mp4",
+   "sat": "23:00",
+   "ton": "whispers",
+   "text": "Jedanaest navečer. Ti umoran skrolaš. I on skrola. Ali njemu AI radi dok spava.",
+   "hl": [
+    "AI"
+   ]
+  },
+  {
+   "klip": "sportski2.mp4",
+   "ton": "shouting",
+   "text": "Razlika? Znanje. Napiši mi BOT u DM i pokažem ti kako.",
+   "hl": [
+    "Znanje.",
+    "BOT"
+   ]
+  }
+ ]
+}
