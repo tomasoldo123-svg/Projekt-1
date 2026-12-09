@@ -1,0 +1,167 @@
+{
+  "naziv": "p5-znak (hr)",
+  "titlovi": "rijec",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "glazbaGlasnoca": 0.16,
+  "ctaHandle": "@perica.i.claude",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.12
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "AI": "ej-aj",
+    "DM": "di-em",
+    "Claude": "Klod",
+    "Claudeom": "Klodom"
+  },
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "segments": [
+    {
+      "scene": "locker",
+      "shot": "medium",
+      "mood": "bored",
+      "ton": "calm",
+      "title": {
+        "lines": [
+          "OVO JE ZNAK",
+          "KOJI SI ČEKAO"
+        ],
+        "hl": [
+          "ČEKAO",
+          "WAITED"
+        ]
+      },
+      "text": "Ako ovo gledaš, ovo je znak koji si čekao."
+    },
+    {
+      "scene": "locker",
+      "shot": "close",
+      "mood": "angry",
+      "ton": "angry",
+      "text": "Znak da više ne moraš trpjeti jebenog šefa koji te ne poštuje."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "text": "Ni posao koji ti krade najbolje godine života."
+    },
+    {
+      "scene": "yacht",
+      "shot": "medium",
+      "mood": "smug",
+      "ton": "whispers",
+      "text": "Zamisli da se probudiš i ne gledaš na sat."
+    },
+    {
+      "scene": "yacht",
+      "shot": "macka",
+      "macka": "osuda",
+      "ton": "laughs",
+      "text": "Da imaš vremena za ljude koje voliš. I za mačku koja te ne podnosi."
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "portrait",
+      "mood": "neutral",
+      "ton": "calm",
+      "text": "Većina ljudi skrolne dalje. Ti si još tu."
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "medium",
+      "mood": "smug",
+      "text": "To znači da si spreman. Samo nisi znao odakle krenuti."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "neutral",
+      "gesture": "type",
+      "phone": {
+        "type": "chat",
+        "prompt": "Napravi bota koji dan prije podsjeti klijente na termin.",
+        "answer": "Može! Svaki dan u 18:00 bot pošalje poruku svima koji sutra imaju termin…"
+      },
+      "text": "Kreneš s Claudeom. Opišeš mu što firma treba, a on napiše bota."
+    },
+    {
+      "scene": "salon",
+      "shot": "medium",
+      "mood": "happy",
+      "otherMood": "happy",
+      "phone": {
+        "type": "notify",
+        "items": [
+          {
+            "icon": "✓",
+            "blue": true,
+            "title": "Podsjetnik poslan",
+            "text": "Marija · sutra 09:00"
+          },
+          {
+            "icon": "✓",
+            "blue": true,
+            "title": "Podsjetnik poslan",
+            "text": "Ivana · sutra 11:30"
+          },
+          {
+            "icon": "✓",
+            "blue": true,
+            "title": "Podsjetnik poslan",
+            "text": "Petra · sutra 14:00"
+          }
+        ]
+      },
+      "text": "Bot šalje podsjetnike, a salon više nema praznih termina."
+    },
+    {
+      "scene": "salon",
+      "shot": "medium",
+      "mood": "smug",
+      "otherMood": "happy",
+      "card": {
+        "label": "KORAK 1",
+        "title": "PRVI KLIJENT",
+        "sub": "mjesečna pretplata",
+        "n": 1,
+        "of": 1
+      },
+      "text": "A ti imaš prvog klijenta koji ti plaća svaki mjesec."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "smug",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "ton": "excited",
+      "text": "Ovo je tvoj znak. Napiši BOT u DM, jebote, prije nego skrolaš dalje."
+    }
+  ]
+}

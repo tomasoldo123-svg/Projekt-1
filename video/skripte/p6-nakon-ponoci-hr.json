@@ -1,0 +1,186 @@
+{
+  "naziv": "p6-nakon-ponoci (hr)",
+  "titlovi": "rijec",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "glazbaGlasnoca": 0.16,
+  "ctaHandle": "@perica.i.claude",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.12
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "AI": "ej-aj",
+    "DM": "di-em",
+    "Claude": "Klod",
+    "Claudeom": "Klodom"
+  },
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "segments": [
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "medium",
+      "mood": "neutral",
+      "gesture": "phone",
+      "ton": "whispers",
+      "tag": "00:47",
+      "title": {
+        "lines": [
+          "AKO OVO GLEDAŠ",
+          "NAKON PONOĆI"
+        ],
+        "hl": [
+          "PONOĆI",
+          "MIDNIGHT"
+        ]
+      },
+      "text": "Ako ovo gledaš nakon ponoći, slušaj me dobro."
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "close",
+      "mood": "bored",
+      "gesture": "phone",
+      "text": "Sutra ti zvoni budilica u šest. A ti još skrolaš."
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "portrait",
+      "mood": "angry",
+      "ton": "angry",
+      "text": "Jer ti je dosta, jebote. Dosta istog dana svaki dan."
+    },
+    {
+      "scene": "locker",
+      "shot": "medium",
+      "mood": "bored",
+      "ton": "tired",
+      "text": "Isti posao. Ista plaća. Isti šef koji se dere."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "dvoje",
+      "likovi": {
+        "perica": [
+          -0.8,
+          0,
+          0.1,
+          0.35
+        ],
+        "sef": [
+          0.9,
+          0,
+          0.2,
+          -0.4
+        ]
+      },
+      "speaker": "sef",
+      "mood": "angry",
+      "otherMood": "bored",
+      "ton": "shouting",
+      "text": "Perice! Brže s tim pomfritom, u pičku materinu!"
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "portrait",
+      "mood": "smug",
+      "ton": "calm",
+      "text": "Ali ti nisi ovdje slučajno. Tražio si izlaz. I evo ga."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "neutral",
+      "gesture": "type",
+      "phone": {
+        "type": "code"
+      },
+      "text": "Firme plaćaju bota koji im odgovara na poruke. Claude ti ga napiše za par minuta."
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "medium",
+      "mood": "happy",
+      "text": "Ne trebaš biti programer. Trebaš samo krenuti."
+    },
+    {
+      "scene": "lambo",
+      "shot": "auto",
+      "mood": "smug",
+      "novac": true,
+      "text": "Možda za godinu dana voziš ovo."
+    },
+    {
+      "scene": "lambo",
+      "shot": "close",
+      "mood": "shock",
+      "ton": "laughs",
+      "text": "Ili barem auto kojem ne otpadaju vrata, jebote."
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "medium",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "ton": "calm",
+      "text": "Napiši BOT u DM. I idi spavat, sutra krećeš."
+    }
+  ]
+}

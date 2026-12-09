@@ -75,3 +75,8 @@ Opis HR: "Ako ovo gledaš u 3 ujutro – ovo je za tebe. 👀 Napiši mi BOT u D
 Caption EN: "If you're watching this at 3am – this one's for you. 👀 Comment BOT 📩"
 Prikvačeni komentar: "Koliko je sati kod tebe? 👇" / "What time is it where you are? 👇"
 Napomena: na EN verziji CTA je "Comment BOT" – odgovaraj u DM svima koji komentiraju.
+
+## P5 – "Ovo je znak koji si čekao" / P6 – "Ako ovo gledaš nakon ponoći"
+- P5 HR: "Ovo je tvoj znak. ✨ Napiši mi BOT u DM 📩" · EN: "This is your sign. ✨ Comment BOT 📩" · Prikvači: "Tko je sve vidio znak? 🙋"
+- P6 HR: "Idi spavat. Ali prvo napiši BOT 😴📩" · EN: "Go to sleep. But comment BOT first 😴📩" · Prikvači: "Koliko je sati kod tebe? 👇"
+P6 objavi KASNO (22:30–23:30) – tekst se obraća onima koji skrolaju noću.

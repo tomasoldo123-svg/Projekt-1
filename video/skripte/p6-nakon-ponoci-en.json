@@ -1,0 +1,185 @@
+{
+  "naziv": "p6-nakon-ponoci (en)",
+  "titlovi": "rijec",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "glazbaGlasnoca": 0.16,
+  "ctaHandle": "@perica.i.claude",
+  "glas": {
+    "ime": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.06,
+    "jezik": "en"
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "Perica": "Pereetsa",
+    "Perica!": "Pereetsa!"
+  },
+  "ctaTekst": "COMMENT <b>BOT</b>",
+  "segments": [
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "medium",
+      "mood": "neutral",
+      "gesture": "phone",
+      "ton": "whispers",
+      "tag": "12:47 AM",
+      "title": {
+        "lines": [
+          "IF YOU WATCH THIS",
+          "AFTER MIDNIGHT"
+        ],
+        "hl": [
+          "PONOĆI",
+          "MIDNIGHT"
+        ]
+      },
+      "text": "If you're watching this after midnight, listen to me carefully."
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "close",
+      "mood": "bored",
+      "gesture": "phone",
+      "text": "Your alarm goes off at six. And you're still scrolling."
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "portrait",
+      "mood": "angry",
+      "ton": "angry",
+      "text": "Because you're fucking done. Done with the same day, every day."
+    },
+    {
+      "scene": "locker",
+      "shot": "medium",
+      "mood": "bored",
+      "ton": "tired",
+      "text": "Same job. Same pay. Same boss yelling."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "dvoje",
+      "likovi": {
+        "perica": [
+          -0.8,
+          0,
+          0.1,
+          0.35
+        ],
+        "sef": [
+          0.9,
+          0,
+          0.2,
+          -0.4
+        ]
+      },
+      "speaker": "sef",
+      "mood": "angry",
+      "otherMood": "bored",
+      "ton": "shouting",
+      "text": "Perica! Faster with those fries, goddammit!"
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "portrait",
+      "mood": "smug",
+      "ton": "calm",
+      "text": "But you're not here by accident. You were looking for a way out. Here it is."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "neutral",
+      "gesture": "type",
+      "phone": {
+        "type": "code"
+      },
+      "text": "Businesses pay for a bot that answers their messages. Claude writes it in minutes."
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "medium",
+      "mood": "happy",
+      "text": "You don't need to be a programmer. You just need to start."
+    },
+    {
+      "scene": "lambo",
+      "shot": "auto",
+      "mood": "smug",
+      "novac": true,
+      "text": "Maybe a year from now you're driving this."
+    },
+    {
+      "scene": "lambo",
+      "shot": "close",
+      "mood": "shock",
+      "ton": "laughs",
+      "text": "Or at least a car whose doors don't fall off."
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "medium",
+      "mood": "happy",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "ton": "calm",
+      "text": "Comment BOT. Then go to sleep. Tomorrow you start."
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "naziv": "p5-znak (en)",
+  "titlovi": "rijec",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "glazbaGlasnoca": 0.16,
+  "ctaHandle": "@perica.i.claude",
+  "glas": {
+    "ime": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.06,
+    "jezik": "en"
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "Perica": "Pereetsa",
+    "Perica!": "Pereetsa!"
+  },
+  "ctaTekst": "COMMENT <b>BOT</b>",
+  "segments": [
+    {
+      "scene": "locker",
+      "shot": "medium",
+      "mood": "bored",
+      "ton": "calm",
+      "title": {
+        "lines": [
+          "THIS IS THE SIGN",
+          "YOU WAITED FOR"
+        ],
+        "hl": [
+          "ČEKAO",
+          "WAITED"
+        ]
+      },
+      "text": "If you're watching this, this is the sign you've been waiting for."
+    },
+    {
+      "scene": "locker",
+      "shot": "close",
+      "mood": "angry",
+      "ton": "angry",
+      "text": "The sign you don't have to put up with a fucking boss who doesn't respect you."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "bored",
+      "text": "Or a job that steals the best years of your life."
+    },
+    {
+      "scene": "yacht",
+      "shot": "medium",
+      "mood": "smug",
+      "ton": "whispers",
+      "text": "Imagine waking up and never checking the clock."
+    },
+    {
+      "scene": "yacht",
+      "shot": "macka",
+      "macka": "osuda",
+      "ton": "laughs",
+      "text": "Time for the people you love. And for a cat that can't stand you."
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "portrait",
+      "mood": "neutral",
+      "ton": "calm",
+      "text": "Most people scroll past. You're still here."
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "medium",
+      "mood": "smug",
+      "text": "That means you're ready. You just didn't know where to start."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "neutral",
+      "gesture": "type",
+      "phone": {
+        "type": "chat",
+        "prompt": "Build a bot that reminds clients about their appointment a day before.",
+        "answer": "Sure! Every day at 6 PM the bot messages everyone booked for tomorrow…"
+      },
+      "text": "You start with Claude. Tell it what a business needs, and it writes the bot."
+    },
+    {
+      "scene": "salon",
+      "shot": "medium",
+      "mood": "happy",
+      "otherMood": "happy",
+      "phone": {
+        "type": "notify",
+        "items": [
+          {
+            "icon": "✓",
+            "blue": true,
+            "title": "Reminder sent",
+            "text": "Maria · tomorrow 9:00"
+          },
+          {
+            "icon": "✓",
+            "blue": true,
+            "title": "Reminder sent",
+            "text": "Emma · tomorrow 11:30"
+          },
+          {
+            "icon": "✓",
+            "blue": true,
+            "title": "Reminder sent",
+            "text": "Sophie · tomorrow 2:00"
+          }
+        ]
+      },
+      "text": "The bot sends reminders, and the salon has no more empty slots."
+    },
+    {
+      "scene": "salon",
+      "shot": "medium",
+      "mood": "smug",
+      "otherMood": "happy",
+      "card": {
+        "label": "STEP 1",
+        "title": "FIRST CLIENT",
+        "sub": "monthly subscription",
+        "n": 1,
+        "of": 1
+      },
+      "text": "And you've got your first client paying you every month."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "smug",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "ton": "excited",
+      "text": "This is your sign. Comment BOT, damn it, before you scroll away."
+    }
+  ]
+}
