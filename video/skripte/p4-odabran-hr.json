@@ -1,0 +1,197 @@
+{
+  "naziv": "p4-odabran (hr)",
+  "titlovi": "rijec",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "glazbaGlasnoca": 0.16,
+  "ctaHandle": "@perica.i.claude",
+  "glas": {
+    "ime": "ZLYZToA7aDsMbHwM9AOr",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.12
+  },
+  "izgovor": {
+    "BOT": "bot",
+    "AI": "ej-aj",
+    "DM": "di-em",
+    "Claude": "Klod",
+    "TikTok": "Tiktok",
+    "online": "onlajn"
+  },
+  "ctaTekst": "NAPIŠI <b>BOT</b> U DM",
+  "segments": [
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "medium",
+      "mood": "neutral",
+      "gesture": "phone",
+      "ton": "calm",
+      "title": {
+        "lines": [
+          "OVAJ VIDEO",
+          "NIJE SLUČAJAN"
+        ],
+        "hl": [
+          "SLUČAJAN",
+          "RANDOM"
+        ]
+      },
+      "text": "Uskoro ćeš biti lik koji radi kad hoće, odakle hoće, i nikad više ne kaže hvala, šefe."
+    },
+    {
+      "scene": "lambo",
+      "shot": "auto",
+      "mood": "smug",
+      "text": "Lik koji vozi auto iz snova."
+    },
+    {
+      "scene": "dubai",
+      "shot": "wide",
+      "mood": "happy",
+      "novac": true,
+      "text": "Lik koji je prvi u obitelji prekinuo taj jebeni krug."
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "portrait",
+      "mood": "smug",
+      "ton": "whispers",
+      "text": "I znaš kako znam da ćeš to biti ti?"
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "portrait",
+      "mood": "shock",
+      "ton": "excited",
+      "text": "Jer još nisi preskočio ovaj video."
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "medium",
+      "mood": "neutral",
+      "gesture": "phone",
+      "tag": "03:00 · JOŠ SKROLAŠ",
+      "text": "TikTok ovo ne pokazuje bilo kome. Odabrao je baš tebe."
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "close",
+      "mood": "bored",
+      "gesture": "phone",
+      "text": "Znači da noćima tražiš izlaz, dok svi drugi spavaju."
+    },
+    {
+      "scene": "locker",
+      "shot": "medium",
+      "mood": "angry",
+      "ton": "angry",
+      "text": "Nisi stvoren da osam sati radiš za tuđu jahtu, u pičku materinu."
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "portrait",
+      "mood": "smug",
+      "ton": "calm",
+      "text": "Fali ti samo početak. Jedina razlika između mene i tebe je da sam ja počeo."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "neutral",
+      "gesture": "type",
+      "phone": {
+        "type": "chat",
+        "prompt": "Napravi bota koji odgovara na poruke za frizerski salon.",
+        "answer": "Može! Bot čita poruke, nudi slobodne termine i odgovara u par sekundi…"
+      },
+      "text": "Evo ti početak: Claude. AI koji ti napiše bota za prave firme."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "happy",
+      "gesture": "type",
+      "phone": {
+        "type": "code"
+      },
+      "text": "Bot koji odgovara na poruke i radi dok ti spavaš."
+    },
+    {
+      "scene": "salon",
+      "shot": "medium",
+      "mood": "happy",
+      "otherMood": "happy",
+      "card": {
+        "label": "KORAK 1",
+        "title": "PRVI KLIJENT",
+        "sub": "salon u kvartu",
+        "n": 1,
+        "of": 1
+      },
+      "text": "Pokažeš ga salonu u kvartu. I eto ti prvog klijenta."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "smug",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "ton": "excited",
+      "text": "Napiši BOT u DM i šaljem ti cijeli plan. Ajde, jebote, kreni."
+    }
+  ]
+}

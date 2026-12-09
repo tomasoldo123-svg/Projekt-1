@@ -1,0 +1,193 @@
+{
+  "naziv": "p4-odabran (en)",
+  "titlovi": "rijec",
+  "glazba": "glazba/lofi-pozadina.mp3",
+  "glazbaGlasnoca": 0.16,
+  "ctaHandle": "@perica.i.claude",
+  "glas": {
+    "ime": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v3",
+    "voice": {
+      "stability": 0,
+      "similarity_boost": 0.85
+    },
+    "tempo": 1.06,
+    "jezik": "en"
+  },
+  "izgovor": {
+    "BOT": "bot"
+  },
+  "ctaTekst": "COMMENT <b>BOT</b>",
+  "segments": [
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "medium",
+      "mood": "neutral",
+      "gesture": "phone",
+      "ton": "calm",
+      "title": {
+        "lines": [
+          "THIS VIDEO IS",
+          "NOT RANDOM"
+        ],
+        "hl": [
+          "SLUČAJAN",
+          "RANDOM"
+        ]
+      },
+      "text": "You're about to become the guy who works when he wants, from wherever he wants, and never says thank you, boss, again."
+    },
+    {
+      "scene": "lambo",
+      "shot": "auto",
+      "mood": "smug",
+      "text": "The guy who drives his dream car."
+    },
+    {
+      "scene": "dubai",
+      "shot": "wide",
+      "mood": "happy",
+      "novac": true,
+      "text": "The first one in his family to break that fucking cycle."
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "portrait",
+      "mood": "smug",
+      "ton": "whispers",
+      "text": "And you know how I know it's going to be you?"
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "portrait",
+      "mood": "shock",
+      "ton": "excited",
+      "text": "Because you still haven't skipped this video."
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "medium",
+      "mood": "neutral",
+      "gesture": "phone",
+      "tag": "3 AM · STILL SCROLLING",
+      "text": "TikTok doesn't show this to just anyone. It picked you."
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "close",
+      "mood": "bored",
+      "gesture": "phone",
+      "text": "Which means you've been looking for a way out at night, while everyone else sleeps."
+    },
+    {
+      "scene": "locker",
+      "shot": "medium",
+      "mood": "angry",
+      "ton": "angry",
+      "text": "You weren't built to spend eight hours a day paying for someone else's yacht, goddammit."
+    },
+    {
+      "scene": "room",
+      "likovi": {
+        "pericaHome": [
+          0.3,
+          0,
+          2.3,
+          -0.15
+        ]
+      },
+      "shot": "portrait",
+      "mood": "smug",
+      "ton": "calm",
+      "text": "You're just missing a starting point. The only difference between you and me is that I started."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "neutral",
+      "gesture": "type",
+      "phone": {
+        "type": "chat",
+        "prompt": "Build a bot that answers messages for a hair salon.",
+        "answer": "Sure! The bot reads messages, offers free slots and replies in seconds…"
+      },
+      "text": "So here it is: Claude. An AI that writes bots for real businesses."
+    },
+    {
+      "scene": "room",
+      "shot": "over",
+      "mood": "happy",
+      "gesture": "type",
+      "phone": {
+        "type": "code"
+      },
+      "text": "A bot that answers messages and works while you sleep."
+    },
+    {
+      "scene": "salon",
+      "shot": "medium",
+      "mood": "happy",
+      "otherMood": "happy",
+      "card": {
+        "label": "STEP 1",
+        "title": "FIRST CLIENT",
+        "sub": "the salon next door",
+        "n": 1,
+        "of": 1
+      },
+      "text": "You show it to a salon down the street. And that is your first client."
+    },
+    {
+      "scene": "kitchen",
+      "shot": "close",
+      "mood": "smug",
+      "gesture": "point",
+      "cta": true,
+      "hl": [
+        "BOT"
+      ],
+      "ton": "excited",
+      "text": "Comment BOT and I'll send you the whole plan. Come on, fucking start."
+    }
+  ]
+}

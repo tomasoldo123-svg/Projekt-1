@@ -69,3 +69,9 @@ P2 "Tagaj frenda koji bi povraćao na jahti 🤢" / "Tag a friend who'd puke on 
 - **LARP 6 – Perica reagira na bogataše.** "Madrac iz Lidla vs hrpa novca 💀 Napiši mi BOT u DM 📩" · Prikvači: "Šta je tebi najbolnije? 👇"
 - **LARP 7 – Tvoj dan vs njihov dan.** "Koji si ti, gornji ili donji? 😅 Napiši mi BOT u DM 📩" · Prikvači: "Gore ili dolje? 👇"
 - **LARP 8 – Ocijeni ovaj život.** "Napiši svoju ocjenu u komentar 👇 Za bota – BOT u DM 📩" (video sam traži komentare → algoritam to voli)
+
+## P4 – "Ovaj video nije slučajan" (format po uzoru na viralni "algoritam te odabrao")
+Opis HR: "Ako ovo gledaš u 3 ujutro – ovo je za tebe. 👀 Napiši mi BOT u DM 📩"
+Caption EN: "If you're watching this at 3am – this one's for you. 👀 Comment BOT 📩"
+Prikvačeni komentar: "Koliko je sati kod tebe? 👇" / "What time is it where you are? 👇"
+Napomena: na EN verziji CTA je "Comment BOT" – odgovaraj u DM svima koji komentiraju.
