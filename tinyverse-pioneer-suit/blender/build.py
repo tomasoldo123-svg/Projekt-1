@@ -1,0 +1,174 @@
+"""Build the Pioneer Suit: model -> name -> export FBX/GLB -> write the Roblox manifest.
+
+Usage (Blender as a Python module, `pip install bpy`):
+    python build.py            # writes ../assets and ../roblox/src/.../PioneerManifest.luau
+
+Or from a Blender install:
+    blender -b -P build.py
+
+Outputs
+  assets/meshes/<Item>.fbx       one FBX per equippable item, one mesh per (body part, role)
+  assets/meshes/<Item>.glb       the same, as glTF binary (for web previews / other DCCs)
+  assets/PioneerSuit.blend       the authoring scene (Blender space)
+  roblox/.../PioneerManifest.luau  offsets, sizes, materials and tints for the runtime assembler
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+
+import bpy
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+import geo  # noqa: E402
+import suit  # noqa: E402
+
+ROOT = os.path.normpath(os.path.join(HERE, ".."))
+MESH_DIR = os.path.join(ROOT, "assets", "meshes")
+MANIFEST = os.path.join(ROOT, "roblox", "src", "ReplicatedStorage", "TinyverseSuit", "PioneerManifest.luau")
+
+
+def merge_groups(groups):
+    """One mesh per (material, tint) per body part: fewer MeshParts, same look."""
+    buckets = {}
+    order = []
+    for g in groups:
+        key = (g.material, g.tint)
+        if key not in buckets:
+            buckets[key] = []
+            order.append(key)
+        buckets[key].append(g)
+    out = []
+    for key in order:
+        gs = buckets[key]
+        if len(gs) == 1:
+            out.append(gs[0])
+            continue
+        role = gs[0].role
+        obj = geo.join([g.obj for g in gs], role)
+        out.append(suit.Group(role, key[0], key[1], obj))
+    return out
+
+
+def reset():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+
+
+def build():
+    reset()
+    items = suit.build_all()
+    manifest = {"items": {}, "attachments": [], "baseSizes": suit.BASE_SIZES}
+    exported = {}
+    for item_id, item in items.items():
+        meshes = []
+        objs = []
+        for part, groups in item["parts"].items():
+            groups = merge_groups(groups)
+            for g in groups:
+                name = f"{item_id}__{part}__{g.role}"
+                o = g.obj
+                o.name = name
+                o.data.name = name
+                c, s = geo.bbox(o)
+                meshes.append({
+                    "name": name, "part": part, "role": g.role, "material": g.material, "tint": g.tint,
+                    "offset": [round(float(v), 4) for v in c], "size": [round(float(v), 4) for v in s],
+                    "tris": geo.tri_count(o),
+                })
+                objs.append(o)
+        manifest["items"][item_id] = {"category": item["category"], "meshes": meshes}
+        exported[item_id] = objs
+    for name, part, pos, rot in suit.ATTACHMENTS:
+        manifest["attachments"].append({"name": name, "part": part, "position": list(pos), "rotation": list(rot)})
+
+    # Convert Roblox space -> Blender space for export (the exporter maps it back to Y-up, -Z forward)
+    for objs in exported.values():
+        for o in objs:
+            o.data.transform(geo.RB_TO_BL)
+            o.data.update()
+
+    os.makedirs(MESH_DIR, exist_ok=True)
+    for item_id, objs in exported.items():
+        for o in bpy.context.view_layer.objects:
+            o.select_set(o in objs)
+        bpy.context.view_layer.objects.active = objs[0]
+        bpy.ops.export_scene.fbx(
+            filepath=os.path.join(MESH_DIR, f"{item_id}.fbx"), use_selection=True, object_types={'MESH'},
+            axis_forward='-Z', axis_up='Y', apply_unit_scale=True, apply_scale_options='FBX_SCALE_ALL',
+            global_scale=1.0, mesh_smooth_type='OFF', use_mesh_modifiers=True, add_leaf_bones=False,
+            bake_anim=False, path_mode='STRIP', use_custom_props=False)
+        bpy.ops.export_scene.gltf(
+            filepath=os.path.join(MESH_DIR, f"{item_id}.glb"), use_selection=True, export_format='GLB',
+            export_yup=True, export_apply=True, export_materials='NONE', export_animations=False)
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, "assets", "PioneerSuit.blend"), compress=True)
+    write_manifest(manifest)
+    with open(os.path.join(ROOT, "assets", "manifest.json"), "w") as f:
+        json.dump(manifest, f, indent=1)
+    total = sum(m["tris"] for it in manifest["items"].values() for m in it["meshes"])
+    count = sum(len(it["meshes"]) for it in manifest["items"].values())
+    print(f"[pioneer] {count} meshes, {total} triangles")
+    for item_id, it in manifest["items"].items():
+        print(f"  {item_id:24s} {len(it['meshes']):3d} meshes {sum(m['tris'] for m in it['meshes']):6d} tris")
+    return manifest
+
+
+def v3(v):
+    return f"Vector3.new({v[0]:g}, {v[1]:g}, {v[2]:g})"
+
+
+def lua_str(s):
+    return "nil" if s is None else json.dumps(s)
+
+
+def write_manifest(m):
+    L = []
+    L.append("--!strict")
+    L.append("-- GENERATED by tinyverse-pioneer-suit/blender/build.py. Do not edit by hand; re-run the build.")
+    L.append("-- Offsets/sizes are in the local space of the R15 part named by `part`, for the classic")
+    L.append("-- R15 part sizes in `baseSizes`. SuitAssembler rescales them to the avatar's real part sizes.")
+    L.append("")
+    L.append("export type MeshEntry = {")
+    L.append("\tname: string, part: string, role: string, material: string, tint: string?,")
+    L.append("\toffset: Vector3, size: Vector3, tris: number,")
+    L.append("}")
+    L.append("export type ItemEntry = { category: string, meshes: { MeshEntry } }")
+    L.append("export type AttachmentEntry = { name: string, part: string, position: Vector3, rotation: Vector3 }")
+    L.append("")
+    L.append("local Manifest = {}")
+    L.append("")
+    L.append("Manifest.baseSizes = {")
+    for k, v in m["baseSizes"].items():
+        L.append(f"\t{k} = {v3(v)},")
+    L.append("} :: { [string]: Vector3 }")
+    L.append("")
+    L.append("Manifest.items = {")
+    for item_id, it in m["items"].items():
+        L.append(f"\t{item_id} = {{")
+        L.append(f"\t\tcategory = {lua_str(it['category'])},")
+        L.append("\t\tmeshes = {")
+        for e in it["meshes"]:
+            L.append(f"\t\t\t{{ name = {lua_str(e['name'])}, part = {lua_str(e['part'])}, role = {lua_str(e['role'])}, "
+                     f"material = {lua_str(e['material'])}, tint = {lua_str(e['tint'])}, offset = {v3(e['offset'])}, "
+                     f"size = {v3(e['size'])}, tris = {e['tris']} }},")
+        L.append("\t\t},")
+        L.append("\t},")
+    L.append("} :: { [string]: ItemEntry }")
+    L.append("")
+    L.append("Manifest.attachments = {")
+    for a in m["attachments"]:
+        L.append(f"\t{{ name = {lua_str(a['name'])}, part = {lua_str(a['part'])}, position = {v3(a['position'])}, "
+                 f"rotation = {v3(a['rotation'])} }},")
+    L.append("} :: { AttachmentEntry }")
+    L.append("")
+    L.append("return Manifest")
+    os.makedirs(os.path.dirname(MANIFEST), exist_ok=True)
+    with open(MANIFEST, "w") as f:
+        f.write("\n".join(L) + "\n")
+
+
+if __name__ == "__main__":
+    build()

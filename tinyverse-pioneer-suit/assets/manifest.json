@@ -1,0 +1,1956 @@
+{
+ "items": {
+  "Pioneer_Helmet": {
+   "category": "Helmet",
+   "meshes": [
+    {
+     "name": "Pioneer_Helmet__Head__Shell",
+     "part": "Head",
+     "role": "Shell",
+     "material": "Panel",
+     "tint": "primary",
+     "offset": [
+      0.0,
+      0.2007,
+      0.0517
+     ],
+     "size": [
+      1.5,
+      1.3186,
+      1.4365
+     ],
+     "tris": 3820
+    },
+    {
+     "name": "Pioneer_Helmet__Head__Frame",
+     "part": "Head",
+     "role": "Frame",
+     "material": "Titanium",
+     "tint": null,
+     "offset": [
+      0.0,
+      0.029,
+      -0.0639
+     ],
+     "size": [
+      1.6,
+      1.0353,
+      1.342
+     ],
+     "tris": 1952
+    },
+    {
+     "name": "Pioneer_Helmet__Head__Visor",
+     "part": "Head",
+     "role": "Visor",
+     "material": "Glass",
+     "tint": "visor",
+     "offset": [
+      0.0,
+      0.0951,
+      -0.5864
+     ],
+     "size": [
+      1.2826,
+      0.765,
+      0.4156
+     ],
+     "tris": 1096
+    },
+    {
+     "name": "Pioneer_Helmet__Head__Seal",
+     "part": "Head",
+     "role": "Seal",
+     "material": "Rubber",
+     "tint": null,
+     "offset": [
+      0.0,
+      -0.4928,
+      0.0
+     ],
+     "size": [
+      1.1179,
+      0.1084,
+      1.1414
+     ],
+     "tris": 480
+    },
+    {
+     "name": "Pioneer_Helmet__Head__Modules",
+     "part": "Head",
+     "role": "Modules",
+     "material": "Composite",
+     "tint": null,
+     "offset": [
+      0.0,
+      -0.02,
+      0.1
+     ],
+     "size": [
+      1.5786,
+      0.2,
+      0.2589
+     ],
+     "tris": 376
+    },
+    {
+     "name": "Pioneer_Helmet__Head__Dorsal",
+     "part": "Head",
+     "role": "Dorsal",
+     "material": "Panel",
+     "tint": "secondary",
+     "offset": [
+      0.0,
+      0.5721,
+      0.3357
+     ],
+     "size": [
+      0.22,
+      0.6757,
+      1.0104
+     ],
+     "tris": 456
+    },
+    {
+     "name": "Pioneer_Helmet__Head__Stripe",
+     "part": "Head",
+     "role": "Stripe",
+     "material": "Accent",
+     "tint": "accent",
+     "offset": [
+      0.0,
+      0.3622,
+      -0.0158
+     ],
+     "size": [
+      1.5008,
+      0.9717,
+      1.2172
+     ],
+     "tris": 520
+    },
+    {
+     "name": "Pioneer_Helmet__Head__Indicators",
+     "part": "Head",
+     "role": "Indicators",
+     "material": "Neon",
+     "tint": "lamp",
+     "offset": [
+      0.0,
+      -0.015,
+      0.135
+     ],
+     "size": [
+      1.58,
+      0.17,
+      0.14
+     ],
+     "tris": 752
+    }
+   ]
+  },
+  "Pioneer_Suit": {
+   "category": "Suit",
+   "meshes": [
+    {
+     "name": "Pioneer_Suit__UpperTorso__Suit",
+     "part": "UpperTorso",
+     "role": "Suit",
+     "material": "Fabric",
+     "tint": "primary",
+     "offset": [
+      -0.0024,
+      -0.04,
+      -0.0285
+     ],
+     "size": [
+      1.76,
+      1.64,
+      0.9
+     ],
+     "tris": 1044
+    },
+    {
+     "name": "Pioneer_Suit__UpperTorso__Plates",
+     "part": "UpperTorso",
+     "role": "Plates",
+     "material": "Panel",
+     "tint": "secondary",
+     "offset": [
+      0.0,
+      0.4484,
+      -0.0142
+     ],
+     "size": [
+      1.9859,
+      0.7885,
+      1.0262
+     ],
+     "tris": 2024
+    },
+    {
+     "name": "Pioneer_Suit__UpperTorso__Flex",
+     "part": "UpperTorso",
+     "role": "Flex",
+     "material": "Rubber",
+     "tint": null,
+     "offset": [
+      0.0,
+      -0.1537,
+      -0.03
+     ],
+     "size": [
+      1.6812,
+      0.7019,
+      0.3003
+     ],
+     "tris": 464
+    },
+    {
+     "name": "Pioneer_Suit__UpperTorso__Metal",
+     "part": "UpperTorso",
+     "role": "Metal",
+     "material": "Titanium",
+     "tint": null,
+     "offset": [
+      0.0,
+      0.7695,
+      0.0006
+     ],
+     "size": [
+      1.094,
+      0.1549,
+      0.9201
+     ],
+     "tris": 1112
+    },
+    {
+     "name": "Pioneer_Suit__UpperTorso__Accent",
+     "part": "UpperTorso",
+     "role": "Accent",
+     "material": "Accent",
+     "tint": "accent",
+     "offset": [
+      0.2029,
+      0.4548,
+      -0.3703
+     ],
+     "size": [
+      1.2027,
+      0.7334,
+      0.0896
+     ],
+     "tris": 436
+    },
+    {
+     "name": "Pioneer_Suit__UpperTorso__Indicators",
+     "part": "UpperTorso",
+     "role": "Indicators",
+     "material": "Neon",
+     "tint": "lamp",
+     "offset": [
+      0.25,
+      0.4,
+      -0.539
+     ],
+     "size": [
+      0.1372,
+      0.0245,
+      0.0373
+     ],
+     "tris": 564
+    },
+    {
+     "name": "Pioneer_Suit__UpperTorso__Emblem",
+     "part": "UpperTorso",
+     "role": "Emblem",
+     "material": "Emblem",
+     "tint": "emblem",
+     "offset": [
+      -0.4873,
+      0.2508,
+      -0.4598
+     ],
+     "size": [
+      0.4172,
+      0.2567,
+      0.1008
+     ],
+     "tris": 20
+    },
+    {
+     "name": "Pioneer_Suit__LowerTorso__Suit",
+     "part": "LowerTorso",
+     "role": "Suit",
+     "material": "Fabric",
+     "tint": "primary",
+     "offset": [
+      -0.0013,
+      -0.04,
+      0.0121
+     ],
+     "size": [
+      1.2,
+      0.76,
+      0.78
+     ],
+     "tris": 612
+    },
+    {
+     "name": "Pioneer_Suit__LowerTorso__Belt",
+     "part": "LowerTorso",
+     "role": "Belt",
+     "material": "Rubber",
+     "tint": null,
+     "offset": [
+      0.0,
+      0.0233,
+      0.0088
+     ],
+     "size": [
+      1.3185,
+      0.1666,
+      0.8805
+     ],
+     "tris": 384
+    },
+    {
+     "name": "Pioneer_Suit__LowerTorso__Metal",
+     "part": "LowerTorso",
+     "role": "Metal",
+     "material": "Titanium",
+     "tint": null,
+     "offset": [
+      0.0,
+      0.02,
+      -0.3621
+     ],
+     "size": [
+      1.179,
+      0.2,
+      0.2657
+     ],
+     "tris": 564
+    },
+    {
+     "name": "Pioneer_Suit__LowerTorso__BuckleCore",
+     "part": "LowerTorso",
+     "role": "BuckleCore",
+     "material": "Composite",
+     "tint": null,
+     "offset": [
+      0.0,
+      0.02,
+      -0.495
+     ],
+     "size": [
+      0.12,
+      0.07,
+      0.03
+     ],
+     "tris": 188
+    },
+    {
+     "name": "Pioneer_Suit__LowerTorso__Pouches",
+     "part": "LowerTorso",
+     "role": "Pouches",
+     "material": "Fabric",
+     "tint": "secondary",
+     "offset": [
+      -0.0,
+      -0.0145,
+      0.2688
+     ],
+     "size": [
+      1.3985,
+      0.291,
+      0.5625
+     ],
+     "tris": 940
+    },
+    {
+     "name": "Pioneer_Suit__LowerTorso__Accent",
+     "part": "LowerTorso",
+     "role": "Accent",
+     "material": "Accent",
+     "tint": "accent",
+     "offset": [
+      0.0,
+      0.07,
+      0.04
+     ],
+     "size": [
+      1.2466,
+      0.07,
+      0.0497
+     ],
+     "tris": 376
+    },
+    {
+     "name": "Pioneer_Suit__RightUpperArm__Suit",
+     "part": "RightUpperArm",
+     "role": "Suit",
+     "material": "Fabric",
+     "tint": "primary",
+     "offset": [
+      -0.3593,
+      0.16,
+      0.0006
+     ],
+     "size": [
+      0.51,
+      0.84,
+      0.5
+     ],
+     "tris": 480
+    },
+    {
+     "name": "Pioneer_Suit__RightUpperArm__Flex",
+     "part": "RightUpperArm",
+     "role": "Flex",
+     "material": "Rubber",
+     "tint": null,
+     "offset": [
+      -0.36,
+      -0.334,
+      0.0
+     ],
+     "size": [
+      0.412,
+      0.3786,
+      0.4244
+     ],
+     "tris": 640
+    },
+    {
+     "name": "Pioneer_Suit__RightUpperArm__Plates",
+     "part": "RightUpperArm",
+     "role": "Plates",
+     "material": "Panel",
+     "tint": "secondary",
+     "offset": [
+      -0.1855,
+      0.3439,
+      0.0
+     ],
+     "size": [
+      0.3301,
+      0.5253,
+      0.6592
+     ],
+     "tris": 1356
+    },
+    {
+     "name": "Pioneer_Suit__RightUpperArm__Accent",
+     "part": "RightUpperArm",
+     "role": "Accent",
+     "material": "Accent",
+     "tint": "accent",
+     "offset": [
+      -0.079,
+      0.4682,
+      0.0
+     ],
+     "size": [
+      0.0611,
+      0.0583,
+      0.2149
+     ],
+     "tris": 80
+    },
+    {
+     "name": "Pioneer_Suit__RightUpperArm__Metal",
+     "part": "RightUpperArm",
+     "role": "Metal",
+     "material": "Titanium",
+     "tint": null,
+     "offset": [
+      -0.36,
+      -0.19,
+      0.0
+     ],
+     "size": [
+      0.492,
+      0.0346,
+      0.492
+     ],
+     "tris": 384
+    },
+    {
+     "name": "Pioneer_Suit__LeftUpperArm__Suit",
+     "part": "LeftUpperArm",
+     "role": "Suit",
+     "material": "Fabric",
+     "tint": "primary",
+     "offset": [
+      0.3593,
+      0.16,
+      0.0006
+     ],
+     "size": [
+      0.51,
+      0.84,
+      0.5
+     ],
+     "tris": 480
+    },
+    {
+     "name": "Pioneer_Suit__LeftUpperArm__Flex",
+     "part": "LeftUpperArm",
+     "role": "Flex",
+     "material": "Rubber",
+     "tint": null,
+     "offset": [
+      0.36,
+      -0.334,
+      0.0
+     ],
+     "size": [
+      0.412,
+      0.3786,
+      0.4244
+     ],
+     "tris": 640
+    },
+    {
+     "name": "Pioneer_Suit__LeftUpperArm__Plates",
+     "part": "LeftUpperArm",
+     "role": "Plates",
+     "material": "Panel",
+     "tint": "secondary",
+     "offset": [
+      0.1855,
+      0.3439,
+      0.0
+     ],
+     "size": [
+      0.3301,
+      0.5253,
+      0.6592
+     ],
+     "tris": 1356
+    },
+    {
+     "name": "Pioneer_Suit__LeftUpperArm__Accent",
+     "part": "LeftUpperArm",
+     "role": "Accent",
+     "material": "Accent",
+     "tint": "accent",
+     "offset": [
+      0.079,
+      0.4682,
+      0.0
+     ],
+     "size": [
+      0.0611,
+      0.0583,
+      0.2149
+     ],
+     "tris": 80
+    },
+    {
+     "name": "Pioneer_Suit__LeftUpperArm__Metal",
+     "part": "LeftUpperArm",
+     "role": "Metal",
+     "material": "Titanium",
+     "tint": null,
+     "offset": [
+      0.36,
+      -0.19,
+      0.0
+     ],
+     "size": [
+      0.492,
+      0.0346,
+      0.492
+     ],
+     "tris": 384
+    },
+    {
+     "name": "Pioneer_Suit__LeftUpperArm__Emblem",
+     "part": "LeftUpperArm",
+     "role": "Emblem",
+     "material": "Emblem",
+     "tint": "emblem",
+     "offset": [
+      0.1441,
+      -0.05,
+      0.0
+     ],
+     "size": [
+      0.0495,
+      0.22,
+      0.2791
+     ],
+     "tris": 20
+    },
+    {
+     "name": "Pioneer_Suit__RightLowerArm__Suit",
+     "part": "RightLowerArm",
+     "role": "Suit",
+     "material": "Fabric",
+     "tint": "primary",
+     "offset": [
+      -0.3607,
+      -0.15,
+      0.0007
+     ],
+     "size": [
+      0.428,
+      0.74,
+      0.456
+     ],
+     "tris": 384
+    },
+    {
+     "name": "Pioneer_Suit__RightLowerArm__Metal",
+     "part": "RightLowerArm",
+     "role": "Metal",
+     "material": "Titanium",
+     "tint": null,
+     "offset": [
+      -0.36,
+      -0.47,
+      0.0
+     ],
+     "size": [
+      0.38,
+      0.06,
+      0.4066
+     ],
+     "tris": 512
+    },
+    {
+     "name": "Pioneer_Suit__RightLowerArm__Plates",
+     "part": "RightLowerArm",
+     "role": "Plates",
+     "material": "Panel",
+     "tint": "secondary",
+     "offset": [
+      -0.1785,
+      -0.0618,
+      0.0
+     ],
+     "size": [
+      0.1805,
+      0.5635,
+      0.4876
+     ],
+     "tris": 344
+    },
+    {
+     "name": "Pioneer_Suit__RightLowerArm__Accent",
+     "part": "RightLowerArm",
+     "role": "Accent",
+     "material": "Accent",
+     "tint": "accent",
+     "offset": [
+      -0.1598,
+      -0.0483,
+      -0.1142
+     ],
+     "size": [
+      0.0834,
+      0.5153,
+      0.1341
+     ],
+     "tris": 60
+    },
+    {
+     "name": "Pioneer_Suit__RightLowerArm__Straps",
+     "part": "RightLowerArm",
+     "role": "Straps",
+     "material": "Rubber",
+     "tint": null,
+     "offset": [
+      -0.36,
+      -0.081,
+      0.0
+     ],
+     "size": [
+      0.4367,
+      0.6021,
+      0.4614
+     ],
+     "tris": 224
+    },
+    {
+     "name": "Pioneer_Suit__LeftLowerArm__Suit",
+     "part": "LeftLowerArm",
+     "role": "Suit",
+     "material": "Fabric",
+     "tint": "primary",
+     "offset": [
+      0.3607,
+      -0.15,
+      0.0007
+     ],
+     "size": [
+      0.428,
+      0.74,
+      0.456
+     ],
+     "tris": 384
+    },
+    {
+     "name": "Pioneer_Suit__LeftLowerArm__Metal",
+     "part": "LeftLowerArm",
+     "role": "Metal",
+     "material": "Titanium",
+     "tint": null,
+     "offset": [
+      0.36,
+      -0.47,
+      0.0
+     ],
+     "size": [
+      0.38,
+      0.06,
+      0.4066
+     ],
+     "tris": 512
+    },
+    {
+     "name": "Pioneer_Suit__RightUpperLeg__Suit",
+     "part": "RightUpperLeg",
+     "role": "Suit",
+     "material": "Fabric",
+     "tint": "primary",
+     "offset": [
+      -0.119,
+      0.05,
+      -0.0119
+     ],
+     "size": [
+      0.57,
+      1.14,
+      0.6609
+     ],
+     "tris": 672
+    },
+    {
+     "name": "Pioneer_Suit__RightUpperLeg__Accent",
+     "part": "RightUpperLeg",
+     "role": "Accent",
+     "material": "Accent",
+     "tint": "accent",
+     "offset": [
+      0.1304,
+      0.0444,
+      -0.013
+     ],
+     "size": [
+      0.0964,
+      1.0111,
+      0.0851
+     ],
+     "tris": 68
+    },
+    {
+     "name": "Pioneer_Suit__LeftUpperLeg__Suit",
+     "part": "LeftUpperLeg",
+     "role": "Suit",
+     "material": "Fabric",
+     "tint": "primary",
+     "offset": [
+      0.119,
+      0.05,
+      -0.0119
+     ],
+     "size": [
+      0.57,
+      1.14,
+      0.6609
+     ],
+     "tris": 672
+    },
+    {
+     "name": "Pioneer_Suit__LeftUpperLeg__Accent",
+     "part": "LeftUpperLeg",
+     "role": "Accent",
+     "material": "Accent",
+     "tint": "accent",
+     "offset": [
+      -0.1304,
+      0.0444,
+      -0.013
+     ],
+     "size": [
+      0.0964,
+      1.0111,
+      0.0851
+     ],
+     "tris": 68
+    },
+    {
+     "name": "Pioneer_Suit__RightLowerLeg__Suit",
+     "part": "RightLowerLeg",
+     "role": "Suit",
+     "material": "Fabric",
+     "tint": "primary",
+     "offset": [
+      -0.1211,
+      -0.05,
+      0.0139
+     ],
+     "size": [
+      0.42,
+      1.02,
+      0.4798
+     ],
+     "tris": 504
+    },
+    {
+     "name": "Pioneer_Suit__RightLowerLeg__Plates",
+     "part": "RightLowerLeg",
+     "role": "Plates",
+     "material": "Panel",
+     "tint": "secondary",
+     "offset": [
+      -0.12,
+      0.1275,
+      -0.191
+     ],
+     "size": [
+      0.4341,
+      0.6985,
+      0.2065
+     ],
+     "tris": 1156
+    },
+    {
+     "name": "Pioneer_Suit__RightLowerLeg__Accent",
+     "part": "RightLowerLeg",
+     "role": "Accent",
+     "material": "Accent",
+     "tint": "accent",
+     "offset": [
+      -0.12,
+      0.2378,
+      -0.277
+     ],
+     "size": [
+      0.3169,
+      0.0349,
+      0.0669
+     ],
+     "tris": 104
+    },
+    {
+     "name": "Pioneer_Suit__RightLowerLeg__Flex",
+     "part": "RightLowerLeg",
+     "role": "Flex",
+     "material": "Rubber",
+     "tint": null,
+     "offset": [
+      -0.12,
+      0.294,
+      0.0274
+     ],
+     "size": [
+      0.4412,
+      0.3786,
+      0.4348
+     ],
+     "tris": 720
+    },
+    {
+     "name": "Pioneer_Suit__LeftLowerLeg__Suit",
+     "part": "LeftLowerLeg",
+     "role": "Suit",
+     "material": "Fabric",
+     "tint": "primary",
+     "offset": [
+      0.1211,
+      -0.05,
+      0.0139
+     ],
+     "size": [
+      0.42,
+      1.02,
+      0.4798
+     ],
+     "tris": 504
+    },
+    {
+     "name": "Pioneer_Suit__LeftLowerLeg__Plates",
+     "part": "LeftLowerLeg",
+     "role": "Plates",
+     "material": "Panel",
+     "tint": "secondary",
+     "offset": [
+      0.12,
+      0.1275,
+      -0.191
+     ],
+     "size": [
+      0.4341,
+      0.6985,
+      0.2065
+     ],
+     "tris": 1156
+    },
+    {
+     "name": "Pioneer_Suit__LeftLowerLeg__Accent",
+     "part": "LeftLowerLeg",
+     "role": "Accent",
+     "material": "Accent",
+     "tint": "accent",
+     "offset": [
+      0.12,
+      0.2378,
+      -0.277
+     ],
+     "size": [
+      0.3169,
+      0.0349,
+      0.0669
+     ],
+     "tris": 104
+    },
+    {
+     "name": "Pioneer_Suit__LeftLowerLeg__Flex",
+     "part": "LeftLowerLeg",
+     "role": "Flex",
+     "material": "Rubber",
+     "tint": null,
+     "offset": [
+      0.12,
+      0.294,
+      0.0274
+     ],
+     "size": [
+      0.4412,
+      0.3786,
+      0.4348
+     ],
+     "tris": 720
+    }
+   ]
+  },
+  "Pioneer_WristComputer": {
+   "category": "WristComputer",
+   "meshes": [
+    {
+     "name": "Pioneer_WristComputer__LeftLowerArm__Body",
+     "part": "LeftLowerArm",
+     "role": "Body",
+     "material": "Composite",
+     "tint": null,
+     "offset": [
+      0.1575,
+      -0.1,
+      0.0
+     ],
+     "size": [
+      0.105,
+      0.5,
+      0.34
+     ],
+     "tris": 376
+    },
+    {
+     "name": "Pioneer_WristComputer__LeftLowerArm__Bezel",
+     "part": "LeftLowerArm",
+     "role": "Bezel",
+     "material": "Panel",
+     "tint": "secondary",
+     "offset": [
+      0.1,
+      -0.1,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.4,
+      0.26
+     ],
+     "tris": 188
+    },
+    {
+     "name": "Pioneer_WristComputer__LeftLowerArm__Screen",
+     "part": "LeftLowerArm",
+     "role": "Screen",
+     "material": "Neon",
+     "tint": "screen",
+     "offset": [
+      0.084,
+      -0.1,
+      0.0
+     ],
+     "size": [
+      0.008,
+      0.33,
+      0.21
+     ],
+     "tris": 12
+    },
+    {
+     "name": "Pioneer_WristComputer__LeftLowerArm__Metal",
+     "part": "LeftLowerArm",
+     "role": "Metal",
+     "material": "Titanium",
+     "tint": null,
+     "offset": [
+      0.1385,
+      -0.046,
+      -0.0675
+     ],
+     "size": [
+      0.057,
+      0.552,
+      0.215
+     ],
+     "tris": 608
+    },
+    {
+     "name": "Pioneer_WristComputer__LeftLowerArm__Accent",
+     "part": "LeftLowerArm",
+     "role": "Accent",
+     "material": "Accent",
+     "tint": "accent",
+     "offset": [
+      0.145,
+      0.08,
+      0.165
+     ],
+     "size": [
+      0.06,
+      0.06,
+      0.03
+     ],
+     "tris": 188
+    },
+    {
+     "name": "Pioneer_WristComputer__LeftLowerArm__Straps",
+     "part": "LeftLowerArm",
+     "role": "Straps",
+     "material": "Rubber",
+     "tint": null,
+     "offset": [
+      0.36,
+      -0.095,
+      0.0
+     ],
+     "size": [
+      0.4002,
+      0.41,
+      0.4302
+     ],
+     "tris": 448
+    }
+   ]
+  },
+  "Pioneer_Gloves": {
+   "category": "Gloves",
+   "meshes": [
+    {
+     "name": "Pioneer_Gloves__RightHand__Glove",
+     "part": "RightHand",
+     "role": "Glove",
+     "material": "Fabric",
+     "tint": "secondary",
+     "offset": [
+      -0.3696,
+      -0.1802,
+      -0.039
+     ],
+     "size": [
+      0.3492,
+      0.8403,
+      0.542
+     ],
+     "tris": 1404
+    },
+    {
+     "name": "Pioneer_Gloves__RightHand__Plates",
+     "part": "RightHand",
+     "role": "Plates",
+     "material": "Panel",
+     "tint": "secondary",
+     "offset": [
+      -0.262,
+      -0.19,
+      0.0
+     ],
+     "size": [
+      0.0673,
+      0.22,
+      0.4704
+     ],
+     "tris": 292
+    },
+    {
+     "name": "Pioneer_Gloves__RightHand__Grip",
+     "part": "RightHand",
+     "role": "Grip",
+     "material": "Rubber",
+     "tint": null,
+     "offset": [
+      -0.4818,
+      -0.15,
+      0.0
+     ],
+     "size": [
+      0.0596,
+      0.26,
+      0.4633
+     ],
+     "tris": 292
+    },
+    {
+     "name": "Pioneer_Gloves__RightHand__Accent",
+     "part": "RightHand",
+     "role": "Accent",
+     "material": "Accent",
+     "tint": "accent",
+     "offset": [
+      -0.36,
+      0.2192,
+      0.0
+     ],
+     "size": [
+      0.4029,
+      0.0809,
+      0.4342
+     ],
+     "tris": 448
+    },
+    {
+     "name": "Pioneer_Gloves__LeftHand__Glove",
+     "part": "LeftHand",
+     "role": "Glove",
+     "material": "Fabric",
+     "tint": "secondary",
+     "offset": [
+      0.3696,
+      -0.1802,
+      -0.039
+     ],
+     "size": [
+      0.3492,
+      0.8403,
+      0.542
+     ],
+     "tris": 1404
+    },
+    {
+     "name": "Pioneer_Gloves__LeftHand__Plates",
+     "part": "LeftHand",
+     "role": "Plates",
+     "material": "Panel",
+     "tint": "secondary",
+     "offset": [
+      0.262,
+      -0.19,
+      0.0
+     ],
+     "size": [
+      0.0673,
+      0.22,
+      0.4704
+     ],
+     "tris": 292
+    },
+    {
+     "name": "Pioneer_Gloves__LeftHand__Grip",
+     "part": "LeftHand",
+     "role": "Grip",
+     "material": "Rubber",
+     "tint": null,
+     "offset": [
+      0.4818,
+      -0.15,
+      0.0
+     ],
+     "size": [
+      0.0596,
+      0.26,
+      0.4633
+     ],
+     "tris": 292
+    },
+    {
+     "name": "Pioneer_Gloves__LeftHand__Accent",
+     "part": "LeftHand",
+     "role": "Accent",
+     "material": "Accent",
+     "tint": "accent",
+     "offset": [
+      0.36,
+      0.2192,
+      0.0
+     ],
+     "size": [
+      0.4029,
+      0.0809,
+      0.4342
+     ],
+     "tris": 448
+    }
+   ]
+  },
+  "Pioneer_Boots": {
+   "category": "Boots",
+   "meshes": [
+    {
+     "name": "Pioneer_Boots__RightFoot__Upper",
+     "part": "RightFoot",
+     "role": "Upper",
+     "material": "Fabric",
+     "tint": "secondary",
+     "offset": [
+      -0.12,
+      0.1742,
+      -0.1275
+     ],
+     "size": [
+      0.41,
+      0.5383,
+      0.855
+     ],
+     "tris": 1056
+    },
+    {
+     "name": "Pioneer_Boots__RightFoot__Sole",
+     "part": "RightFoot",
+     "role": "Sole",
+     "material": "Rubber",
+     "tint": null,
+     "offset": [
+      -0.12,
+      -0.107,
+      -0.135
+     ],
+     "size": [
+      0.4129,
+      0.09,
+      0.91
+     ],
+     "tris": 1248
+    },
+    {
+     "name": "Pioneer_Boots__RightFoot__Caps",
+     "part": "RightFoot",
+     "role": "Caps",
+     "material": "Panel",
+     "tint": "secondary",
+     "offset": [
+      -0.12,
+      0.04,
+      -0.1243
+     ],
+     "size": [
+      0.4432,
+      0.2,
+      0.9088
+     ],
+     "tris": 676
+    },
+    {
+     "name": "Pioneer_Boots__RightFoot__Straps",
+     "part": "RightFoot",
+     "role": "Straps",
+     "material": "Composite",
+     "tint": null,
+     "offset": [
+      -0.12,
+      0.079,
+      -0.245
+     ],
+     "size": [
+      0.41,
+      0.083,
+      0.2495
+     ],
+     "tris": 376
+    },
+    {
+     "name": "Pioneer_Boots__RightFoot__Metal",
+     "part": "RightFoot",
+     "role": "Metal",
+     "material": "Titanium",
+     "tint": null,
+     "offset": [
+      -0.12,
+      0.2222,
+      -0.0582
+     ],
+     "size": [
+      0.476,
+      0.4716,
+      0.64
+     ],
+     "tris": 888
+    },
+    {
+     "name": "Pioneer_Boots__RightFoot__Accent",
+     "part": "RightFoot",
+     "role": "Accent",
+     "material": "Accent",
+     "tint": "accent",
+     "offset": [
+      -0.12,
+      0.36,
+      0.245
+     ],
+     "size": [
+      0.07,
+      0.1204,
+      0.0403
+     ],
+     "tris": 188
+    },
+    {
+     "name": "Pioneer_Boots__LeftFoot__Upper",
+     "part": "LeftFoot",
+     "role": "Upper",
+     "material": "Fabric",
+     "tint": "secondary",
+     "offset": [
+      0.12,
+      0.1742,
+      -0.1275
+     ],
+     "size": [
+      0.41,
+      0.5383,
+      0.855
+     ],
+     "tris": 1056
+    },
+    {
+     "name": "Pioneer_Boots__LeftFoot__Sole",
+     "part": "LeftFoot",
+     "role": "Sole",
+     "material": "Rubber",
+     "tint": null,
+     "offset": [
+      0.12,
+      -0.107,
+      -0.135
+     ],
+     "size": [
+      0.4129,
+      0.09,
+      0.91
+     ],
+     "tris": 1248
+    },
+    {
+     "name": "Pioneer_Boots__LeftFoot__Caps",
+     "part": "LeftFoot",
+     "role": "Caps",
+     "material": "Panel",
+     "tint": "secondary",
+     "offset": [
+      0.12,
+      0.04,
+      -0.1243
+     ],
+     "size": [
+      0.4432,
+      0.2,
+      0.9088
+     ],
+     "tris": 676
+    },
+    {
+     "name": "Pioneer_Boots__LeftFoot__Straps",
+     "part": "LeftFoot",
+     "role": "Straps",
+     "material": "Composite",
+     "tint": null,
+     "offset": [
+      0.12,
+      0.079,
+      -0.245
+     ],
+     "size": [
+      0.41,
+      0.083,
+      0.2495
+     ],
+     "tris": 376
+    },
+    {
+     "name": "Pioneer_Boots__LeftFoot__Metal",
+     "part": "LeftFoot",
+     "role": "Metal",
+     "material": "Titanium",
+     "tint": null,
+     "offset": [
+      0.12,
+      0.2222,
+      -0.0582
+     ],
+     "size": [
+      0.476,
+      0.4716,
+      0.64
+     ],
+     "tris": 888
+    },
+    {
+     "name": "Pioneer_Boots__LeftFoot__Accent",
+     "part": "LeftFoot",
+     "role": "Accent",
+     "material": "Accent",
+     "tint": "accent",
+     "offset": [
+      0.12,
+      0.36,
+      0.245
+     ],
+     "size": [
+      0.07,
+      0.1204,
+      0.0403
+     ],
+     "tris": 188
+    }
+   ]
+  },
+  "Pioneer_Backpack": {
+   "category": "Backpack",
+   "meshes": [
+    {
+     "name": "Pioneer_Backpack__UpperTorso__Chassis",
+     "part": "UpperTorso",
+     "role": "Chassis",
+     "material": "Panel",
+     "tint": "primary",
+     "offset": [
+      0.0,
+      0.14,
+      0.6345
+     ],
+     "size": [
+      1.0111,
+      1.2,
+      0.3091
+     ],
+     "tris": 376
+    },
+    {
+     "name": "Pioneer_Backpack__UpperTorso__Frame",
+     "part": "UpperTorso",
+     "role": "Frame",
+     "material": "Aluminum",
+     "tint": null,
+     "offset": [
+      0.0,
+      0.1046,
+      0.65
+     ],
+     "size": [
+      1.1024,
+      1.1692,
+      0.42
+     ],
+     "tris": 344
+    },
+    {
+     "name": "Pioneer_Backpack__UpperTorso__Tanks",
+     "part": "UpperTorso",
+     "role": "Tanks",
+     "material": "Titanium",
+     "tint": null,
+     "offset": [
+      0.0,
+      0.1037,
+      0.9
+     ],
+     "size": [
+      0.78,
+      0.9275,
+      0.24
+     ],
+     "tris": 1392
+    },
+    {
+     "name": "Pioneer_Backpack__UpperTorso__Accent",
+     "part": "UpperTorso",
+     "role": "Accent",
+     "material": "Accent",
+     "tint": "accent",
+     "offset": [
+      0.0,
+      0.07,
+      0.9
+     ],
+     "size": [
+      0.824,
+      0.496,
+      0.284
+     ],
+     "tris": 640
+    },
+    {
+     "name": "Pioneer_Backpack__UpperTorso__Vents",
+     "part": "UpperTorso",
+     "role": "Vents",
+     "material": "Composite",
+     "tint": null,
+     "offset": [
+      0.0,
+      0.02,
+      0.815
+     ],
+     "size": [
+      0.26,
+      0.7,
+      0.08
+     ],
+     "tris": 260
+    },
+    {
+     "name": "Pioneer_Backpack__UpperTorso__Indicators",
+     "part": "UpperTorso",
+     "role": "Indicators",
+     "material": "Neon",
+     "tint": "lamp",
+     "offset": [
+      0.0,
+      0.25,
+      0.842
+     ],
+     "size": [
+      0.16,
+      0.025,
+      0.02
+     ],
+     "tris": 188
+    },
+    {
+     "name": "Pioneer_Backpack__UpperTorso__Pouch",
+     "part": "UpperTorso",
+     "role": "Pouch",
+     "material": "Fabric",
+     "tint": "secondary",
+     "offset": [
+      0.0,
+      -0.59,
+      0.655
+     ],
+     "size": [
+      0.82,
+      0.26,
+      0.29
+     ],
+     "tris": 376
+    },
+    {
+     "name": "Pioneer_Backpack__UpperTorso__Hoses",
+     "part": "UpperTorso",
+     "role": "Hoses",
+     "material": "Rubber",
+     "tint": null,
+     "offset": [
+      0.0,
+      0.6852,
+      0.6914
+     ],
+     "size": [
+      0.8891,
+      0.3294,
+      0.5173
+     ],
+     "tris": 800
+    },
+    {
+     "name": "Pioneer_Backpack__UpperTorso__Markings",
+     "part": "UpperTorso",
+     "role": "Markings",
+     "material": "Markings",
+     "tint": "markings",
+     "offset": [
+      0.0,
+      0.555,
+      0.797
+     ],
+     "size": [
+      0.36,
+      0.15,
+      0.0
+     ],
+     "tris": 2
+    }
+   ]
+  },
+  "Acc_ShoulderLight": {
+   "category": "Accessory",
+   "meshes": [
+    {
+     "name": "Acc_ShoulderLight__UpperTorso__Housing",
+     "part": "UpperTorso",
+     "role": "Housing",
+     "material": "Composite",
+     "tint": null,
+     "offset": [
+      0.84,
+      0.8038,
+      -0.2
+     ],
+     "size": [
+      0.16,
+      0.1599,
+      0.246
+     ],
+     "tris": 376
+    },
+    {
+     "name": "Acc_ShoulderLight__UpperTorso__Metal",
+     "part": "UpperTorso",
+     "role": "Metal",
+     "material": "Titanium",
+     "tint": null,
+     "offset": [
+      0.84,
+      0.7518,
+      -0.2287
+     ],
+     "size": [
+      0.12,
+      0.1837,
+      0.2374
+     ],
+     "tris": 424
+    },
+    {
+     "name": "Acc_ShoulderLight__UpperTorso__Lens",
+     "part": "UpperTorso",
+     "role": "Lens",
+     "material": "Neon",
+     "tint": "lamp",
+     "offset": [
+      0.84,
+      0.781,
+      -0.342
+     ],
+     "size": [
+      0.092,
+      0.0928,
+      0.0247
+     ],
+     "tris": 76
+    }
+   ]
+  },
+  "Acc_Antenna": {
+   "category": "Accessory",
+   "meshes": [
+    {
+     "name": "Acc_Antenna__UpperTorso__Metal",
+     "part": "UpperTorso",
+     "role": "Metal",
+     "material": "Titanium",
+     "tint": null,
+     "offset": [
+      -0.4,
+      1.055,
+      0.73
+     ],
+     "size": [
+      0.1,
+      0.67,
+      0.1
+     ],
+     "tris": 224
+    },
+    {
+     "name": "Acc_Antenna__UpperTorso__Indicators",
+     "part": "UpperTorso",
+     "role": "Indicators",
+     "material": "Neon",
+     "tint": "lamp",
+     "offset": [
+      -0.4,
+      1.4,
+      0.73
+     ],
+     "size": [
+      0.0418,
+      0.04,
+      0.044
+     ],
+     "tris": 116
+    }
+   ]
+  },
+  "Acc_ThighPouch": {
+   "category": "Accessory",
+   "meshes": [
+    {
+     "name": "Acc_ThighPouch__RightUpperLeg__Pouch",
+     "part": "RightUpperLeg",
+     "role": "Pouch",
+     "material": "Fabric",
+     "tint": "secondary",
+     "offset": [
+      0.1821,
+      0.1305,
+      -0.02
+     ],
+     "size": [
+      0.1282,
+      0.3626,
+      0.29
+     ],
+     "tris": 376
+    },
+    {
+     "name": "Acc_ThighPouch__RightUpperLeg__Metal",
+     "part": "RightUpperLeg",
+     "role": "Metal",
+     "material": "Titanium",
+     "tint": null,
+     "offset": [
+      0.25,
+      0.25,
+      -0.02
+     ],
+     "size": [
+      0.02,
+      0.05,
+      0.05
+     ],
+     "tris": 140
+    }
+   ]
+  }
+ },
+ "attachments": [
+  {
+   "name": "TV_ToolMount_Back",
+   "part": "UpperTorso",
+   "position": [
+    0.0,
+    0.05,
+    0.98
+   ],
+   "rotation": [
+    0,
+    0,
+    35
+   ]
+  },
+  {
+   "name": "TV_ToolMount_PackSide",
+   "part": "UpperTorso",
+   "position": [
+    0.62,
+    0.0,
+    0.66
+   ],
+   "rotation": [
+    0,
+    0,
+    -12
+   ]
+  },
+  {
+   "name": "TV_ToolMount_HipLeft",
+   "part": "LowerTorso",
+   "position": [
+    -0.74,
+    -0.1,
+    0.02
+   ],
+   "rotation": [
+    0,
+    0,
+    8
+   ]
+  },
+  {
+   "name": "TV_ToolMount_HipRight",
+   "part": "LowerTorso",
+   "position": [
+    0.74,
+    -0.1,
+    0.02
+   ],
+   "rotation": [
+    0,
+    0,
+    -8
+   ]
+  },
+  {
+   "name": "TV_ToolMount_Chest",
+   "part": "UpperTorso",
+   "position": [
+    -0.32,
+    0.2,
+    -0.6
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "TV_ShoulderLight",
+   "part": "UpperTorso",
+   "position": [
+    0.84,
+    0.783,
+    -0.36
+   ],
+   "rotation": [
+    -8,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "TV_WristScreen",
+   "part": "LeftLowerArm",
+   "position": [
+    0.07499999999999998,
+    -0.1,
+    0.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "TV_VisorPivot",
+   "part": "Head",
+   "position": [
+    0.0,
+    0.07,
+    0.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "TV_HelmetLamp",
+   "part": "Head",
+   "position": [
+    0.85,
+    -0.08,
+    0.03
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "TV_BackpackStatus",
+   "part": "UpperTorso",
+   "position": [
+    0.0,
+    0.25,
+    0.85
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "TV_DustEmitter",
+   "part": "LowerTorso",
+   "position": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "baseSizes": {
+  "Head": [
+   1.2,
+   1.2,
+   1.2
+  ],
+  "UpperTorso": [
+   2.0,
+   1.6,
+   1.0
+  ],
+  "LowerTorso": [
+   2.0,
+   0.4,
+   1.0
+  ],
+  "RightUpperArm": [
+   1.0,
+   1.169,
+   1.0
+  ],
+  "LeftUpperArm": [
+   1.0,
+   1.169,
+   1.0
+  ],
+  "RightLowerArm": [
+   1.0,
+   1.052,
+   1.0
+  ],
+  "LeftLowerArm": [
+   1.0,
+   1.052,
+   1.0
+  ],
+  "RightHand": [
+   1.0,
+   0.3,
+   1.0
+  ],
+  "LeftHand": [
+   1.0,
+   0.3,
+   1.0
+  ],
+  "RightUpperLeg": [
+   1.0,
+   1.217,
+   1.0
+  ],
+  "LeftUpperLeg": [
+   1.0,
+   1.217,
+   1.0
+  ],
+  "RightLowerLeg": [
+   1.0,
+   1.193,
+   1.0
+  ],
+  "LeftLowerLeg": [
+   1.0,
+   1.193,
+   1.0
+  ],
+  "RightFoot": [
+   1.0,
+   0.3,
+   1.0
+  ],
+  "LeftFoot": [
+   1.0,
+   0.3,
+   1.0
+  ]
+ }
+}

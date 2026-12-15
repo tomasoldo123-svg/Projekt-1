@@ -1,0 +1,17 @@
+{
+  "name": "TinyverseExplorerSuit",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "TinyverseSuit": { "$path": "src/ReplicatedStorage/TinyverseSuit" }
+    },
+    "ServerScriptService": {
+      "TinyverseSuit": { "$path": "src/ServerScriptService/TinyverseSuit" }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "TinyverseSuit": { "$path": "src/StarterPlayer/StarterPlayerScripts/TinyverseSuit" }
+      }
+    }
+  }
+}
