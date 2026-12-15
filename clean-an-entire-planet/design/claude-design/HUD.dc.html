@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HUD — gameplay</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2ECC71}a:hover{color:#7CE8A6}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; font-family: Nunito, sans-serif; color: #F0FAF5; background: linear-gradient(180deg, #B9C7C0 0%, #CFC6A8 42%, #8C9A5C 43%, #6E7A44 100%)">
+<div aria-hidden="true" style="position: absolute; left: -200px; right: -200px; top: 300px; height: 900px; border-radius: 50%; background: radial-gradient(ellipse at 50% 10%, #8DA05A 0%, #6F7D45 35%, #5A5236 70%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 380px; top: 360px; width: 260px; height: 120px; border-radius: 50%; background: #7CC24A"></div>
+<div aria-hidden="true" style="position: absolute; left: 420px; top: 380px; width: 10px; height: 10px; border-radius: 50%; background: #FFEB3B"></div>
+<div aria-hidden="true" style="position: absolute; left: 520px; top: 410px; width: 10px; height: 10px; border-radius: 50%; background: #F06292"></div>
+<div aria-hidden="true" style="position: absolute; left: 470px; top: 440px; width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF"></div>
+<div aria-hidden="true" style="position: absolute; left: 700px; top: 430px; width: 12px; height: 30px; border-radius: 4px; background: #78C8F0"></div>
+<div aria-hidden="true" style="position: absolute; left: 760px; top: 470px; width: 14px; height: 20px; border-radius: 3px; background: #DC3C3C"></div>
+<div aria-hidden="true" style="position: absolute; left: 820px; top: 420px; width: 40px; height: 26px; border-radius: 3px; background: #B58856"></div>
+<div aria-hidden="true" style="position: absolute; left: 880px; top: 500px; width: 16px; height: 16px; border-radius: 50%; background: #F5F0E1"></div>
+<div aria-hidden="true" style="position: absolute; left: 300px; top: 500px; width: 12px; height: 30px; border-radius: 4px; background: #78C8F0"></div>
+<div aria-hidden="true" style="position: absolute; left: 620px; top: 330px; width: 36px; height: 90px; border-radius: 18px 18px 8px 8px; background: #F4F1EA; box-shadow: inset 0 -18px 0 #2ECC71"></div>
+<div aria-hidden="true" style="position: absolute; left: 640px; top: 400px; width: 70px; height: 6px; border-radius: 3px; background: #FFCA28; transform: rotate(20deg); transform-origin: left center"></div>
+<div aria-hidden="true" style="position: absolute; left: 1000px; top: 250px; width: 70px; height: 80px; border-radius: 8px; background: #264653"></div>
+<div style="position: absolute; left: 968px; top: 196px; padding: 8px 14px; border-radius: 12px; background: #FFCA28; color: #0E2026; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px">RECYCLE 14m</div>
+
+<div style="position: absolute; left: 16px; top: 16px; width: 210px; height: 52px; box-sizing: border-box; border-radius: 26px; background: #10262E; border: 2px solid #2ECC71; display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<div style="width: 36px; height: 36px; border-radius: 50%; background: #2ECC71; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E2026" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></svg>
+</div>
+<span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 26px">1,284</span>
+</div>
+
+<div style="position: absolute; left: 460px; top: 14px; width: 360px; box-sizing: border-box; padding: 8px 12px; border-radius: 16px; background: rgba(16,38,46,0.92); border: 1px solid #407878; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px"><span>Landing Zone — Early Recovery</span><span style="color: #2ECC71">23%</span></div>
+<div style="height: 12px; border-radius: 8px; background: #0E2026; border: 1px solid #407878"><div style="width: 23%; height: 100%; border-radius: 8px; background: #2ECC71"></div></div>
+<span style="font-size: 13px; color: #A0BEB9">EDEN · Planet restored 1.4%</span>
+</div>
+
+<div style="position: absolute; left: 16px; top: 86px; width: 270px; box-sizing: border-box; padding: 10px 12px; border-radius: 14px; background: rgba(16,38,46,0.92); border: 1.5px solid #FFCA28; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #FFCA28">MISSION</span><button style="background: none; border: none; color: #A0BEB9; font-family: Nunito, sans-serif; font-size: 12px; padding: 0; cursor: pointer">Skip tutorial</button></div>
+<span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 20px; line-height: 1.1">Green Again</span>
+<span style="font-size: 13px; color: #A0BEB9">Clean a fifth of the Landing Zone and watch it bloom.</span>
+<div style="height: 10px; border-radius: 8px; background: #0E2026; border: 1px solid #407878"><div style="width: 100%; height: 100%; border-radius: 8px; background: #FFCA28"></div></div>
+</div>
+
+<div style="position: absolute; left: 440px; top: 100px; width: 400px; box-sizing: border-box; padding: 10px 16px; border-radius: 12px; background: rgba(16,38,46,0.95); border: 2px solid #2ECC71; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; text-align: center">Landing Zone: Early Recovery  +246</div>
+
+<div style="position: absolute; left: 1180px; top: 280px; width: 84px; height: 84px; box-sizing: border-box; border-radius: 20px; background: #2ECC71; border: 3px solid #1C8C50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0E2026" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+<span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; color: #0E2026">UPGRADES</span>
+</div>
+<div style="position: absolute; left: 1180px; top: 376px; width: 84px; height: 44px; box-sizing: border-box; border-radius: 14px; background: #10262E; border: 1px solid #407878; display: flex; align-items: center; justify-content: center; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 15px">AUTO OFF</div>
+
+<div style="position: absolute; left: 1140px; top: 458px; width: 112px; height: 112px; box-sizing: border-box; border-radius: 50%; background: #FFCA28; border: 3px solid #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px; color: #0E2026">COLLECT</div>
+<span style="position: absolute; left: 1116px; top: 578px; width: 160px; text-align: center; font-size: 12px; color: #0E2026; font-weight: 800">touch devices only</span>
+
+<div style="position: absolute; left: 450px; top: 600px; width: 380px; height: 58px; box-sizing: border-box; padding: 6px 12px; border-radius: 16px; background: rgba(16,38,46,0.95); border: 1px solid #407878; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; text-align: center; line-height: 1.1">52 / 70</span>
+<div style="height: 14px; border-radius: 8px; background: #0E2026; border: 1px solid #407878"><div style="width: 74%; height: 100%; border-radius: 8px; background: #4FC3F7"></div></div>
+</div>
+<span style="position: absolute; left: 590px; top: 560px; width: 100px; text-align: center; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 28px; color: #2ECC71; text-shadow: 0 2px 0 #0E2026">+6</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

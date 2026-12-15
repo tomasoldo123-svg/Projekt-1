@@ -1,0 +1,25 @@
+Simulated pacing (focused player, no breaks):
+
+    0.2 min  first collection
+    0.2 min  first recycle
+    0.9 min  bought Improved Litter Picker (160)
+    2.0 min  bought Reinforced Backpack (260)
+    4.4 min  bought Handheld Vacuum (650)
+    6.1 min  Landing Zone reaches Early Recovery (20%)
+    6.5 min  bought Industrial Container (1100)
+   11.4 min  bought Backpack Vacuum (1600)
+   21.7 min  bought Industrial Vacuum (5500)
+   23.3 min  Polluted Meadows reaches Early Recovery (20%)
+   29.2 min  bought Compression Backpack (6000)
+   43.4 min  Abandoned Forest reaches Early Recovery (20%)
+   43.4 min  EDEN 10% restored
+   63.6 min  Plastic Beach reaches Early Recovery (20%)
+   89.8 min  EDEN 25% restored
+   93.1 min  Forgotten Lake reaches Early Recovery (20%)
+  122.7 min  Industrial Valley reaches Early Recovery (20%)
+  154.9 min  Mountain Waste Facility reaches Early Recovery (20%)
+  188.1 min  EDEN 50% restored
+  201.9 min  Final Restoration Zone reaches Early Recovery (20%)
+  340.5 min  EDEN 75% restored
+
+End: 6.0 h, planet 77.1%, credits 1182441, lifetime 1158691, tool IndustrialVacuum, storage CompressionBackpack, mission 11
