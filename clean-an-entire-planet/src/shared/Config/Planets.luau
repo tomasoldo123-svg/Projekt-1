@@ -3,14 +3,18 @@
 -- Regions are assigned per chunk by nearest anchor direction (spherical Voronoi), so region shapes
 -- come from anchor placement alone. Adding a planet = adding an entry here plus its art.
 --
--- IMPORTANT: changing `seed`, `gridSize`, anchors, densities or Rubbish.Types order of a released
--- planet re-rolls every item and corrupts saved collection bitsets. Bump `layoutVersion` if you must.
+-- THE GOAL OF THE GAME: every planet holds exactly `totalItems` pieces of rubbish (EDEN: 1,000,000).
+-- Region `density` values are RELATIVE weights; the generator allocates exactly `totalItems` across chunks.
+-- Item ids are dense: 0 .. totalItems-1, so the saved bitset is exactly totalItems bits.
+--
+-- IMPORTANT: changing `seed`, `gridSize`, `totalItems`, anchors, densities or Rubbish.Types order of a
+-- released planet re-rolls every item and corrupts saved collection bitsets. Bump `layoutVersion` if you must.
 
 export type Region = {
 	id: string,
 	name: string,
 	anchor: { x: number, y: number, z: number }, -- direction from planet center (normalised at load)
-	density: number, -- average items per chunk (0..Planet.maxPerChunk)
+	density: number, -- relative rubbish density (weight) of this region's chunks
 	weights: { [string]: number }, -- Rubbish type id -> relative spawn weight
 	unlockRestoration: number, -- planet restoration % needed before items here can be collected (0 = open)
 	theme: string, -- art direction note
@@ -24,7 +28,8 @@ export type Planet = {
 	radius: number,
 	center: { x: number, y: number, z: number },
 	gridSize: number, -- chunks per cube face edge; total chunks = 6 * gridSize^2
-	maxPerChunk: number, -- hard cap, also the stride of item ids (id = chunk * maxPerChunk + k)
+	maxPerChunk: number, -- hard cap per chunk (generator asserts it is never exceeded)
+	totalItems: number, -- exact number of rubbish pieces on the planet: the headline goal
 	released: boolean,
 	unlockCost: number,
 	regions: { Region },
@@ -39,11 +44,12 @@ Planets.List = {
 		id = "EDEN",
 		name = "EDEN",
 		seed = 20261215,
-		layoutVersion = 1,
+		layoutVersion = 2,
+		totalItems = 1000000,
 		radius = 520,
 		center = { x = 0, y = -520, z = 0 }, -- north pole sits at world origin height 0
-		gridSize = 24,
-		maxPerChunk = 64,
+		gridSize = 48, -- 13,824 chunks of ~17x17 studs, ~72 items each: densely covered
+		maxPerChunk = 160,
 		released = true,
 		unlockCost = 0,
 		spawnDir = { x = 0, y = 1, z = 0 },
@@ -76,18 +82,23 @@ Planets.List = {
 		recycleStations = {
 			{ id = "LandingRecycler", region = "Landing", dir = { x = 0.08, y = 1, z = 0.05 } },
 			{ id = "MeadowRecycler", region = "Meadows", dir = { x = 0.7, y = 0.7, z = 0.1 } },
+			{ id = "ForestRecycler", region = "Forest", dir = { x = -0.7, y = 0.7, z = 0.1 } },
 			{ id = "BeachRecycler", region = "Beach", dir = { x = 0.1, y = 0.6, z = 0.8 } },
+			{ id = "LakeRecycler", region = "Lake", dir = { x = 0.1, y = 0.6, z = -0.8 } },
+			{ id = "IndustrialRecycler", region = "Industrial", dir = { x = 0.9, y = -0.25, z = 0.35 } },
+			{ id = "MountainRecycler", region = "Mountain", dir = { x = -0.9, y = -0.25, z = -0.35 } },
+			{ id = "FinalRecycler", region = "Final", dir = { x = 0.05, y = -1, z = 0.05 } },
 		},
 	},
 	-- Future planets: registry only, no layout yet. See docs/PLANET_REGISTRY.md.
 	{ id = "ARIDIA", name = "ARIDIA", seed = 7001, layoutVersion = 0, radius = 560, center = { x = 0, y = -520, z = 6000 },
-		gridSize = 24, maxPerChunk = 64, released = false, unlockCost = 250000, spawnDir = { x = 0, y = 1, z = 0 },
+		gridSize = 48, maxPerChunk = 160, totalItems = 1000000, released = false, unlockCost = 250000, spawnDir = { x = 0, y = 1, z = 0 },
 		regions = {}, recycleStations = {} },
 	{ id = "NIVALIS", name = "NIVALIS", seed = 7002, layoutVersion = 0, radius = 540, center = { x = 0, y = -520, z = 12000 },
-		gridSize = 24, maxPerChunk = 64, released = false, unlockCost = 1500000, spawnDir = { x = 0, y = 1, z = 0 },
+		gridSize = 48, maxPerChunk = 160, totalItems = 1000000, released = false, unlockCost = 1500000, spawnDir = { x = 0, y = 1, z = 0 },
 		regions = {}, recycleStations = {} },
 	{ id = "OCEANIS", name = "OCEANIS", seed = 7003, layoutVersion = 0, radius = 600, center = { x = 0, y = -520, z = 18000 },
-		gridSize = 24, maxPerChunk = 64, released = false, unlockCost = 8000000, spawnDir = { x = 0, y = 1, z = 0 },
+		gridSize = 48, maxPerChunk = 160, totalItems = 1000000, released = false, unlockCost = 8000000, spawnDir = { x = 0, y = 1, z = 0 },
 		regions = {}, recycleStations = {} },
 } :: { Planet }
 
@@ -97,5 +108,7 @@ for _, p in Planets.List do
 end
 
 Planets.Default = "EDEN"
+-- Completing a planet (all totalItems cleaned) unlocks the next one in this order.
+Planets.Order = { "EDEN", "ARIDIA", "NIVALIS", "OCEANIS" }
 
 return Planets

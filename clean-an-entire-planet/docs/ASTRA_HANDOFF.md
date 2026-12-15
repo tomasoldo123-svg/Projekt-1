@@ -12,7 +12,8 @@ Hi Astra. Claude built the gameplay systems in code; you own how the game looks 
 2. **ART-02** 10 rubbish meshes → `ReplicatedStorage.Assets.Rubbish.<TypeId>` (they replace placeholders automatically).
 3. **ART-01** `Workspace.Planet_EDEN` with `Gameplay/` stations and `Restoration/` stage-tagged art. Landing Zone is the **north pole** (spawn direction 0,1,0); planet radius 520, centre (0,-520,0). Region anchor directions are in `src/shared/Config/Planets.luau`.
 4. **EQ-01** tools 1–5 with a `Nozzle` attachment. **UI-01** polished HUD with the same element names.
-5. **AUD-01..06** audio (original or licensed only).
+5. **AUD-01..08** audio (original or licensed only).
+6. **Million objects** (`MILLION_OBJECTS.md`): `Assets.LitterCarpet`, milestone art sets tagged `Milestone = <count>` (MIL-03), restyle `TrashCounter` / `CounterChips` keeping names. Design boards "HUD v2" and "1,000,000" on the canvas.
 
 ## File ownership (avoid overwriting each other)
 | Area | Owner | Other agent may… |

@@ -5,14 +5,14 @@
 - **Pure core:** rules live in `src/shared/Logic` with zero Roblox APIs, so they are unit-tested with Lune (`tests/run.luau`) exactly as shipped (the test loader emulates `script.Parent`).
 - **Server-authoritative:** the client predicts for feel; the server decides every reward. No client-sent amounts exist in any remote.
 
-## The million-items problem
-- A planet is a cube-sphere grid (6 faces × G² chunks, tangent-warped for near-equal areas). EDEN: G=24 → 3,456 chunks of ~33×33 studs.
-- Each chunk's item count, and each item's type/position/yaw, come from a hash of `(planet seed, chunk, slot, layoutVersion)`. Nothing is stored or replicated.
-- **Item id** = `chunk * maxPerChunk + slot` (maxPerChunk 64). Server validates an id by regenerating only that chunk (LRU-cached).
-- **Saved state** = 1 bit per id (221,184 bits → ~37 KB base64 per planet). Region counters are rebuilt from the bitset on load (bitset is truth).
-- **Client** draws only chunks within 70/110/150 studs (graphics setting) from per-type object pools; ~1–2k parts visible. Cleaned chunks spawn a grass patch.
-- **Never** change seed/gridSize/anchors/densities/Rubbish.Types order of a released planet — it re-rolls all ids. Bump `layoutVersion` if unavoidable (saves for that planet reset by design).
-- Scaling: 1M items on a later planet = G≈60 (21,600 chunks) → 1.4M bits = 173 KB/save; still fine. Client cost is unchanged (only nearby chunks).
+## The million-items problem (details: MILLION_OBJECTS.md)
+- A planet is a cube-sphere grid (6 faces × G² chunks, tangent-warped for near-equal areas). EDEN: G=48 → 13,824 chunks of ~17×17 studs.
+- Exactly `totalItems` (1,000,000) are allocated across chunks (largest remainder); item ids are dense 0..999,999 with `chunkStart` prefix sums.
+- Each item's type/position/yaw comes from a hash of `(planet seed, chunk, slot, layoutVersion)`. Nothing is stored or replicated per item. Server validates an id by regenerating only that chunk (LRU-cached, 260 chunks).
+- **Saved state** = 1 bit per id, run-length compressed (`R1:`): 11 B to ~167 KB worst case. Region counters and `cleaned` are rebuilt from the bits on load.
+- **Planet bits to client** in parts of ≤60,000 chars (`PlanetBits(planetId, part, partCount, data)`).
+- **Client LOD:** near chunks (28–55 studs by graphics setting, at least tool radius + 12) draw pooled pieces; far chunks (110–220) draw one litter-carpet tile whose look tracks how much is left; cleaned chunks get grass + flowers.
+- **Never** change seed/gridSize/totalItems/anchors/densities/Rubbish.Types order of a released planet — it re-rolls all ids. Bump `layoutVersion` if unavoidable (saves for that planet reset by design).
 
 ## Collection flow
 1. Client tick (every `perTick/rate` s while holding or auto): nearest liftable items in reach → part tweens into the nozzle, pitch-varied pop, id queued.

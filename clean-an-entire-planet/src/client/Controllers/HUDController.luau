@@ -92,6 +92,7 @@ local function fmt(n: number): string
 end
 
 local gui: ScreenGui
+local counterTarget: any
 local refs: { [string]: any } = {}
 local shopOpen = false
 
@@ -227,18 +228,46 @@ local function build()
 	refs.CreditsText = label({ Name = "Amount", Text = "0", Size = UDim2.new(1, -60, 1, -14), Position = UDim2.fromOffset(52, 7),
 		TextXAlignment = Enum.TextXAlignment.Left, Parent = credits })
 
-	-- Planet / region
-	local planetCard = make("Frame", { Name = "Restoration", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 14),
-		Size = UDim2.fromOffset(360, 74), BackgroundColor3 = T.panel, BackgroundTransparency = 0.08, Parent = gui },
-		{ corner(16), stroke(T.panelLine, 1) })
-	refs.RegionName = label({ Name = "Region", Text = "EDEN", Size = UDim2.new(1, -24, 0, 24), Position = UDim2.fromOffset(12, 6),
-		TextXAlignment = Enum.TextXAlignment.Left, Parent = planetCard, MaxSize = 22 })
-	refs.RegionPct = label({ Name = "RegionPct", Text = "0%", TextColor3 = T.eco, Size = UDim2.new(0, 80, 0, 24),
-		Position = UDim2.new(1, -92, 0, 6), TextXAlignment = Enum.TextXAlignment.Right, Parent = planetCard, MaxSize = 22 })
-	refs.RegionBar = bar("RegionBar", planetCard, UDim2.fromOffset(12, 34), UDim2.new(1, -24, 0, 12), T.eco)
-	refs.PlanetText = label({ Name = "Planet", Text = "Planet 0%", Font = T.font, TextColor3 = T.muted,
-		Size = UDim2.new(1, -24, 0, 18), Position = UDim2.fromOffset(12, 50), TextXAlignment = Enum.TextXAlignment.Left,
-		Parent = planetCard, MaxSize = 16 })
+	-- THE COUNTER: the game's identity. Always visible, top centre.
+	local counter = make("Frame", { Name = "TrashCounter", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 10),
+		Size = UDim2.fromOffset(540, 132), BackgroundColor3 = T.panel, BackgroundTransparency = 0.04, Parent = gui },
+		{ corner(20), stroke(T.eco, 2.5) })
+	label({ Name = "Caption", Text = "TRASH CLEANED", TextColor3 = T.eco, Size = UDim2.new(1, -24, 0, 18),
+		Position = UDim2.fromOffset(12, 8), Parent = counter, MaxSize = 16 })
+	refs.CounterText = label({ Name = "Count", Text = "0 / 1,000,000", RichText = true, Size = UDim2.new(1, -24, 0, 44),
+		Position = UDim2.fromOffset(12, 26), Parent = counter, MaxSize = 42 })
+	refs.CounterBar = bar("Progress", counter, UDim2.fromOffset(16, 74), UDim2.new(1, -110, 0, 16), T.eco)
+	refs.PlanetPct = label({ Name = "PlanetPct", Text = "0.00%", TextColor3 = T.eco, Size = UDim2.fromOffset(84, 20),
+		Position = UDim2.new(1, -92, 0, 72), TextXAlignment = Enum.TextXAlignment.Right, Parent = counter, MaxSize = 18 })
+	refs.CounterStats = label({ Name = "Stats", Text = "", Font = T.font, TextColor3 = T.muted, RichText = true,
+		Size = UDim2.new(1, -24, 0, 30), Position = UDim2.fromOffset(12, 96), Parent = counter, MaxSize = 15, TextWrapped = true })
+	refs.Counter = counter
+
+	-- Cooperative / lifetime chips under the counter
+	local chips = make("Frame", { Name = "CounterChips", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 148),
+		Size = UDim2.fromOffset(540, 26), BackgroundTransparency = 1, Parent = gui }, {
+		make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6),
+			HorizontalAlignment = Enum.HorizontalAlignment.Center }),
+	})
+	local function chip(name: string, color: Color3)
+		local c = make("Frame", { Name = name, Size = UDim2.fromOffset(176, 26), BackgroundColor3 = T.ink,
+			BackgroundTransparency = 0.1, Parent = chips }, { corner(13), stroke(color, 1) })
+		return label({ Name = "Text", Text = "", Font = T.font, Size = UDim2.new(1, -12, 1, -6), Position = UDim2.fromOffset(6, 3),
+			Parent = c, MaxSize = 14 })
+	end
+	refs.LifetimeText = chip("Lifetime", T.sky)
+	refs.TogetherText = chip("Together", T.sun)
+	refs.CommunityText = chip("Community", T.eco)
+
+	-- Region pill (smaller, under the chips)
+	local planetCard = make("Frame", { Name = "Restoration", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 180),
+		Size = UDim2.fromOffset(360, 44), BackgroundColor3 = T.panel, BackgroundTransparency = 0.15, Parent = gui },
+		{ corner(14), stroke(T.panelLine, 1) })
+	refs.RegionName = label({ Name = "Region", Text = "EDEN", Font = T.font, Size = UDim2.new(1, -100, 0, 18), Position = UDim2.fromOffset(12, 4),
+		TextXAlignment = Enum.TextXAlignment.Left, Parent = planetCard, MaxSize = 16 })
+	refs.RegionPct = label({ Name = "RegionPct", Text = "0%", TextColor3 = T.eco, Size = UDim2.new(0, 80, 0, 18),
+		Position = UDim2.new(1, -92, 0, 4), TextXAlignment = Enum.TextXAlignment.Right, Parent = planetCard, MaxSize = 16 })
+	refs.RegionBar = bar("RegionBar", planetCard, UDim2.fromOffset(12, 26), UDim2.new(1, -24, 0, 8), T.eco)
 
 	-- Mission
 	local mission = make("Frame", { Name = "Mission", Position = UDim2.new(0, 16, 0, 86), Size = UDim2.fromOffset(270, 96),
@@ -327,11 +356,89 @@ local function build()
 	refs.Shop = shop
 
 	-- Toast stack
-	refs.Toasts = make("Frame", { Name = "Toasts", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 100),
+	refs.Toasts = make("Frame", { Name = "Toasts", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 232),
 		Size = UDim2.fromOffset(420, 200), BackgroundTransparency = 1, Parent = gui }, {
 		make("UIListLayout", { Padding = UDim.new(0, 6), HorizontalAlignment = Enum.HorizontalAlignment.Center }),
 	})
 end
+
+-- Odometer: the counter rolls up to the validated value instead of jumping.
+local shown = Instance.new("NumberValue")
+local counterTotal = 1000000
+local function renderCount()
+	refs.CounterText.Text = string.format('<font color="#F0FAF5">%s</font> <font color="#A0BEB9" size="26">/ %s</font>',
+		fmt(math.floor(shown.Value + 0.5)), fmt(counterTotal))
+end
+shown.Changed:Connect(function()
+	if refs.CounterText then
+		renderCount()
+	end
+end)
+counterTarget = function(value: number, total: number)
+	counterTotal = total
+	if math.abs(value - shown.Value) < 0.5 then
+		renderCount()
+		return
+	end
+	local reduced = State.view and State.view.settings.reducedMotion
+	TweenService:Create(shown, TweenInfo.new(if reduced then 0 else 0.45, Enum.EasingStyle.Quad), { Value = value }):Play()
+	if not reduced and refs.Counter then
+		local counter = refs.Counter :: Instance
+		local s = (counter:FindFirstChild("Pulse") or make("UIScale", { Name = "Pulse", Parent = counter })) :: UIScale
+		s.Scale = 1.03
+		TweenService:Create(s, TweenInfo.new(0.25, Enum.EasingStyle.Back), { Scale = 1 }):Play()
+	end
+end
+
+-- Milestone celebration: big banner, burst of confetti, reward lines. Respects reduced motion.
+local CONFETTI = { Color3.fromRGB(46, 204, 113), Color3.fromRGB(255, 202, 40), Color3.fromRGB(79, 195, 247), Color3.fromRGB(240, 98, 146) }
+local function celebrate(data: any)
+	local reduced = State.view and State.view.settings.reducedMotion
+	local banner = make("Frame", { Name = "MilestoneBanner", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42),
+		Size = UDim2.fromOffset(560, 210), BackgroundColor3 = T.panel, Parent = gui }, { corner(26), stroke(T.sun, 3) })
+	local scale = make("UIScale", { Scale = if reduced then 1 else 0.4, Parent = banner })
+	label({ Text = "MILESTONE", TextColor3 = T.sun, Size = UDim2.new(1, -24, 0, 22), Position = UDim2.fromOffset(12, 14), Parent = banner, MaxSize = 20 })
+	label({ Text = fmt(data.at) .. " CLEANED", Size = UDim2.new(1, -24, 0, 56), Position = UDim2.fromOffset(12, 38), Parent = banner, MaxSize = 54 })
+	local lines = { "+" .. fmt(data.credits) .. " Eco Credits" }
+	if data.tool then
+		table.insert(lines, "New tool: " .. data.tool)
+	end
+	if data.storage then
+		table.insert(lines, "New storage: " .. data.storage)
+	end
+	for _, c in data.cosmetics or {} do
+		table.insert(lines, "Cosmetic: " .. c)
+	end
+	if data.envText then
+		table.insert(lines, data.envText)
+	end
+	label({ Text = table.concat(lines, "   •   "), Font = T.font, TextColor3 = T.text, TextWrapped = true,
+		Size = UDim2.new(1, -40, 0, 70), Position = UDim2.fromOffset(20, 100), Parent = banner, MaxSize = 20 })
+	label({ Text = data.title, TextColor3 = T.eco, Size = UDim2.new(1, -24, 0, 26), Position = UDim2.new(0, 12, 1, -36), Parent = banner, MaxSize = 22 })
+	if not reduced then
+		TweenService:Create(scale, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+		for k = 1, 36 do
+			local piece = make("Frame", { Size = UDim2.fromOffset(10, 16), AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.fromScale(0.5, 0.42), BackgroundColor3 = CONFETTI[(k % #CONFETTI) + 1], Rotation = math.random(0, 360),
+				Parent = gui }, { corner(3) })
+			local angle = math.random() * math.pi * 2
+			local dist = 180 + math.random() * 260
+			TweenService:Create(piece, TweenInfo.new(1.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				Position = UDim2.new(0.5, math.cos(angle) * dist, 0.42, math.sin(angle) * dist + 120),
+				Rotation = piece.Rotation + 360, BackgroundTransparency = 1,
+			}):Play()
+			task.delay(1.5, function()
+				piece:Destroy()
+			end)
+		end
+	end
+	task.delay(if data.at >= 100000 then 6 else 4, function()
+		TweenService:Create(banner, TweenInfo.new(0.4), { BackgroundTransparency = 1 }):Play()
+		task.wait(0.4)
+		banner:Destroy()
+	end)
+end
+HUD.celebrate = celebrate
 
 local function update(view: any)
 	refs.CreditsText.Text = fmt(view.credits)
@@ -342,7 +449,15 @@ local function update(view: any)
 	if full then
 		refs.StorageText.Text = "FULL — find a recycler!"
 	end
-	refs.PlanetText.Text = string.format("%s  •  Planet restored %.1f%%", view.planet, view.planetPct)
+	counterTarget(view.cleaned, view.total)
+	refs.PlanetPct.Text = string.format("%.2f%%", view.cleaned / math.max(1, view.total) * 100)
+	setBar(refs.CounterBar, view.cleaned / math.max(1, view.total))
+	local nextText = if view.milestoneNext then "Next milestone " .. fmt(view.milestoneNext) else "Planet complete!"
+	refs.CounterStats.Text = string.format("Remaining <b>%s</b>   •   <b>%s</b>/s  (best %s/s)   •   %s",
+		fmt(view.remaining), string.format("%.1f", Collector.confirmedRate()), string.format("%.1f", view.bestRate), nextText)
+	refs.LifetimeText.Text = "Lifetime " .. fmt(view.lifetime)
+	refs.TogetherText.Text = "This server " .. fmt(view.together)
+	refs.CommunityText.Text = "All players " .. fmt(view.community)
 	refs.AutoText.Text = if view.settings.autoCollect then "AUTO ON" else "AUTO OFF"
 	local m = Missions.Story[view.mission.index]
 	if m then
@@ -425,8 +540,8 @@ function HUD.start()
 			toast(if data.reason == "NotEnough" then "Not enough Eco Credits yet" else "Can't buy that yet", T.warn)
 		elseif kind == "Cosmetic" then
 			toast("Unlocked cosmetic: " .. data.name, T.sun)
-		elseif kind == "PlanetComplete" then
-			toast("🌍  " .. data.planet .. " FULLY RESTORED!", T.sun)
+		elseif kind == "Milestone" then
+			celebrate(data)
 		elseif kind == "Info" then
 			toast(data.text, T.sky)
 		end

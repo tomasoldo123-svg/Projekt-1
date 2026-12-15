@@ -9,7 +9,7 @@ This is a **separate project** from TINYVERSE: own code, own DataStore (`CAEP_Pl
 
 1. Install [Rojo](https://rojo.space) 7.x and the Rojo Studio plugin.
 2. In this folder: `rojo serve` → in Studio: Rojo plugin → Connect. (Or `rojo build -o CleanAnEntirePlanet.rbxl` and open the file.)
-3. Press Play. With no art imported you get a clearly-placeholder greybox: a 1040-stud sphere, recyclers, upgrade kiosk, ~120,000 rubbish items generated on the client.
+3. Press Play. With no art imported you get a clearly-placeholder greybox: a 1040-stud sphere, recyclers, upgrade kiosk, exactly 1,000,000 rubbish items generated deterministically (only nearby ones are drawn).
 4. To test saving in Studio: Game Settings → Security → Enable Studio Access to API Services. Without it the game runs and shows "progress is not saved".
 
 ## Test without Roblox

@@ -19,3 +19,4 @@ The vault wasn't reachable this session. Copy this `docs/` folder into the vault
 | CHANGELOG | CHANGELOG.md |
 
 When connected, Claude can split these into the 25 separate notes with wikilinks if you prefer.
+- MILLION_OBJECTS.md → 01 Design/

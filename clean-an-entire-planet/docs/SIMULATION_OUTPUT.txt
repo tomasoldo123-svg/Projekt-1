@@ -1,25 +1,39 @@
 Simulated pacing (focused player, no breaks):
 
-    0.2 min  first collection
-    0.2 min  first recycle
-    0.9 min  bought Improved Litter Picker (160)
-    2.0 min  bought Reinforced Backpack (260)
-    4.4 min  bought Handheld Vacuum (650)
-    6.1 min  Landing Zone reaches Early Recovery (20%)
-    6.5 min  bought Industrial Container (1100)
-   11.4 min  bought Backpack Vacuum (1600)
-   21.7 min  bought Industrial Vacuum (5500)
-   23.3 min  Polluted Meadows reaches Early Recovery (20%)
-   29.2 min  bought Compression Backpack (6000)
-   43.4 min  Abandoned Forest reaches Early Recovery (20%)
-   43.4 min  EDEN 10% restored
-   63.6 min  Plastic Beach reaches Early Recovery (20%)
-   89.8 min  EDEN 25% restored
-   93.1 min  Forgotten Lake reaches Early Recovery (20%)
-  122.7 min  Industrial Valley reaches Early Recovery (20%)
-  154.9 min  Mountain Waste Facility reaches Early Recovery (20%)
-  188.1 min  EDEN 50% restored
-  201.9 min  Final Restoration Zone reaches Early Recovery (20%)
-  340.5 min  EDEN 75% restored
+    0.0 h  first collection
+    0.0 h  first recycle
+    0.0 h  MILESTONE First Hundred (+60)
+    0.0 h  bought Improved Litter Picker (160)
+    0.0 h  bought Reinforced Backpack (260)
+    0.0 h  MILESTONE Getting Somewhere (+280)
+    0.1 h  bought Handheld Vacuum (650)
+    0.1 h  MILESTONE One Thousand! (+400)
+    0.1 h  bought Industrial Container (1100)
+    0.1 h  bought Backpack Vacuum (1600)
+    0.2 h  MILESTONE Five Thousand (+1825)
+    0.2 h  bought Industrial Vacuum (5500)
+    0.3 h  bought Compression Backpack (6000)
+    0.4 h  MILESTONE Ten Thousand (+4550)
+    0.5 h  bought Dual-Nozzle Vacuum (14000)
+    0.7 h  MILESTONE Twenty-Five Thousand (+9000)
+    0.7 h  bought Wide-Area Collector (32000)
+    0.9 h  bought Quantum Compressor (32000)
+    1.0 h  MILESTONE Fifty Thousand (+22750)
+    1.2 h  bought Magnetic Scrap Collector (70000)
+    1.5 h  MILESTONE ONE HUNDRED THOUSAND (+50000)
+    1.5 h  bought Recycling Multitool (150000)
+    2.5 h  bought Advanced Industrial Collector (320000)
+    2.8 h  MILESTONE Quarter of a Planet (+136000)
+    4.5 h  MILESTONE HALF A MILLION (+300000)
+    6.3 h  MILESTONE Three Quarters (+600000)
+   12.5 h  Landing Zone fully restored
+   12.8 h  Plastic Beach fully restored
+   13.0 h  Polluted Meadows fully restored
+   13.2 h  Abandoned Forest fully restored
+   13.5 h  Forgotten Lake fully restored
+   13.8 h  Industrial Valley fully restored
+   14.1 h  Final Restoration Zone fully restored
+   14.4 h  MILESTONE ONE MILLION — EDEN RESTORED (+1500000)
+   14.4 h  Mountain Waste Facility fully restored
 
-End: 6.0 h, planet 77.1%, credits 1182441, lifetime 1158691, tool IndustrialVacuum, storage CompressionBackpack, mission 11
+End: 14.4 h, planet 100.0%, credits 14754677, lifetime 14537966, tool AdvancedIndustrial, storage QuantumCompressor, mission 14

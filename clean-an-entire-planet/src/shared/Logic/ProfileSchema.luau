@@ -4,14 +4,17 @@
 
 local ProfileSchema = {}
 
-ProfileSchema.Version = 1
+ProfileSchema.Version = 2
 
 export type PlanetSave = {
-	bits: string, -- base64 Bitset of collected item ids
+	bits: string, -- Bitset.encode() of collected item ids (run-length compressed)
 	layoutVersion: number,
 	regionCollected: { [string]: number },
 	stagesPaid: { [string]: number }, -- highest restoration stage already rewarded per region
 	completed: boolean,
+	cleaned: number, -- validated pieces cleaned on this planet (= set bits); the headline counter
+	milestones: { [string]: boolean }, -- "1000" = true once granted
+	completedAt: number?,
 }
 
 export type Profile = {
@@ -26,7 +29,9 @@ export type Profile = {
 	inventoryCount: number,
 	currentPlanet: string,
 	planets: { [string]: PlanetSave },
-	stats: { collected: number, recycled: number, recycleTrips: number, discoveries: number, regionsRestored: number },
+	stats: { collected: number, recycled: number, recycleTrips: number, discoveries: number, regionsRestored: number,
+		bestRate: number, playSeconds: number },
+	unlockedPlanets: { [string]: boolean },
 	missions: { index: number, progress: number },
 	cosmetics: { owned: { [string]: boolean }, equipped: { [string]: string } },
 	achievements: { [string]: boolean },
@@ -52,7 +57,8 @@ function ProfileSchema.default(now: number): Profile
 		inventoryCount = 0,
 		currentPlanet = "EDEN",
 		planets = {},
-		stats = { collected = 0, recycled = 0, recycleTrips = 0, discoveries = 0, regionsRestored = 0 },
+		stats = { collected = 0, recycled = 0, recycleTrips = 0, discoveries = 0, regionsRestored = 0, bestRate = 0, playSeconds = 0 },
+		unlockedPlanets = { EDEN = true },
 		missions = { index = 1, progress = 0 },
 		cosmetics = { owned = {}, equipped = {} },
 		achievements = {},
@@ -67,7 +73,7 @@ function ProfileSchema.default(now: number): Profile
 end
 
 function ProfileSchema.newPlanetSave(layoutVersion: number): PlanetSave
-	return { bits = "", layoutVersion = layoutVersion, regionCollected = {}, stagesPaid = {}, completed = false }
+	return { bits = "", layoutVersion = layoutVersion, regionCollected = {}, stagesPaid = {}, completed = false, cleaned = 0, milestones = {} }
 end
 
 -- Fill any missing keys from defaults (recursively for plain tables), keep existing values.
@@ -94,7 +100,11 @@ function ProfileSchema.migrate(raw: any, now: number): Profile
 	local data = raw
 	local v = tonumber(data.version) or 0
 	-- Version steps go here, in order. Example for the future:
-	-- if v < 2 then data.newField = deriveFrom(data.oldField); v = 2 end
+	-- v2: EDEN became the 1,000,000-item planet (layoutVersion 2). Old planet saves are dropped by the
+	-- layoutVersion check in GameplayService; nothing else to convert. (No v1 build was ever released.)
+	if v < 2 then
+		v = 2
+	end
 	if v > ProfileSchema.Version then
 		-- Saved by a newer server build: keep it, do not downgrade fields we don't know.
 		v = data.version

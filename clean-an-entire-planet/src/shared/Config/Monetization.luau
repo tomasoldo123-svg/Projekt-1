@@ -29,11 +29,16 @@ Monetization.Enabled = true -- master switch (prompts are additionally blocked w
 Monetization.HideDuringOnboarding = true -- no shop prompts before mission M04 is complete
 
 Monetization.Cosmetics = {
-	-- Earnable
-	{ id = "Trail_Leaf", name = "Leaf Trail", slot = "Trail", collection = "Restorer", source = "Earned", productId = 0, unlock = "M05" },
-	{ id = "Title_FirstCleanup", name = "Title: Rookie Restorer", slot = "Title", collection = "Restorer", source = "Earned", productId = 0, unlock = "ACH_FirstCleanup" },
-	{ id = "Suit_Eden", name = "EDEN Ranger Suit", slot = "Suit", collection = "Restorer", source = "Earned", productId = 0, unlock = "M13" },
-	{ id = "Color_Meadow", name = "Meadow Colour Set", slot = "ColorSet", collection = "Restorer", source = "Earned", productId = 0, unlock = "M07" },
+	-- Earnable through cleaning milestones (Config/Milestones). `unlock` = "MS_<count>".
+	{ id = "Title_Rookie", name = "Title: Rookie Restorer", slot = "Title", collection = "Restorer", source = "Earned", productId = 0, unlock = "MS_100" },
+	{ id = "Trail_Leaf", name = "Leaf Trail", slot = "Trail", collection = "Restorer", source = "Earned", productId = 0, unlock = "MS_1000" },
+	{ id = "Color_Meadow", name = "Meadow Colour Set", slot = "ColorSet", collection = "Restorer", source = "Earned", productId = 0, unlock = "MS_25000" },
+	{ id = "Title_PlanetCleaner", name = "Title: Planet Cleaner", slot = "Title", collection = "Restorer", source = "Earned", productId = 0, unlock = "MS_100000" },
+	{ id = "Trail_Rainbow", name = "Rainbow Restoration Trail", slot = "Trail", collection = "Restorer", source = "Earned", productId = 0, unlock = "MS_250000" },
+	{ id = "Title_HalfPlanet", name = "Title: Half a Million", slot = "Title", collection = "Restorer", source = "Earned", productId = 0, unlock = "MS_500000" },
+	{ id = "Helmet_Aurora", name = "Aurora Helmet", slot = "Helmet", collection = "Restorer", source = "Earned", productId = 0, unlock = "MS_750000" },
+	{ id = "Suit_Eden", name = "EDEN Ranger Suit", slot = "Suit", collection = "Restorer", source = "Earned", productId = 0, unlock = "MS_1000000" },
+	{ id = "Title_Guardian", name = "Title: Galactic Guardian", slot = "Title", collection = "Restorer", source = "Earned", productId = 0, unlock = "MS_1000000" },
 	-- Premium (cosmetic only)
 	{ id = "Trail_Spark", name = "Spark Collection Effect", slot = "Trail", collection = "Neon Technology", source = "Robux", priceRobux = 49, productId = 0 },
 	{ id = "Color_Industrial", name = "Industrial Colour Set", slot = "ColorSet", collection = "Industrial", source = "Robux", priceRobux = 79, productId = 0 },

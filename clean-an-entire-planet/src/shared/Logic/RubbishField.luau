@@ -2,7 +2,9 @@
 -- Deterministic rubbish field for one planet. No item is stored anywhere: every item's type, position and
 -- region is recomputed from (planet seed, chunk index, slot). Server and client build identical fields.
 --
--- Item id = chunkIndex * maxPerChunk + slot. Ids are stable as long as the planet layout config is unchanged.
+-- Exactly `planet.totalItems` items exist (EDEN: 1,000,000). They are allocated across chunks by weight
+-- (region density x per-chunk noise) with the largest-remainder method, so the total is exact.
+-- Item ids are DENSE: chunk c owns ids [chunkStart[c], chunkStart[c+1]). Ids run 0 .. totalItems-1.
 
 local Hash = require(script.Parent.Hash)
 local SphereGrid = require(script.Parent.SphereGrid)
@@ -22,11 +24,11 @@ export type Item = {
 export type Field = {
 	planet: any,
 	g: number,
-	maxPerChunk: number,
 	chunkTotal: number,
 	regionIds: { string },
-	regionOfChunk: { number }, -- 0-based chunk -> 1-based region index (stored at [chunk + 1])
-	countOfChunk: { number },
+	regionOfChunk: { number }, -- [chunk + 1] -> 1-based region index
+	countOfChunk: { number }, -- [chunk + 1] -> items in chunk
+	chunkStart: { number }, -- [chunk + 1] -> first id; [chunkTotal + 1] = total
 	centerDir: { Vec },
 	regionTotals: { [string]: number },
 	total: number,
@@ -37,7 +39,7 @@ export type Field = {
 
 local RubbishField = {}
 
-local CACHE_LIMIT = 600
+local CACHE_LIMIT = 260 -- chunks (~70 items each) kept generated; server + client only touch nearby chunks
 
 function RubbishField.new(planet: any): Field
 	local g = planet.gridSize
@@ -61,12 +63,10 @@ function RubbishField.new(planet: any): Field
 		weights[r] = { cumulative = cumulative, types = types, sum = sum }
 	end
 
-	local regionOfChunk, countOfChunk, centerDir = table.create(n, 0), table.create(n, 0), table.create(n) :: { Vec }
-	local regionTotals: { [string]: number } = {}
-	for _, id in regionIds do
-		regionTotals[id] = 0
-	end
-	local total = 0
+	local regionOfChunk = table.create(n, 0) :: { number }
+	local centerDir = table.create(n) :: { Vec }
+	local chunkWeight = table.create(n, 0) :: { number }
+	local weightSum = 0
 	for c = 0, n - 1 do
 		local d = SphereGrid.chunkCenterDir(g, c)
 		centerDir[c + 1] = d
@@ -78,28 +78,66 @@ function RubbishField.new(planet: any): Field
 			end
 		end
 		regionOfChunk[c + 1] = best
-		local count = 0
 		if #anchors > 0 then
-			local density = planet.regions[best].density
 			local u = Hash.unit(Hash.mix(planet.seed, c, 1, planet.layoutVersion))
-			count = math.clamp(math.floor(density * (0.55 + 0.9 * u) + 0.5), 0, planet.maxPerChunk)
-		end
-		countOfChunk[c + 1] = count
-		total += count
-		if #anchors > 0 then
-			local rid = regionIds[best]
-			regionTotals[rid] += count
+			local w = planet.regions[best].density * (0.55 + 0.9 * u)
+			chunkWeight[c + 1] = w
+			weightSum += w
 		end
 	end
+
+	-- Exact allocation of totalItems (largest remainder, ties broken by chunk index).
+	local countOfChunk = table.create(n, 0) :: { number }
+	local total = 0
+	if weightSum > 0 then
+		local target = planet.totalItems
+		local remainders = table.create(n) :: { { number } }
+		local assigned = 0
+		for c = 1, n do
+			local exact = target * chunkWeight[c] / weightSum
+			local base = math.floor(exact)
+			countOfChunk[c] = base
+			assigned += base
+			remainders[c] = { exact - base, c }
+		end
+		table.sort(remainders, function(a: { number }, b: { number })
+			if a[1] ~= b[1] then
+				return a[1] > b[1]
+			end
+			return a[2] < b[2]
+		end)
+		for k = 1, target - assigned do
+			local c = remainders[k][2]
+			countOfChunk[c] += 1
+		end
+		total = target
+	end
+
+	local chunkStart = table.create(n + 1, 0) :: { number }
+	local regionTotals: { [string]: number } = {}
+	for _, id in regionIds do
+		regionTotals[id] = 0
+	end
+	local running = 0
+	for c = 1, n do
+		assert(countOfChunk[c] <= planet.maxPerChunk, "chunk over maxPerChunk; raise the cap or lower density spread")
+		chunkStart[c] = running
+		running += countOfChunk[c]
+		if #anchors > 0 then
+			local rid = regionIds[regionOfChunk[c]]
+			regionTotals[rid] += countOfChunk[c]
+		end
+	end
+	chunkStart[n + 1] = running
 
 	return {
 		planet = planet,
 		g = g,
-		maxPerChunk = planet.maxPerChunk,
 		chunkTotal = n,
 		regionIds = regionIds,
 		regionOfChunk = regionOfChunk,
 		countOfChunk = countOfChunk,
+		chunkStart = chunkStart,
 		centerDir = centerDir,
 		regionTotals = regionTotals,
 		total = total,
@@ -110,11 +148,26 @@ function RubbishField.new(planet: any): Field
 end
 
 function RubbishField.bitCount(f: Field): number
-	return f.chunkTotal * f.maxPerChunk
+	return f.total
 end
 
 function RubbishField.regionIdOfChunk(f: Field, chunk: number): string
 	return f.regionIds[f.regionOfChunk[chunk + 1]]
+end
+
+-- Chunk that owns id (binary search over chunkStart). Assumes 0 <= id < total.
+function RubbishField.chunkOf(f: Field, id: number): number
+	local lo, hi = 1, f.chunkTotal
+	local starts = f.chunkStart
+	while lo < hi do
+		local mid = (lo + hi + 1) // 2
+		if starts[mid] <= id then
+			lo = mid
+		else
+			hi = mid - 1
+		end
+	end
+	return lo - 1
 end
 
 function RubbishField.chunkItems(f: Field, chunk: number): { Item }
@@ -124,6 +177,7 @@ function RubbishField.chunkItems(f: Field, chunk: number): { Item }
 	end
 	local planet = f.planet
 	local count = f.countOfChunk[chunk + 1]
+	local first = f.chunkStart[chunk + 1]
 	local face, i, j = SphereGrid.decode(f.g, chunk)
 	local a0, a1, b0, b1 = SphereGrid.cellBounds(f.g, i, j)
 	local w = f._weights[f.regionOfChunk[chunk + 1]]
@@ -144,7 +198,7 @@ function RubbishField.chunkItems(f: Field, chunk: number): { Item }
 		end
 		local yaw = Hash.next(rng) * math.pi * 2
 		items[k + 1] = {
-			id = chunk * f.maxPerChunk + k,
+			id = first + k,
 			chunk = chunk,
 			typeIndex = typeIndex,
 			dir = d,
@@ -161,26 +215,25 @@ function RubbishField.chunkItems(f: Field, chunk: number): { Item }
 	return items
 end
 
-function RubbishField.item(f: Field, id: number): Item?
-	if type(id) ~= "number" or id ~= id or id < 0 or id % 1 ~= 0 then
+function RubbishField.item(f: Field, id: any): Item?
+	if type(id) ~= "number" or id ~= id or id < 0 or id >= f.total or id % 1 ~= 0 then
 		return nil
 	end
-	local chunk = id // f.maxPerChunk
-	local slot = id % f.maxPerChunk
-	if chunk >= f.chunkTotal or slot >= f.countOfChunk[chunk + 1] then
-		return nil
-	end
-	return RubbishField.chunkItems(f, chunk)[slot + 1]
+	local chunk = RubbishField.chunkOf(f, id)
+	return RubbishField.chunkItems(f, chunk)[id - f.chunkStart[chunk + 1] + 1]
 end
 
--- 0-based chunk indices whose centers lie within `angle` radians of direction d (plus one cell of margin).
+-- 0-based chunk indices whose centers lie within `angle` radians of direction d (plus a cell of margin).
 function RubbishField.chunksNear(f: Field, d: Vec, angle: number): { number }
 	local cellAngle = (math.pi / 2) / f.g
 	local minDot = math.cos(math.min(math.pi, angle + cellAngle * 0.75))
 	local out = {}
-	for c = 0, f.chunkTotal - 1 do
-		if SphereGrid.dot(f.centerDir[c + 1], d) >= minDot then
-			table.insert(out, c)
+	local dirs = f.centerDir
+	local dx, dy, dz = d.x, d.y, d.z
+	for c = 1, f.chunkTotal do
+		local cd = dirs[c]
+		if cd.x * dx + cd.y * dy + cd.z * dz >= minDot then
+			table.insert(out, c - 1)
 		end
 	end
 	return out

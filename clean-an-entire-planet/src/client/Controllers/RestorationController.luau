@@ -6,7 +6,12 @@
 --   Region = "<regionId>", MinStage = <0..5>
 -- is shown (Transparency restored / Enabled) only once that region reaches MinStage. Use it for trees,
 -- clear-water surfaces, wildlife spawners, waterfalls. Instances with MaxStage hide after that stage
--- (e.g. polluted water surface). See docs/ASSET_CONTRACTS.md, RESTORATION section.
+-- (e.g. polluted water surface). Instances with attribute Milestone = <count> appear once the planet's
+-- validated cleaned count reaches it (planet-wide changes: rivers, skies, wildlife, aurora).
+-- See docs/ASSET_CONTRACTS.md, RESTORATION section.
+--
+-- Cleaning milestones (Config/Milestones `env`) also raise the whole planet's look: the region stage is
+-- never shown dirtier than the planet-wide level allows, and ambient life (butterflies, birds) appears.
 
 local Lighting = game:GetService("Lighting")
 local TweenService = game:GetService("TweenService")
@@ -34,6 +39,32 @@ local LOOKS = {
 }
 
 local currentStage = -1
+-- planet-wide env level (0..8, Milestones.EnvOrder) -> minimum stage look everywhere
+local ENV_MIN_STAGE = { [0] = 0, 0, 1, 1, 2, 4, 4, 4, 5 }
+
+local life: ParticleEmitter? = nil
+local lifeAnchor: Part? = nil
+local function ambientLife(level: number, reduced: boolean)
+	if not lifeAnchor then
+		local a = Instance.new("Part")
+		a.Name = "AmbientLife"
+		a.Anchored, a.CanCollide, a.CanQuery, a.Transparency = true, false, false, 1
+		a.Size = Vector3.new(60, 1, 60)
+		a.Parent = Workspace
+		local e = Instance.new("ParticleEmitter")
+		e.Texture = "rbxasset://textures/particles/sparkles_main.dds" -- placeholder until AUD/VFX art lands
+		e.Lifetime = NumberRange.new(4, 7)
+		e.Speed = NumberRange.new(1, 3)
+		e.SpreadAngle = Vector2.new(180, 180)
+		e.Size = NumberSequence.new(0.5)
+		e.Color = ColorSequence.new(Color3.fromRGB(255, 235, 59), Color3.fromRGB(240, 98, 146))
+		e.LightEmission = 0.2
+		e.Parent = a
+		lifeAnchor, life = a, e
+	end
+	local rate = if reduced then 0 elseif level >= 6 then 14 elseif level >= 3 then 8 elseif level >= 1 then 4 else 0;
+	(life :: ParticleEmitter).Rate = rate
+end
 
 local function applyLook(stage: number, reduced: boolean)
 	if stage == currentStage then
@@ -60,11 +91,18 @@ local function applyArtHooks(view: any)
 	end
 	for _, inst in folder:GetDescendants() do
 		local region = inst:GetAttribute("Region")
-		if type(region) == "string" and view.regions[region] then
-			local stage = view.regions[region].stage
+		if type(region) ~= "string" and type(inst:GetAttribute("Milestone")) == "number" then
+			region = "*"
+		end
+		if region == "*" or (type(region) == "string" and view.regions[region]) then
+			local stage = if region == "*" then 5 else view.regions[region].stage
 			local minStage = (inst:GetAttribute("MinStage") or 0) :: number
 			local maxStage = (inst:GetAttribute("MaxStage") or 5) :: number
 			local visible = stage >= minStage and stage <= maxStage
+			local needed = inst:GetAttribute("Milestone")
+			if type(needed) == "number" then
+				visible = visible and view.cleaned >= needed
+			end
 			if inst:IsA("BasePart") then
 				local base = (inst:GetAttribute("BaseTransparency") or 0) :: number
 				inst.Transparency = if visible then base else 1
@@ -77,8 +115,8 @@ end
 
 function Restoration.start()
 	State.Changed:Connect(function(view, previous)
-		local changed = previous == nil
-		if previous then
+		local changed = previous == nil or previous.envLevel ~= view.envLevel
+		if previous and not changed then
 			for id, r in view.regions do
 				if not previous.regions[id] or previous.regions[id].stage ~= r.stage then
 					changed = true
@@ -101,7 +139,12 @@ function Restoration.start()
 				local rid = RubbishField.regionIdOfChunk(field, SphereGrid.dirToChunk(planet.gridSize, { x = d.X, y = d.Y, z = d.Z }))
 				local r = view.regions[rid]
 				if r then
-					applyLook(r.stage, view.settings.reducedMotion)
+					applyLook(math.max(r.stage, ENV_MIN_STAGE[view.envLevel] or 0), view.settings.reducedMotion)
+				end
+				ambientLife(view.envLevel, view.settings.reducedMotion)
+				local anchor = lifeAnchor
+				if anchor then
+					anchor.CFrame = root.CFrame * CFrame.new(0, 6, 0)
 				end
 			end
 		end

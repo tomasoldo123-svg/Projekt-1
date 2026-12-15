@@ -7,15 +7,23 @@ local R = function(p)
 	return Loader.require("src/shared/" .. p)
 end
 local Planets, Equipment, Rubbish = R("Config/Planets"), R("Config/Equipment"), R("Config/Rubbish")
-local RubbishField, Progression, ProfileSchema, MissionLogic =
-	R("Logic/RubbishField"), R("Logic/Progression"), R("Logic/ProfileSchema"), R("Logic/MissionLogic")
+local RubbishField, Progression, ProfileSchema, MissionLogic, MilestoneLogic =
+	R("Logic/RubbishField"), R("Logic/Progression"), R("Logic/ProfileSchema"), R("Logic/MissionLogic"), R("Logic/MilestoneLogic")
 
 local EDEN = Planets.ById.EDEN
 local field = RubbishField.new(EDEN)
 local WALK = 16 -- studs/s (Roblox default WalkSpeed)
 local CHUNK_AREA = 4 * math.pi * EDEN.radius ^ 2 / field.chunkTotal
+local regionChunks = {}
+for c = 0, field.chunkTotal - 1 do
+	local rid = RubbishField.regionIdOfChunk(field, c)
+	regionChunks[rid] = (regionChunks[rid] or 0) + 1
+end
+local function itemsPerChunk(region)
+	return field.regionTotals[region.id] / regionChunks[region.id]
+end
 local p = ProfileSchema.default(0)
-local save = ProfileSchema.newPlanetSave(1)
+local save = ProfileSchema.newPlanetSave(EDEN.layoutVersion)
 p.planets.EDEN = save
 
 local function avgValue(region)
@@ -70,7 +78,7 @@ local milestones, logged = {}, {}
 local function mark(name)
 	if not logged[name] then
 		logged[name] = true
-		table.insert(milestones, string.format("%7.1f min  %s", t / 60, name))
+		table.insert(milestones, string.format("%7.1f h  %s", t / 3600, name))
 	end
 end
 
@@ -98,7 +106,7 @@ local function tryBuy()
 	end
 end
 
-local LIMIT = 6 * 3600
+local LIMIT = 60 * 3600
 while t < LIMIT and planetPct() < 100 do
 	local region = pickRegion()
 	if not region then
@@ -112,7 +120,7 @@ while t < LIMIT and planetPct() < 100 do
 		save.regionCollected[region.id] = field.regionTotals[region.id] -- stop the model stalling
 		continue
 	end
-	local density = (region.density / CHUNK_AREA) * (remaining / field.regionTotals[region.id]) * liftable(region, tool)
+	local density = (itemsPerChunk(region) / CHUNK_AREA) * (remaining / field.regionTotals[region.id]) * liftable(region, tool)
 	local sweep = WALK * 2 * tool.radius * density * 0.5 -- half efficiency: turning, overlap
 	local rate = math.max(0.05, math.min(tool.rate, sweep))
 	local cap = Progression.capacity(p)
@@ -122,6 +130,10 @@ while t < LIMIT and planetPct() < 100 do
 		mark("first collection")
 	end
 	save.regionCollected[region.id] = (save.regionCollected[region.id] or 0) + n
+	save.cleaned += n
+	for _, g in MilestoneLogic.claim(p, save) do
+		mark(string.format("MILESTONE %s (+%d)%s", g.milestone.title, g.credits, if g.tool then " +" .. g.tool elseif g.storage then " +" .. g.storage else ""))
+	end
 	local typeIdx = Rubbish.IndexById.Bottle
 	for _ = 1, n do
 		Progression.addToInventory(p, typeIdx)
@@ -139,18 +151,11 @@ while t < LIMIT and planetPct() < 100 do
 	mark("first recycle")
 	local reward, stage = Progression.claimStageRewards(save, region.id, field.regionTotals[region.id])
 	p.credits += reward
-	if stage >= 1 then
-		mark(region.name .. " reaches Early Recovery (20%)")
-	end
 	if stage >= 5 then
 		mark(region.name .. " fully restored")
 	end
 	tryBuy()
-	for _, m in { 10, 25, 50, 75, 100 } do
-		if planetPct() >= m then
-			mark(string.format("EDEN %d%% restored", m))
-		end
-	end
+
 end
 
 print("Simulated pacing (focused player, no breaks):\n")

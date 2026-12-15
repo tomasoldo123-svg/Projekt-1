@@ -14,23 +14,24 @@ Honest status. "Verified" means a check actually ran; "written" means code exist
 | Market research | Not done | No browsing done this session; see TASK RES-01. |
 
 ## Implemented and verified (outside Roblox)
-- Deterministic rubbish field for EDEN: 120,148 items, 3,456 chunks, 8 regions, built in ~25 ms. Same on server and client.
-- Compact save of collected items (bitset → base64, ~37 KB per planet per player).
+- **Million objects:** EDEN has exactly 1,000,000 deterministic pieces in 13,824 chunks, 8 regions, built in ~77 ms. Same on server and client. See MILLION_OBJECTS.md.
+- Compact save: run-length bitset, 11 B (fresh/finished) to ~167 KB (worst case).
+- 12 milestones 100 → 1,000,000 with earned rewards and planet-wide environment levels; global + server counters.
 - Server-side collection validation: distance, duplicates, already-collected, weight class vs tool, region lock, storage, token-bucket rate limit, malformed payloads.
 - Storage, recycling, 15 tools + 5 storage tiers (5 + 4 released), sequential tier unlocks, restoration % and once-only stage rewards.
 - 13 story missions (first 6 are the tutorial), chained rewards.
 - Profile schema with defaults, migration, corruption tolerance, receipt idempotency ledger.
 - Monetization config is cosmetic-only and inert (all product ids are 0 — test enforces it).
-- `tests/run.luau`: **21/21 pass**. `luau-lsp analyze` (strict, Roblox defs): **0 errors**. `rojo build`: **succeeds**.
-- Economy pacing model (`docs/SIMULATION_OUTPUT.txt`): first upgrade ~1 min, Handheld Vacuum ~4.5 min, Landing Zone 20% ~6 min, EDEN 10% ~45 min, 75% ~6 h (focused player, model only).
+- `tests/run.luau`: **23/23 pass**. `luau-lsp analyze` (strict, Roblox defs): **0 errors**. `rojo build`: **succeeds**.
+- Economy pacing model (`docs/SIMULATION_OUTPUT.txt`): 100k cleaned ~1.5 h, 500k ~4.5 h, 1M ~14.4 h (focused player, model only).
 
 ## Written but NOT yet run in Roblox (needs Studio playtest — TASK QA-01)
 - PlayerDataService (session lock, autosave, retries, BindToClose), WorldService greybox, GameplayService wiring, MonetizationService (ProcessReceipt), AnalyticsService wrapper.
-- Client: rubbish renderer with pooling + chunk streaming, collection feel (attraction tween, pitch-varied pop, "+N" burst), HUD, shop, waypoint guide, first-mission highlight, restoration lighting, grass/flower patches on cleaned chunks.
+- Client: rubbish renderer with pooling + chunk streaming, collection feel (attraction tween, pitch-varied pop, "+N" burst), HUD, shop, waypoint guide, first-mission highlight, restoration lighting, grass/flower patches on cleaned chunks, TRASH CLEANED counter + milestone banners, LOD litter carpet, envLevel ambient life, CommunityService, 1M restoration cinematic.
 
 ## Not started / blocked
 - **Spherical gravity** (GRAV-01): blocked on TINYVERSE source. Until then "polar mode": EDEN's Landing Zone is on the north pole, so the first loop is playable with normal Roblox gravity.
-- All 3D art, audio, animation, robots, vehicles, discoveries, achievements, leaderboards, completion cinematic, cosmetic avatar application, planet travel, more planets.
+- All 3D art, audio, animation, robots, vehicles, discoveries, achievements, leaderboards, final cinematic art/music, cosmetic avatar application, planet travel, more planets.
 - Real Roblox products (need your approval), publishing (needs your approval).
 
 ## Decisions made (reversible)

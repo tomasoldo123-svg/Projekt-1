@@ -59,6 +59,13 @@ Agents: **C** = Claude (gameplay engineer) · **A** = Astra/Codex (creative dire
 ### REL-01 · Thumbnails, icon, trailer from real gameplay — P3 · A
 ### REL-02 · Publish — P3 · **O approval required**
 
+### MIL-01 · Studio check of the million system — P0 · C+O
+Counter matches validated pickups (collect 50, rejoin, still 50); milestone 100 and 500 banners show once each; far carpet visibly lightens while a chunk is cleaned; 30+ FPS on a mid phone with Low graphics.
+### MIL-02 · Debug-only "set cleaned" command (Studio only, gated) to test 250k/750k/1M visuals and the cinematic without 14 h of play — P0 · C
+### MIL-03 · Milestone art: Butterflies, ClearingWater, Birds, Forests, ClearSkies, Wildlife, Aurora, Restored sets tagged `Milestone` — P1 · A
+### MIL-04 · Cinematic polish: real camera path over landmarks, music AUD-08, before/after split — P2 · A+C
+### MIL-05 · Late-game speed (robots/vehicles) so 750k→1M is not a grind — P1 · C
+
 ## 7-day plan (adjusted to reality)
 | Day | Goal | Tasks |
 |---|---|---|

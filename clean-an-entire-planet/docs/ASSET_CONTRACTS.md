@@ -49,3 +49,9 @@ Copy, never move. For each candidate record: path, licence/origin, tri count, te
 | Spaceships | Reuse for planet travel cutscene | No spaceflight sim in v1 |
 | Research stations, sci-fi buildings | Reuse as Landing base, Upgrade Station | |
 | Survival systems (hunger, O₂, crafting) | **Do not import** | Out of scope |
+
+## Million-objects hooks (added with MILLION_OBJECTS.md)
+- `ReplicatedStorage.Assets.LitterCarpet` (BasePart, flat, ~17×17 studs, tileable dirty-ground texture). It replaces the far-LOD placeholder. The code sets Size, CFrame, Color and Transparency.
+- Planet-wide art: any instance under `Planet_<ID>/Restoration` with attribute `Milestone = <count>` (number) is shown once the player's validated count reaches it. It may also carry `Region` / `MinStage` / `MaxStage`; without `Region` it counts planet-wide.
+- VFX-01 butterflies/birds particle textures (replace the placeholder sparkle in RestorationController `ambientLife`).
+- AUD-07 milestone fanfare (short, 3 sizes: small <10k, medium <250k, big ≥250k). AUD-08 1M restoration cinematic music, ~18 s, before→after swell.

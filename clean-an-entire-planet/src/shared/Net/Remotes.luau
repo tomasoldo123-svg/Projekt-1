@@ -17,7 +17,7 @@ local NAMES = {
 	-- server -> client
 	"CollectResult", -- (accepted: {number}, rejected: {number})
 	"Sync", -- (view: table) profile view, see GameplayService.view
-	"PlanetBits", -- (planetId: string, base64: string)
+	"PlanetBits", -- (planetId: string, part: number, partCount: number, data: string) Bitset.encode, split
 	"Notify", -- (kind: string, data: table) toasts, stage-ups, mission complete, errors
 }
 

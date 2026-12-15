@@ -29,12 +29,12 @@ Bottle 1, Paper 1, Can 2, Cardboard 3, Glass Jar 3, Scrap 5, Tire 8, Electronics
 Tools 6–15 (to 22M), vehicles, robots are priced but unreleased.
 
 ## Pacing model (`lune run tools/simulate_economy.luau`, output in SIMULATION_OUTPUT.txt)
-Focused player, walk 16 studs/s, half sweep efficiency:
-0.9 min Improved Picker · 2.0 Reinforced Backpack · 4.4 Handheld Vacuum · 6.1 Landing 20% · 11.4 Backpack Vacuum · 21.7 Industrial Vacuum · 44 min EDEN 10% · 90 min 25% · 3.1 h 50% · 5.7 h 75%.
+Focused player, 1,000,000-item EDEN, milestones included:
+first upgrade < 3 min · 1k cleaned ~6 min · 10k ~0.4 h · 50k ~1.0 h · 100k ~1.5 h · 250k ~2.8 h · 500k ~4.5 h · 750k ~6.3 h · **1M ~14.4 h**.
 
 **Read with care:** it ignores tutorial reading, getting lost, breaks and real walking paths. Expect real players at roughly 1.5–2× these times. Re-tune after the first playtest (QA-01) using analytics funnel times.
 
 ## Known balance issues to watch
-- With tools 6+ unreleased, credits pile up after ~30 min (model: ~1.2M unspent at 6 h). Release tools 6–8 + robots + vehicles before launch, or the mid-game has nothing to buy (ECON-02).
-- Late regions are big (Final zone 24.5k items); robots/vehicles must carry the late game.
+- Tools 6–10 and the Quantum Compressor are now released. Even so, credits pile up after tool 10 (model: ~14.7M unspent at 1M). Robots, vehicles and tools 11–15 must become the late-game credit sinks (ECON-02).
+- Late regions are big (Final zone 207k items). The last 25% is slow because rubbish gets sparse; robots/vehicles must carry it.
 - Anti-inflation: no multiplier stacking, no rebirth in v1; payouts are linear in items collected, and items are finite per planet — the economy cannot inflate past the planet's total value.

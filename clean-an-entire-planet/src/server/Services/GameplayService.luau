@@ -17,12 +17,16 @@ local Progression = require(Shared.Logic.Progression)
 local ProfileSchema = require(Shared.Logic.ProfileSchema)
 local CollectValidator = require(Shared.Logic.CollectValidator)
 local MissionLogic = require(Shared.Logic.MissionLogic)
+local MilestoneLogic = require(Shared.Logic.MilestoneLogic)
 local Remotes = require(Shared.Net.Remotes)
 
 local Services = script.Parent
 local Data = require(Services.PlayerDataService)
 local World = require(Services.WorldService)
 local Analytics = require(Services.AnalyticsService)
+local Community = require(Services.CommunityService)
+
+local PLANET_BITS_PART = 60000 -- characters per PlanetBits message (large saves are sent in parts)
 
 local GameplayService = {}
 
@@ -55,22 +59,23 @@ local function bitsFor(session: Data.Session, planetId: string): Bitset.Bitset
 	if not bits then
 		local f = fieldFor(planetId)
 		local save = planetSave(session, planetId)
-		bits = Bitset.fromBase64(save.bits, RubbishField.bitCount(f))
-		-- Rebuild region counters from the bitset: the bitset is the source of truth.
+		bits = Bitset.decode(save.bits, RubbishField.bitCount(f))
+		-- Rebuild counters from the bitset: the bitset is the source of truth for every number shown.
 		local counts: { [string]: number } = {}
 		for _, rid in f.regionIds do
 			counts[rid] = 0
 		end
+		local cleaned = 0
 		for chunk = 0, f.chunkTotal - 1 do
-			local base = chunk * f.maxPerChunk
-			local rid = RubbishField.regionIdOfChunk(f, chunk)
-			for slot = 0, f.countOfChunk[chunk + 1] - 1 do
-				if Bitset.get(bits, base + slot) then
-					counts[rid] += 1
-				end
+			local n = Bitset.countRange(bits, f.chunkStart[chunk + 1], f.chunkStart[chunk + 2])
+			if n > 0 then
+				local rid = RubbishField.regionIdOfChunk(f, chunk)
+				counts[rid] += n
+				cleaned += n
 			end
 		end
 		save.regionCollected = counts
+		save.cleaned = cleaned
 		session.bits[planetId] = bits
 	end
 	return bits
@@ -117,6 +122,20 @@ function GameplayService.view(session: Data.Session)
 		settings = p.settings,
 		cosmetics = p.cosmetics,
 		stats = p.stats,
+		-- THE COUNTER (all from validated collections)
+		cleaned = save.cleaned,
+		total = f.total,
+		remaining = f.total - save.cleaned,
+		rate = session.state.rate or 0,
+		bestRate = p.stats.bestRate,
+		lifetime = p.stats.collected,
+		together = Community.together(),
+		community = Community.community(),
+		milestoneLast = (MilestoneLogic.bracket(save.cleaned) or {}).at or 0,
+		milestoneNext = (select(2, MilestoneLogic.bracket(save.cleaned)) or {}).at,
+		envLevel = MilestoneLogic.envLevel(save.cleaned),
+		completed = save.completed,
+		unlockedPlanets = p.unlockedPlanets,
 		shopUnlocked = p.missions.index > 4 or p.tutorialDone, -- no paid prompts during onboarding
 		ephemeral = session.ephemeral,
 	}
@@ -173,6 +192,35 @@ local function regionOpen(session: Data.Session, planetId: string)
 		end
 		return Progression.planetPercent(planetSave(session, planetId), fieldFor(planetId).total) >= r.unlockRestoration
 	end
+end
+
+-- Planet completion: every one of the planet's items validated as cleaned.
+function GameplayService.completePlanet(session: Data.Session, planetId: string)
+	local save = planetSave(session, planetId)
+	if save.completed then
+		return
+	end
+	save.completed = true
+	save.completedAt = os.time()
+	local nextPlanet = nil
+	local idx = table.find(Planets.Order, planetId)
+	if idx and Planets.Order[idx + 1] then
+		nextPlanet = Planets.Order[idx + 1]
+		session.profile.unlockedPlanets[nextPlanet] = true
+	end
+	notify(session.player, "PlanetComplete", {
+		planet = planetId,
+		cleaned = save.cleaned,
+		lifetime = session.profile.stats.collected,
+		bestRate = session.profile.stats.bestRate,
+		playSeconds = session.profile.stats.playSeconds,
+		regions = #Planets.ById[planetId].regions,
+		nextPlanet = nextPlanet,
+		nextReleased = nextPlanet ~= nil and Planets.ById[nextPlanet].released,
+		together = Community.together(),
+	})
+	Analytics.event(session.player, "PlanetComplete_" .. planetId)
+	task.spawn(Data.saveNow, session.player)
 end
 
 -- Collect -------------------------------------------------------------------
@@ -256,11 +304,34 @@ local function onCollect(player: Player, planetId: any, ids: any)
 			end
 		end
 	end
-	local planetPct = Progression.planetPercent(save, field.total)
-	if planetPct >= 100 and not save.completed then
-		save.completed = true
-		notify(player, "PlanetComplete", { planet = planetId, collected = session.profile.stats.collected })
-		Analytics.event(player, "PlanetComplete_" .. planetId)
+	save.cleaned += #acceptedIds
+	Community.add(#acceptedIds)
+	-- rolling 5 s collection rate (validated items only)
+	local window = st.rateWindow or {}
+	st.rateWindow = window
+	table.insert(window, { t = t, n = #acceptedIds })
+	while #window > 0 and window[1].t < t - 5 do
+		table.remove(window, 1)
+	end
+	local sum = 0
+	for _, w in window do
+		sum += w.n
+	end
+	st.rate = sum / 5
+	if t - (st.sessionStart or t) >= 5 and st.rate > session.profile.stats.bestRate then
+		session.profile.stats.bestRate = math.floor(st.rate * 10) / 10
+	end
+	for _, g in MilestoneLogic.claim(session.profile, save) do
+		local m = g.milestone
+		notify(player, "Milestone", {
+			at = m.at, title = m.title, credits = g.credits, tool = g.tool, storage = g.storage,
+			cosmetics = g.cosmetics, envText = m.envText, finale = m.finale,
+		})
+		Analytics.event(player, "Milestone_" .. m.at)
+		Analytics.economy(player, "Source", g.credits, session.profile.credits, "Gameplay", "Milestone_" .. m.at)
+		if m.finale then
+			GameplayService.completePlanet(session, planetId)
+		end
 	end
 	missionEvent(session, { kind = "collect", amount = #acceptedIds })
 	markDirty(player)
@@ -374,7 +445,13 @@ local function onLoaded(session: Data.Session)
 	recycled.Value = session.profile.stats.recycled
 	recycled.Parent = ls
 	ls.Parent = player
-	Remotes.get("PlanetBits"):FireClient(player, planetId, Bitset.toBase64(bits))
+	local encoded = Bitset.encode(bits)
+	local parts = math.max(1, math.ceil(#encoded / PLANET_BITS_PART))
+	for i = 1, parts do
+		local piece = string.sub(encoded, (i - 1) * PLANET_BITS_PART + 1, i * PLANET_BITS_PART)
+		Remotes.get("PlanetBits"):FireClient(player, planetId, i, parts, piece)
+	end
+	session.state.sessionStart = os.clock()
 	Remotes.get("Sync"):FireClient(player, GameplayService.view(session))
 	Analytics.funnel(player, "Joined")
 	if session.profile.sessions > 1 then
@@ -396,6 +473,23 @@ function GameplayService.start()
 		Analytics.forget(player)
 	end)
 	task.spawn(recycleLoop)
+	task.spawn(function()
+		while true do
+			task.wait(10)
+			for _, player in Players:GetPlayers() do
+				local session = Data.get(player)
+				if session then
+					session.profile.stats.playSeconds += 10
+					local st = session.state
+					if st.rateWindow and #st.rateWindow > 0 and st.rateWindow[#st.rateWindow].t < os.clock() - 5 then
+						st.rateWindow = {}
+						st.rate = 0
+					end
+					markDirty(player) -- refresh together/community counters
+				end
+			end
+		end
+	end)
 	task.spawn(function()
 		while true do
 			task.wait(0.25)

@@ -89,7 +89,7 @@ local function encodeBits(session: Session)
 	for planetId, bits in session.bits do
 		local save = session.profile.planets[planetId]
 		if save then
-			save.bits = Bitset.toBase64(bits)
+			save.bits = Bitset.encode(bits)
 		end
 	end
 end

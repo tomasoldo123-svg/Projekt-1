@@ -135,12 +135,29 @@ function CollectorController.isHolding(): boolean
 	return holding
 end
 
+-- Validated pieces per second over the last 5 s (only server-accepted ids count).
+local confirmed: { { t: number, n: number } } = {}
+function CollectorController.confirmedRate(): number
+	local now = os.clock()
+	while #confirmed > 0 and confirmed[1].t < now - 5 do
+		table.remove(confirmed, 1)
+	end
+	local sum = 0
+	for _, c in confirmed do
+		sum += c.n
+	end
+	return sum / 5
+end
+
 function CollectorController.pendingCount(): number
 	return pendingCount
 end
 
 function CollectorController.start()
 	Remotes.get("CollectResult").OnClientEvent:Connect(function(accepted: { number }, rejected: { number })
+		if #accepted > 0 then
+			table.insert(confirmed, { t = os.clock(), n = #accepted })
+		end
 		for _, id in accepted do
 			if pending[id] then
 				pending[id] = nil
@@ -179,6 +196,9 @@ function CollectorController.start()
 			return
 		end
 		local tool = Equipment.ToolById[view.equippedTool]
+		if tool then
+			Renderer.setMinNear(tool.radius)
+		end
 		local active = holding or view.settings.autoCollect
 		if active and tool then
 			accumulator += dt

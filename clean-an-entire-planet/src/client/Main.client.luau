@@ -10,6 +10,7 @@ require(Controllers.CollectorController).start()
 require(Controllers.HUDController).start()
 require(Controllers.GuideController).start()
 require(Controllers.RestorationController).start()
+require(Controllers.CinematicController).start()
 require(Controllers.GravityAdapter).start()
 
 local view = State.waitForView()

@@ -17,6 +17,8 @@ local Equipment = R("Config/Equipment")
 local Rubbish = R("Config/Rubbish")
 local Monetization = R("Config/Monetization")
 local Missions = R("Config/Missions")
+local Milestones = R("Config/Milestones")
+local MilestoneLogic = R("Logic/MilestoneLogic")
 
 local passed, failed = 0, 0
 local function test(name, fn)
@@ -77,7 +79,14 @@ test("field totals are consistent and in the planned range", function()
 		sum += n
 	end
 	eq(sum, field.total, "region totals")
-	ok(field.total > 80000 and field.total < 160000, "EDEN total out of range: " .. field.total)
+	eq(field.total, 1000000, "EDEN must hold exactly one million items")
+	eq(field.chunkStart[field.chunkTotal + 1], 1000000, "id space")
+	local maxc = 0
+	for c = 1, field.chunkTotal do
+		maxc = math.max(maxc, field.countOfChunk[c])
+		eq(field.chunkStart[c + 1] - field.chunkStart[c], field.countOfChunk[c], "chunkStart " .. c)
+	end
+	ok(maxc <= EDEN.maxPerChunk, "chunk cap exceeded: " .. maxc)
 	for _, region in EDEN.regions do
 		ok(field.regionTotals[region.id] > 1000, "region too small: " .. region.id .. " " .. field.regionTotals[region.id])
 	end
@@ -86,7 +95,7 @@ end)
 test("field is deterministic across builds", function()
 	local f2 = RubbishField.new(EDEN)
 	eq(f2.total, field.total)
-	for _, c in { 0, 17, 999, 3455 } do
+	for _, c in { 0, 17, 999, 13823 } do
 		local a, b = RubbishField.chunkItems(field, c), RubbishField.chunkItems(f2, c)
 		eq(#a, #b)
 		for k = 1, #a do
@@ -109,12 +118,19 @@ test("items lie on the sphere, inside their chunk, with valid types", function()
 end)
 
 test("item lookup rejects malformed ids", function()
-	for _, bad in { -1, 0.5, 0 / 0, math.huge, 1e12, "5", {} } do
+	for _, bad in { -1, 0.5, 0 / 0, math.huge, 1e12, 1000000, "5", {} } do
 		eq(RubbishField.item(field, bad), nil, "id " .. tostring(bad))
 	end
-	-- slot beyond the chunk's count
-	local c = 5
-	eq(RubbishField.item(field, c * EDEN.maxPerChunk + field.countOfChunk[c + 1]), nil, "slot past count")
+	-- dense ids: first and last of chunks map back to their chunk
+	for _, c in { 0, 1, 5000, 13823 } do
+		local first = field.chunkStart[c + 1]
+		local last = field.chunkStart[c + 2] - 1
+		eq(RubbishField.chunkOf(field, first), c, "first id chunk")
+		eq(RubbishField.chunkOf(field, last), c, "last id chunk")
+		eq(RubbishField.item(field, last).id, last)
+	end
+	eq(RubbishField.item(field, 0).id, 0)
+	eq(RubbishField.item(field, 999999).id, 999999)
 end)
 
 test("landing zone spawns only light starter rubbish", function()
@@ -126,12 +142,12 @@ test("landing zone spawns only light starter rubbish", function()
 end)
 
 test("chunksNear returns a local neighbourhood", function()
-	local near = RubbishField.chunksNear(field, { x = 0, y = 1, z = 0 }, 150 / EDEN.radius)
+	local near = RubbishField.chunksNear(field, { x = 0, y = 1, z = 0 }, 60 / EDEN.radius)
 	ok(#near >= 4 and #near < 200, "neighbourhood size " .. #near)
 end)
 
 -- Bitset --------------------------------------------------------------------------
-test("bitset set/get/count and base64 round trip", function()
+test("bitset set/get/count/countRange and compressed round trip", function()
 	local bits = RubbishField.bitCount(field)
 	local s = Bitset.new(bits)
 	for _, i in { 0, 1, 7, 8, 9, 1000, bits - 1 } do
@@ -139,22 +155,58 @@ test("bitset set/get/count and base64 round trip", function()
 	end
 	Bitset.set(s, bits) -- out of range ignored
 	eq(Bitset.count(s), 7)
-	local enc = Bitset.toBase64(s)
-	ok(#enc < 40000, "save too large: " .. #enc)
-	local s2 = Bitset.fromBase64(enc, bits)
+	eq(Bitset.countRange(s, 1, 10), 4)
+	eq(Bitset.countRange(s, 2, 8), 1)
+	local s2 = Bitset.decode(Bitset.encode(s), bits)
 	eq(Bitset.count(s2), 7)
 	ok(Bitset.get(s2, bits - 1) and Bitset.get(s2, 9) and not Bitset.get(s2, 10), "bits differ")
-	for _, n in { 1, 2, 3, 4, 5 } do -- padding cases
-		local small = Bitset.new(n * 8)
-		Bitset.set(small, n * 8 - 1)
-		ok(Bitset.get(Bitset.fromBase64(Bitset.toBase64(small), n * 8), n * 8 - 1), "pad " .. n)
+	-- legacy plain base64 still loads
+	eq(Bitset.count(Bitset.decode(Bitset.toBase64(s), bits)), 7)
+end)
+
+test("save size: fresh, finished, area-by-area and worst case", function()
+	local bits = RubbishField.bitCount(field)
+	local empty = Bitset.new(bits)
+	ok(#Bitset.encode(empty) < 40, "fresh save " .. #Bitset.encode(empty))
+	local full = Bitset.new(bits)
+	for i = 0, bits - 1 do
+		Bitset.set(full, i)
 	end
+	ok(#Bitset.encode(full) < 40, "finished save")
+	eq(Bitset.count(Bitset.decode(Bitset.encode(full), bits)), bits)
+	-- realistic: 300k cleaned as whole chunks with a few stragglers left in each
+	local area = Bitset.new(bits)
+	local r = Hash.rng(9)
+	for c = 0, 4000 do
+		for id = field.chunkStart[c + 1], field.chunkStart[c + 2] - 1 do
+			if Hash.next(r) < 0.97 then
+				Bitset.set(area, id)
+			end
+		end
+	end
+	local enc = Bitset.encode(area)
+	eq(Bitset.count(Bitset.decode(enc, bits)), Bitset.count(area))
+	ok(#enc < 120000, "area save " .. #enc)
+	-- worst case: random half
+	local rnd = Bitset.new(bits)
+	for i = 0, bits - 1 do
+		if Hash.next(r) < 0.5 then
+			Bitset.set(rnd, i)
+		end
+	end
+	local renc = Bitset.encode(rnd)
+	eq(Bitset.count(Bitset.decode(renc, bits)), Bitset.count(rnd))
+	ok(#renc < 200000, "worst save " .. #renc)
+	print(string.format("  save sizes: fresh %d B, finished %d B, area-by-area(%d cleaned) %d B, random half %d B",
+		#Bitset.encode(empty), #Bitset.encode(full), Bitset.count(area), #enc, #renc))
 end)
 
 test("bitset tolerates corrupt save strings", function()
-	eq(Bitset.count(Bitset.fromBase64("!!!!", 64)), 0)
-	eq(Bitset.count(Bitset.fromBase64("abc", 64)), 0)
-	eq(Bitset.count(Bitset.fromBase64(nil, 64)), 0)
+	eq(Bitset.count(Bitset.decode("!!!!", 64)), 0)
+	eq(Bitset.count(Bitset.decode("abc", 64)), 0)
+	eq(Bitset.count(Bitset.decode(nil, 64)), 0)
+	eq(Bitset.count(Bitset.decode("R1:////", 64)), 0)
+	eq(Bitset.count(Bitset.decode("R1:", 64)), 0)
 end)
 
 -- Profile -------------------------------------------------------------------------------
@@ -196,7 +248,7 @@ test("inventory, recycling and shop rules", function()
 	eq(select(2, Progression.canBuy(p, "Tool", "HandVacuum")), "Locked")
 	eq(select(2, Progression.canBuy(p, "Tool", "ImprovedPicker")), "NotEnough")
 	eq(select(2, Progression.canBuy(p, "Tool", "BasicPicker")), "Owned")
-	eq(select(2, Progression.canBuy(p, "Tool", "DualNozzle")), "NotReleased")
+	eq(select(2, Progression.canBuy(p, "Tool", "HeavyDebris")), "NotReleased")
 	eq(select(2, Progression.canBuy(p, "Tool", "Nope")), "Unknown")
 	eq(select(2, Progression.canBuy(p, "Robux", "X")), "BadKind")
 	p.credits = 1000
@@ -294,7 +346,9 @@ end)
 test("rate limit caps collection speed", function()
 	local items = {}
 	for _, it in RubbishField.chunkItems(field, north) do
-		table.insert(items, it.id)
+		if #items < 30 then
+			table.insert(items, it.id)
+		end
 	end
 	local ctx = ctxFor(light, { rootPos = light.pos, tool = { radius = 1000, maxWeightClass = 4, rate = 2.5 }, freeSpace = 999 })
 	local r = CollectValidator.validate(items, ctx)
@@ -317,6 +371,54 @@ test("tutorial missions chain and pay rewards", function()
 	p.tools.ImprovedPicker = true -- bought earlier: should still complete
 	eq(MissionLogic.onEvent(p, { kind = "tick" }, pct).id, "M03")
 	eq(MissionLogic.current(p).id, "M04")
+end)
+
+-- Milestones ----------------------------------------------------------------------------------------
+test("milestones: the twelve required thresholds, granted once, gear fallback to credits", function()
+	local want = { 100, 500, 1000, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 750000, 1000000 }
+	eq(#Milestones.List, #want)
+	for i, m in Milestones.List do
+		eq(m.at, want[i], "threshold")
+		ok(m.credits > 0, "every milestone pays")
+		ok(m.grantTool or m.grantStorage or m.cosmetics or m.env, "milestone " .. m.at .. " has no progression reward")
+		if m.grantTool then
+			ok(Equipment.ToolById[m.grantTool].released, m.grantTool)
+		end
+		if m.grantStorage then
+			ok(Equipment.StorageById[m.grantStorage].released, m.grantStorage)
+		end
+		for _, c in m.cosmetics or {} do
+			local cos = Monetization.CosmeticById[c]
+			ok(cos and cos.source == "Earned" and cos.unlock == "MS_" .. m.at, "milestone cosmetic " .. c)
+		end
+	end
+	ok(Milestones.List[#Milestones.List].finale, "1,000,000 is the finale")
+
+	local p = ProfileSchema.default(0)
+	local save = ProfileSchema.newPlanetSave(2)
+	save.cleaned = 99
+	eq(#MilestoneLogic.claim(p, save), 0)
+	save.cleaned = 5200
+	local grants = MilestoneLogic.claim(p, save)
+	eq(#grants, 4) -- 100, 500, 1000, 5000
+	ok(p.storage.ReinforcedBackpack and p.equippedStorage == "ReinforcedBackpack", "bag granted + equipped")
+	ok(p.tools.HandVacuum and p.equippedTool == "HandVacuum", "vacuum granted + equipped")
+	ok(p.cosmetics.owned.Title_Rookie and p.cosmetics.owned.Trail_Leaf, "cosmetics")
+	local credits = p.credits
+	eq(#MilestoneLogic.claim(p, save), 0, "no double grant")
+	eq(p.credits, credits)
+	-- already own the 50k tool -> half price in credits instead
+	p.tools.IndustrialVacuum = true
+	save.cleaned = 50000
+	local g = MilestoneLogic.claim(p, save)
+	local last = g[#g]
+	eq(last.milestone.at, 50000)
+	eq(last.credits, 20000 + Equipment.ToolById.IndustrialVacuum.cost // 2)
+	eq(MilestoneLogic.envLevel(0), 0)
+	eq(MilestoneLogic.envLevel(1000000), #Milestones.EnvOrder)
+	local before, after = MilestoneLogic.bracket(1234)
+	eq(before.at, 1000)
+	eq(after.at, 5000)
 end)
 
 -- Monetization config safety ----------------------------------------------------------------------
